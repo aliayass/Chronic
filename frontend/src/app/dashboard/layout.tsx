@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   LayoutDashboard,
   BookOpen,
@@ -67,6 +68,14 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background flex overflow-hidden">
+      {/* Background orbs + grid — fixed, pointer-events-none, z-0 */}
+      <div className="fixed inset-0 overflow-hidden z-0 pointer-events-none">
+        <div className="absolute inset-0 grid-pattern opacity-40" />
+        <div className="bg-orb bg-orb-1" />
+        <div className="bg-orb bg-orb-2" />
+        <div className="bg-orb bg-orb-3" />
+      </div>
+
       {/* Mobile backdrop */}
       {isSidebarOpen && (
         <div
@@ -107,12 +116,12 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
             return (
               <Link key={item.name} href={item.href}>
                 <div className={cn(
-                  "flex items-center gap-4 p-4 rounded-2xl transition-all group",
+                  "flex items-center gap-4 p-4 rounded-2xl transition-all duration-200 group relative",
                   isActive
-                    ? "bg-primary text-white shadow-lg shadow-primary/20"
+                    ? "bg-primary text-white shadow-lg shadow-primary/20 nav-active-glow"
                     : "hover:bg-white/5 text-muted-foreground hover:text-foreground"
                 )}>
-                  <item.icon className={cn("w-6 h-6 shrink-0", isActive ? "text-white" : "group-hover:text-primary")} />
+                  <item.icon className={cn("w-6 h-6 shrink-0 transition-transform duration-200 group-hover:scale-110", isActive ? "text-white" : "group-hover:text-primary")} />
                   {isSidebarOpen && <span className="font-medium">{item.name}</span>}
                 </div>
               </Link>
@@ -194,7 +203,17 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
 
         {/* Page Content */}
         <section className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
-          {children}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+            >
+              {children}
+            </motion.div>
+          </AnimatePresence>
         </section>
       </main>
     </div>

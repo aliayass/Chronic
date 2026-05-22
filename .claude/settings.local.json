@@ -22,7 +22,11 @@
       "mcp__Claude_in_Chrome__read_network_requests",
       "Read(//c/Users/ali65/BirMuhendisinGunlugu/frontend/**)",
       "Bash(cp \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\frontend\\\\.env.local\" \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\.claude\\\\worktrees\\\\interesting-ride-e5bf2a\\\\frontend\\\\.env.local\" && echo \"Kopyalandı\")",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(gh pr create --title 'feat: mobil-önce responsive tasarım iyileştirmeleri' --body ' *)",
+      "Bash(git commit -m 'chore: update claude settings *)"
     ]
   }
 }

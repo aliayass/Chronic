@@ -129,7 +129,7 @@ function KanbanColumn({
   const { setNodeRef, isOver } = useDroppable({ id: column.id });
 
   return (
-    <div className="flex flex-col flex-1 min-w-[280px] max-w-sm">
+    <div className="flex flex-col flex-1 w-full sm:min-w-[260px] sm:max-w-sm md:min-w-[280px]">
       <div className={cn("flex items-center justify-between px-4 py-3 rounded-t-2xl border border-b-0 border-white/5", column.bg)}>
         <div className="flex items-center gap-2">
           <span className={cn("font-semibold text-sm", column.color)}>{column.label}</span>
@@ -322,7 +322,7 @@ export default function TasksPage() {
       </div>
 
       <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-        <div className="flex gap-4 overflow-x-auto pb-4">
+        <div className="flex flex-col sm:flex-row gap-4 sm:overflow-x-auto pb-4">
           {COLUMNS.map(col => (
             <KanbanColumn
               key={col.id}
@@ -357,7 +357,7 @@ export default function TasksPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md relative shadow-2xl"
+              className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md mx-4 sm:mx-0 relative shadow-2xl"
             >
               <button
                 onClick={() => setIsModalOpen(false)}

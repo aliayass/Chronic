@@ -12,7 +12,7 @@ export default function BlogPage() {
       <div className="absolute inset-0 bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
       
       <motion.div 
-        initial={{ scale: 0.9, opacity: 0 }}
+        initial={{ scale: 1, opacity: 1 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5 }}
         className="glass border border-white/10 rounded-3xl p-12 max-w-2xl text-center space-y-6 relative z-10"

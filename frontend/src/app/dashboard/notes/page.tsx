@@ -152,7 +152,7 @@ export default function NotesPage() {
           <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-2">
             <Pin className="w-4 h-4" /> Sabitlenmiş
           </h2>
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {pinned.map(note => (
               <NoteCard key={note.id} note={note} onPin={handleTogglePin} onDelete={handleDelete} onClick={() => router.push(`/dashboard/notes/${note.id}`)} />
             ))}
@@ -166,7 +166,7 @@ export default function NotesPage() {
           {pinned.length > 0 && (
             <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">Diğer Notlar</h2>
           )}
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {unpinned.map(note => (
               <NoteCard key={note.id} note={note} onPin={handleTogglePin} onDelete={handleDelete} onClick={() => router.push(`/dashboard/notes/${note.id}`)} />
             ))}
@@ -205,7 +205,7 @@ function NoteCard({
     <motion.div
       layout
       onClick={onClick}
-      className="break-inside-avoid glass border border-white/5 rounded-2xl p-5 transition-all hover:border-white/15 hover:shadow-lg cursor-pointer group mb-4"
+      className="glass border border-white/5 rounded-2xl p-5 transition-all hover:border-white/15 hover:shadow-lg cursor-pointer group"
     >
       <div className="flex items-start justify-between gap-2 mb-3">
         <h3 className="font-bold text-base leading-tight line-clamp-2 flex-1">{note.title}</h3>

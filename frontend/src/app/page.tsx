@@ -12,13 +12,13 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-8 flex flex-col items-center justify-center min-h-screen text-center">
+      <section className="relative pt-32 pb-20 px-4 sm:px-6 md:px-8 flex flex-col items-center justify-center min-h-screen text-center">
         {/* Background Gradient Orbs */}
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] -z-10 animate-pulse" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/20 rounded-full blur-[120px] -z-10 animate-pulse" />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="max-w-4xl space-y-8"
@@ -28,7 +28,7 @@ export default function Home() {
             <span>Yeni Nesil Mühendis Defteri</span>
           </div>
 
-          <h1 className="text-6xl md:text-8xl font-black tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black tracking-tight leading-tight">
             Geleceği <br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">
               Not Edin.
@@ -53,7 +53,7 @@ export default function Home() {
 
         {/* Hero Image / Illustration */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 50 }}
+          initial={{ opacity: 1, scale: 1, y: 0 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 1 }}
           className="mt-20 w-full max-w-6xl relative"
@@ -70,17 +70,17 @@ export default function Home() {
           </div>
           
           {/* Floating Feature Tags */}
-          <div className="absolute -top-6 -left-6 glass p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '4s' }}>
+          <div className="hidden sm:block absolute -top-6 -left-6 glass p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '4s' }}>
             <Code className="text-primary w-6 h-6" />
           </div>
-          <div className="absolute top-1/2 -right-8 glass p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
+          <div className="hidden sm:block absolute top-1/2 -right-8 glass p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
             <Globe className="text-accent w-6 h-6" />
           </div>
         </motion.div>
       </section>
 
       {/* Features Grid */}
-      <section className="px-8 py-24 bg-surface-muted/50 relative">
+      <section className="px-4 sm:px-6 md:px-8 py-24 bg-surface-muted/50 relative">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 space-y-4">
             <h2 className="text-4xl font-bold">Her Şey Mühendisler İçin Tasarlandı</h2>
@@ -108,7 +108,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="px-8 py-12 border-t border-white/5 text-center text-muted-foreground">
+      <footer className="px-4 md:px-8 py-12 border-t border-white/5 text-center text-muted-foreground">
         <p>© 2024 Bir Mühendisin Günlüğü. Tüm hakları saklıdır.</p>
       </footer>
     </main>
@@ -117,9 +117,9 @@ export default function Home() {
 
 function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
   return (
-    <motion.div 
+    <motion.div
       whileHover={{ y: -10 }}
-      className="p-8 rounded-3xl glass border-white/5 hover:border-primary/30 transition-colors group"
+      className="p-5 md:p-8 rounded-3xl glass border-white/5 hover:border-primary/30 transition-colors group"
     >
       <div className="mb-6 p-4 bg-white/5 rounded-2xl inline-block group-hover:scale-110 transition-transform">
         {icon}

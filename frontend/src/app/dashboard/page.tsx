@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileText,
@@ -94,6 +95,7 @@ export default function DashboardPage() {
   const [journalMood, setJournalMood] = useState('Nötr');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const router = useRouter();
   const { searchQuery } = useSearch();
 
   const fetchDashboardData = useCallback(async () => {
@@ -238,16 +240,16 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8 pb-12 relative">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-black tracking-tight">Hoş Geldin, Mühendis!</h1>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Hoş Geldin, Mühendis!</h1>
           <p className="text-muted-foreground">
             {searchQuery ? `"${searchQuery}" için arama sonuçları` : 'İşte bugünlük genel bakışın.'}
           </p>
         </div>
         <Button
           onClick={() => setProjectModalOpen(true)}
-          className="h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark gap-2 shadow-lg shadow-primary/20"
+          className="h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark gap-2 shadow-lg shadow-primary/20 self-start sm:self-auto"
         >
           <FolderPlus className="w-5 h-5" /> Yeni Proje
         </Button>
@@ -260,26 +262,26 @@ export default function DashboardPage() {
           label="Yeni Not"
           description="Teknik not ekle"
           color="from-primary/20 to-primary/5 border-primary/20 hover:border-primary/50"
-          onClick={() => setNoteModalOpen(true)}
+          onClick={() => router.push('/dashboard/notes/new')}
         />
         <QuickActionButton
           icon={<ListTodo className="w-5 h-5" />}
           label="Yeni Görev"
           description="Projeye görev ekle"
           color="from-secondary/20 to-secondary/5 border-secondary/20 hover:border-secondary/50"
-          onClick={openTaskModal}
+          onClick={() => router.push('/dashboard/tasks')}
         />
         <QuickActionButton
           icon={<NotebookPen className="w-5 h-5" />}
           label="Günlük Yaz"
           description="Günü kaydet"
           color="from-accent/20 to-accent/5 border-accent/20 hover:border-accent/50"
-          onClick={() => setJournalModalOpen(true)}
+          onClick={() => router.push('/dashboard/journal')}
         />
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard icon={<FileText className="text-primary" />} label="Toplam Not" value={data?.totalNotes ?? 0} sub={`Bu hafta: ${data?.notesThisWeek ?? 0}`} />
         <StatCard icon={<CheckCircle2 className="text-accent" />} label="Biten Görevler" value={data?.completedTasks ?? 0} sub={`Bugün: ${data?.tasksDoneToday ?? 0}`} />
         <StatCard icon={<Target className="text-secondary" />} label="Tamamlanma" value={`%${data?.completionRate ?? 0}`} sub={`${data?.tasksPending ?? 0} görev bekliyor`} />
@@ -567,7 +569,7 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
           <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-            className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto">
             <button onClick={onClose} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors">
               <X className="w-5 h-5" />
             </button>

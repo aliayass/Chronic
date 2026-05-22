@@ -65,13 +65,13 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8 bg-background relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-background relative overflow-hidden">
       {/* Background Orbs */}
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-accent/10 rounded-full blur-[150px] -z-10" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[150px] -z-10" />
 
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
+      <motion.div
+        initial={{ opacity: 1, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-lg space-y-8"
       >
@@ -85,7 +85,7 @@ export default function RegisterPage() {
           <p className="text-muted-foreground">Mühendislik serüvenine bugün katıl.</p>
         </div>
 
-        <form onSubmit={handleRegister} className="glass p-10 rounded-[2.5rem] border-white/5 space-y-6 shadow-2xl">
+        <form onSubmit={handleRegister} className="glass p-5 sm:p-10 rounded-[2.5rem] border-white/5 space-y-6 shadow-2xl">
           {error && (
             <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl text-destructive text-sm text-center">
               {error}

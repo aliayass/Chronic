@@ -157,8 +157,8 @@ export default function JournalPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Calendar */}
-        <div className="lg:col-span-1">
-          <div className="glass border border-white/5 rounded-2xl p-5 sticky top-4">
+        <div className="lg:col-span-1 order-2 lg:order-1">
+          <div className="glass border border-white/5 rounded-2xl p-5 lg:sticky top-4">
             {/* Month navigation */}
             <div className="flex items-center justify-between mb-4">
               <button
@@ -236,7 +236,7 @@ export default function JournalPage() {
         </div>
 
         {/* Timeline */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-6 order-1 lg:order-2">
           {sortedDates.length === 0 ? (
             <div className="text-center py-16 glass rounded-3xl border border-white/5">
               <BookMarked className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
@@ -299,7 +299,7 @@ export default function JournalPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="glass border border-white/10 rounded-3xl p-6 w-full max-w-lg relative shadow-2xl"
+              className="glass border border-white/10 rounded-3xl p-5 sm:p-6 w-full max-w-lg mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto"
             >
               <button
                 onClick={() => setIsModalOpen(false)}

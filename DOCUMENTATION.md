@@ -76,6 +76,18 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 - **src/context:** Global durum yönetimi (AuthContext).
 - **src/lib:** Axios instance ve yardımcı araçlar (`api.ts`, `utils.ts`).
 
+### 6.1 Mobil Tasarım Standardı
+
+**Tüm frontend değişiklikleri mobil-uyumlu olmak ZORUNDADIR.**
+
+Tasarım sistemi **Tailwind CSS 4** ile mobil-önce yaklaşımıyla yazılmalıdır:
+- Base class mobil içindir, `sm:` / `md:` / `lg:` ile masaüstüne doğru büyür
+- Sabit genişlikler (`w-96`, `w-64`) responsive alternatifsiz kullanılamaz
+- Dashboard sidebar mobilde overlay drawer olarak davranır
+- Navigasyon linkleri mobilde gizlenirse hamburger menü zorunludur
+
+Detaylı kurallar ve devam eden fix planı için bkz: [`CLAUDE.md`](./CLAUDE.md)
+
 ---
 
 ## 7. Geliştirme ve Çalıştırma Akışı

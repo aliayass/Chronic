@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node_modules/.bin/tsc --noEmit)",
+      "Bash(npm run *)",
+      "Bash(npx next *)",
+      "Bash(ls \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\frontend\\\\node_modules\\\\.bin\\\\next\" 2>&1)",
+      "Bash(\"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\frontend\\\\node_modules\\\\.bin\\\\next\" dev *)",
+      "Bash(cmd /c mklink /J \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\.claude\\\\worktrees\\\\interesting-ride-e5bf2a\\\\frontend\\\\node_modules\" \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\frontend\\\\node_modules\")",
+      "Bash(node_modules/.bin/next dev *)",
+      "Bash(TURBOPACK=0 node_modules/.bin/next dev --port 3001)",
+      "PowerShell(Remove-Item -Path \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\.claude\\\\worktrees\\\\interesting-ride-e5bf2a\\\\frontend\\\\node_modules\" -Force -Confirm:$false)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(netstat -ano)",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer",
+      "mcp__Claude_in_Chrome__resize_window",
+      "mcp__Claude_in_Chrome__javascript_tool",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }; Write-Output \"Port 3001 temizlendi\")",
+      "Bash(NODE_OPTIONS=\"--max-old-space-size=8192\" node_modules/.bin/next dev --port 3001)",
+      "mcp__Claude_in_Chrome__read_network_requests",
+      "Read(//c/Users/ali65/BirMuhendisinGunlugu/frontend/**)",
+      "Bash(cp \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\frontend\\\\.env.local\" \"C:\\\\Users\\\\ali65\\\\BirMuhendisinGunlugu\\\\.claude\\\\worktrees\\\\interesting-ride-e5bf2a\\\\frontend\\\\.env.local\" && echo \"Kopyalandı\")",
+      "Bash(git add *)"
+    ]
+  }
+}

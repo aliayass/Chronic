@@ -15,6 +15,16 @@ This file contains the core principles and coding standards for this project. An
 - **Security:** NEVER hardcode secrets. Always use `.env` or Environment Variables.
 - **Components:** Use TailwindCSS and Lucide-React icons. Follow the existing "Glassmorphism" design system.
 
+## 📱 Mobile-First UI Rule (MANDATORY)
+- **Every new UI component or page MUST be mobile-responsive.**
+- Write Tailwind mobile-first: `px-4 sm:px-6 md:px-8` — never use a fixed desktop value as the base.
+- Never use fixed-width classes (`w-96`, `w-64`) without a responsive override (`w-full max-w-sm sm:w-96`).
+- Never hide navigation with `hidden md:flex` without providing a mobile alternative (hamburger menu, bottom nav, etc.).
+- Typography must scale down: `text-2xl sm:text-3xl md:text-4xl` — never a single fixed size.
+- Dashboard sidebars must behave as overlay drawers on mobile (not push content, not overlap permanently).
+- Verify each change at iPhone SE (375px) width before committing.
+- See `CLAUDE.md` for the full mobile fix plan and detailed rules.
+
 ## 🔄 Workflow
 - **Git:** Always use descriptive commit messages (e.g., `feat:`, `fix:`, `docs:`).
 - **Docker:** All backend dependencies (Redis, Postgres context) should be managed via `docker-compose`.

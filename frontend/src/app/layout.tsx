@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
@@ -8,6 +8,12 @@ import { Toaster } from "sonner";
 export const metadata: Metadata = {
   title: "Bir Mühendisin Günlüğü",
   description: "Mühendisler için dijital asistan ve not defteri.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({

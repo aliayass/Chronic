@@ -156,9 +156,25 @@ export default function JournalPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Calendar */}
+        {/* Calendar — hidden on mobile, replaced by date input */}
         <div className="lg:col-span-1">
-          <div className="glass border border-white/5 rounded-2xl p-5 sticky top-4">
+          {/* Mobile date picker */}
+          <div className="lg:hidden glass border border-white/5 rounded-2xl p-4 flex items-center gap-3">
+            <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
+            <input
+              type="date"
+              onChange={(e) => setSelectedDate(e.target.value ? new Date(e.target.value) : null)}
+              className="flex-1 bg-transparent text-sm focus:outline-none text-foreground"
+            />
+            {selectedDate && (
+              <button onClick={() => setSelectedDate(null)} className="text-muted-foreground hover:text-foreground">
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Desktop calendar */}
+          <div className="hidden lg:block glass border border-white/5 rounded-2xl p-5 sticky top-4">
             {/* Month navigation */}
             <div className="flex items-center justify-between mb-4">
               <button

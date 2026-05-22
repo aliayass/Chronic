@@ -32,7 +32,7 @@ const navItems = [
 ];
 
 function DashboardInner({ children }: { children: React.ReactNode }) {
-  const [isSidebarOpen, setSidebarOpen] = useState(true);
+  const [isSidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
   const { user, loading, logout } = useAuth();
   const router = useRouter();
@@ -54,11 +54,19 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background flex overflow-hidden">
+      {/* Mobile overlay */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <aside
         className={cn(
-          "glass h-screen border-r border-white/5 transition-all duration-300 z-40 fixed md:relative flex flex-col",
-          isSidebarOpen ? "w-64" : "w-20"
+          "glass h-screen border-r border-white/5 transition-all duration-300 z-40 fixed flex flex-col",
+          isSidebarOpen ? "w-64 translate-x-0" : "-translate-x-full md:translate-x-0 md:w-20"
         )}
       >
         <div className="p-6 flex items-center justify-between">
@@ -81,7 +89,7 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
           {navItems.map((item) => {
             const isActive = item.href === '/dashboard' ? pathname === item.href : pathname.startsWith(item.href);
             return (
-              <Link key={item.name} href={item.href}>
+              <Link key={item.name} href={item.href} onClick={() => setSidebarOpen(false)}>
                 <div className={cn(
                   "flex items-center gap-4 p-4 rounded-2xl transition-all group",
                   isActive
@@ -120,18 +128,28 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden">
+      {/* Main Content — always full width on mobile (sidebar is overlay) */}
+      <main className="flex-1 flex flex-col h-screen overflow-hidden w-full">
         {/* Topbar */}
-        <header className="h-20 border-b border-white/5 flex items-center justify-between px-8 glass">
-          <div className="relative w-96 group">
+        <header className="h-16 sm:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 glass gap-3">
+          {/* Hamburger for mobile */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="rounded-xl shrink-0"
+            onClick={() => setSidebarOpen(true)}
+          >
+            <Menu className="w-5 h-5" />
+          </Button>
+
+          <div className="relative flex-1 max-w-xs sm:max-w-sm md:max-w-md group">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Notlarda veya görevlerde ara..."
-              className="w-full h-11 pl-11 pr-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+              placeholder="Ara..."
+              className="w-full h-10 sm:h-11 pl-11 pr-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
             />
             {searchQuery && (
               <button
@@ -143,13 +161,13 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
             )}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <Button variant="ghost" size="icon" className="rounded-xl relative">
               <Bell className="w-5 h-5" />
               <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
             </Button>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary p-[1px]">
-              <div className="w-full h-full rounded-xl bg-background flex items-center justify-center font-bold text-sm">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-primary to-secondary p-[1px]">
+              <div className="w-full h-full rounded-xl bg-background flex items-center justify-center font-bold text-xs sm:text-sm">
                 {user?.fullName?.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase() || 'ME'}
               </div>
             </div>
@@ -157,7 +175,7 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page Content */}
-        <section className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <section className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 custom-scrollbar">
           {children}
         </section>
       </main>

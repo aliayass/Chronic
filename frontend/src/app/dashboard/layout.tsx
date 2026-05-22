@@ -39,6 +39,19 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
   const { searchQuery, setSearchQuery } = useSearch();
 
   useEffect(() => {
+    if (window.innerWidth < 768) {
+      setSidebarOpen(false);
+    }
+  }, []);
+
+  // Close sidebar on route change on mobile
+  useEffect(() => {
+    if (window.innerWidth < 768) {
+      setSidebarOpen(false);
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     if (!loading && !user) {
       router.push('/login');
     }
@@ -54,11 +67,22 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background flex overflow-hidden">
+      {/* Mobile backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-30 md:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <aside
         className={cn(
-          "glass h-screen border-r border-white/5 transition-all duration-300 z-40 fixed md:relative flex flex-col",
-          isSidebarOpen ? "w-64" : "w-20"
+          "glass h-screen border-r border-white/5 transition-all duration-300 z-40 flex flex-col",
+          "fixed md:relative",
+          isSidebarOpen
+            ? "w-64 translate-x-0"
+            : "-translate-x-full md:translate-x-0 md:w-20"
         )}
       >
         <div className="p-6 flex items-center justify-between">
@@ -88,7 +112,7 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
                     ? "bg-primary text-white shadow-lg shadow-primary/20"
                     : "hover:bg-white/5 text-muted-foreground hover:text-foreground"
                 )}>
-                  <item.icon className={cn("w-6 h-6", isActive ? "text-white" : "group-hover:text-primary")} />
+                  <item.icon className={cn("w-6 h-6 shrink-0", isActive ? "text-white" : "group-hover:text-primary")} />
                   {isSidebarOpen && <span className="font-medium">{item.name}</span>}
                 </div>
               </Link>
@@ -121,29 +145,41 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden">
+      <main className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
         {/* Topbar */}
-        <header className="h-20 border-b border-white/5 flex items-center justify-between px-8 glass">
-          <div className="relative w-96 group">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Notlarda veya görevlerde ara..."
-              className="w-full h-11 pl-11 pr-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+        <header className="h-16 md:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 gap-4 glass shrink-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            {/* Mobile hamburger */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden rounded-xl shrink-0"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <Menu className="w-5 h-5" />
+            </Button>
+
+            <div className="relative w-full sm:w-64 md:w-96 group">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Ara..."
+                className="w-full h-11 pl-11 pr-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 shrink-0">
             <Button variant="ghost" size="icon" className="rounded-xl relative">
               <Bell className="w-5 h-5" />
               <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
@@ -157,7 +193,7 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page Content */}
-        <section className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+        <section className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
           {children}
         </section>
       </main>

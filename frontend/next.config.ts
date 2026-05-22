@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // ngrok ve benzeri tüneller için host kontrolünü kapat
+  allowedDevOrigins: ["*"],
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${process.env.BACKEND_URL || "http://localhost:5000"}/api/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -350,7 +350,7 @@ export default function ProjectsPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md relative shadow-2xl"
+              className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto"
             >
               <button
                 onClick={() => setIsTaskModalOpen(false)}

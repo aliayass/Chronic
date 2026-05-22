@@ -28,6 +28,17 @@ import {
 } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { toast } from 'sonner';
+import { JSONContent } from '@tiptap/react';
+import { jsonToText } from '@/lib/ai';
+
+function getPreviewText(raw: string): string {
+  if (!raw?.trim()) return '';
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed?.type === 'doc') return jsonToText(parsed as JSONContent);
+  } catch { /* plain text */ }
+  return raw;
+}
 
 interface JournalEntry {
   id: string;
@@ -276,7 +287,7 @@ export default function JournalPage() {
                         {format(parseISO(entry.createdAt), 'HH:mm')}
                       </span>
                     </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">{entry.content}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{getPreviewText(entry.content)}</p>
                   </div>
                 ))}
               </motion.div>

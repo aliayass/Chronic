@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Auth;
+﻿using Chronic.Application.DTOs.Auth;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Auth.Commands.Login;
+namespace Chronic.Application.Features.Auth.Commands.Login;
 
 public record LoginCommand(string Email, string Password) : IRequest<AuthResponseDto>;

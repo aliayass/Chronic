@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dashboard;
-using BirMuhendisinGunlugu.Application.Interfaces.Dashboard;
+﻿using Chronic.Application.DTOs.Dashboard;
+using Chronic.Application.Interfaces.Dashboard;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Dashboard.Queries;
+namespace Chronic.Application.Features.Dashboard.Queries;
 
 public record GetDashboardChartsQuery(string UserId, int Days = 7) : IRequest<DashboardChartsDto>;
 

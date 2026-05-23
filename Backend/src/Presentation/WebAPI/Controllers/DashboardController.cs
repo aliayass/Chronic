@@ -1,10 +1,10 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dashboard;
-using BirMuhendisinGunlugu.Application.Features.Dashboard.Queries;
+﻿using Chronic.Application.DTOs.Dashboard;
+using Chronic.Application.Features.Dashboard.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [Authorize]
 [ApiController]

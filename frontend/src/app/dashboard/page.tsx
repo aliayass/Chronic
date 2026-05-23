@@ -66,6 +66,45 @@ interface Project { id: string; name: string }
 const MOODS = ['Harika', 'İyi', 'Nötr', 'Yorgun', 'Zor'];
 const CHART_DAYS = [7, 14, 30] as const;
 
+const staggerContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
+};
+const fadeUpItem = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+};
+
+function useCountUp(target: number, duration = 1000) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (target === 0) { setCount(0); return; }
+    const startTime = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min((now - startTime) / duration, 1);
+      setCount(Math.floor((1 - Math.pow(1 - p, 3)) * target));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    const id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [target, duration]);
+  return count;
+}
+
+function useTypewriter(text: string, speed = 45) {
+  const [displayed, setDisplayed] = useState('');
+  useEffect(() => {
+    setDisplayed('');
+    let i = 0;
+    const id = setInterval(() => {
+      setDisplayed(text.slice(0, ++i));
+      if (i >= text.length) clearInterval(id);
+    }, speed);
+    return () => clearInterval(id);
+  }, [text, speed]);
+  return displayed;
+}
+
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function DashboardPage() {
@@ -97,6 +136,7 @@ export default function DashboardPage() {
 
   const router = useRouter();
   const { searchQuery } = useSearch();
+  const greeting = useTypewriter('Hoş Geldin!', 45);
 
   const fetchDashboardData = useCallback(async () => {
     try {
@@ -242,7 +282,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Hoş Geldin, Mühendis!</h1>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Hoş Geldin!</h1>
           <p className="text-muted-foreground">
             {searchQuery ? `"${searchQuery}" için arama sonuçları` : 'İşte bugünlük genel bakışın.'}
           </p>

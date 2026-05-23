@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($port3000 = \\(netstat -ano | findstr \":3000 \" | findstr LISTENING | ForEach-Object { \\($_ -split \"\\\\s+\"\\)[-1] } | Select-Object -First 1\\); Stop-Process -Id $port3000 -Force; Write-Host \"Killed PID $port3000\")",
+      "PowerShell(netstat -ano)"
+    ]
+  }
+}

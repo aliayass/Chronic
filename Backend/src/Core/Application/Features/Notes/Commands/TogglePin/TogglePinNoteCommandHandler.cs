@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Notes;
-using BirMuhendisinGunlugu.Application.Interfaces.Notes;
+﻿using Chronic.Application.DTOs.Notes;
+using Chronic.Application.Interfaces.Notes;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Notes.Commands.TogglePin;
+namespace Chronic.Application.Features.Notes.Commands.TogglePin;
 
 public class TogglePinNoteCommandHandler : IRequestHandler<TogglePinNoteCommand, NoteDto>
 {

@@ -25,7 +25,7 @@ export default function Home() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-primary/20 text-sm font-medium text-primary mb-4">
             <Zap className="w-4 h-4 fill-primary" />
-            <span>Yeni Nesil Mühendis Defteri</span>
+            <span>Yeni Nesil Çalışma Defteri</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black tracking-tight leading-tight">
@@ -36,8 +36,8 @@ export default function Home() {
           </h1>
 
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Bir mühendisin ihtiyaç duyduğu her şey tek platformda. Teknik notlar, proje yönetimi, 
-            AI destekli kod analizi ve profesyonel blog deneyimi.
+            Her şey tek platformda. Notlar, proje yönetimi,
+            AI destekli içerik analizi ve profesyonel blog deneyimi.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
@@ -83,7 +83,7 @@ export default function Home() {
       <section className="px-4 sm:px-6 md:px-8 py-24 bg-surface-muted/50 relative">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16 space-y-4">
-            <h2 className="text-4xl font-bold">Her Şey Mühendisler İçin Tasarlandı</h2>
+            <h2 className="text-4xl font-bold">Her Şey Üretkenliğin İçin Tasarlandı</h2>
             <p className="text-muted-foreground text-lg">Karmaşık projelerinizi ve fikirlerinizi düzene sokun.</p>
           </div>
 
@@ -109,7 +109,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="px-4 md:px-8 py-12 border-t border-white/5 text-center text-muted-foreground">
-        <p>© 2024 Bir Mühendisin Günlüğü. Tüm hakları saklıdır.</p>
+        <p>© 2024 Chronic. Tüm hakları saklıdır.</p>
       </footer>
     </main>
   );

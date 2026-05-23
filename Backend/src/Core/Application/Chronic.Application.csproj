@@ -1,7 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\Domain\BirMuhendisinGunlugu.Domain.csproj" />
+    <ProjectReference Include="..\Domain\Chronic.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>

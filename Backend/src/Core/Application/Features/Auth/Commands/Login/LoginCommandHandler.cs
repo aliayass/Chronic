@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Auth;
-using BirMuhendisinGunlugu.Application.Interfaces.Auth;
+﻿using Chronic.Application.DTOs.Auth;
+using Chronic.Application.Interfaces.Auth;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Auth.Commands.Login;
+namespace Chronic.Application.Features.Auth.Commands.Login;
 
 public class LoginCommandHandler : IRequestHandler<LoginCommand, AuthResponseDto>
 {

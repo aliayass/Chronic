@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Journals;
-using BirMuhendisinGunlugu.Application.Interfaces.Journals;
+﻿using Chronic.Application.DTOs.Journals;
+using Chronic.Application.Interfaces.Journals;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Journals.Commands.Create;
+namespace Chronic.Application.Features.Journals.Commands.Create;
 
 public class CreateJournalCommandHandler : IRequestHandler<CreateJournalCommand, JournalDto>
 {

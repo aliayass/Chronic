@@ -24,10 +24,10 @@ const Navbar = () => {
             <Terminal className="w-6 h-6 text-white" />
           </div>
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary hidden sm:inline">
-            Bir Mühendisin Günlüğü
+            Chronic
           </span>
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary sm:hidden">
-            BMG
+            Chronic
           </span>
         </Link>
 
@@ -69,8 +69,9 @@ const Navbar = () => {
           )}
 
           <button
+            type="button"
             className="md:hidden p-2 rounded-xl glass border border-white/10 text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => setIsMenuOpen(prev => !prev)}
             aria-label="Menü"
           >
             {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -78,13 +79,8 @@ const Navbar = () => {
         </div>
       </motion.nav>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
+      {isMenuOpen && (
+          <div
             className="md:hidden mt-2 glass rounded-2xl border border-white/10 p-4 flex flex-col gap-2"
           >
             <Link
@@ -134,9 +130,8 @@ const Navbar = () => {
                 </>
               )}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   );
 };

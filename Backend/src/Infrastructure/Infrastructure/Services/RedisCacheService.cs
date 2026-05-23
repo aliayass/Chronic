@@ -1,9 +1,9 @@
-using System.Text.Json;
-using BirMuhendisinGunlugu.Application.Interfaces.Caching;
+﻿using System.Text.Json;
+using Chronic.Application.Interfaces.Caching;
 using Microsoft.Extensions.Configuration;
 using StackExchange.Redis;
 
-namespace BirMuhendisinGunlugu.Infrastructure.Services;
+namespace Chronic.Infrastructure.Services;
 
 public class RedisCacheService : ICacheService
 {

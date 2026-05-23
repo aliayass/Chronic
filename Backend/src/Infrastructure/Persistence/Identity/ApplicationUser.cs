@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 
-namespace BirMuhendisinGunlugu.Persistence.Identity;
+namespace Chronic.Persistence.Identity;
 
 public class ApplicationUser : IdentityUser
 {

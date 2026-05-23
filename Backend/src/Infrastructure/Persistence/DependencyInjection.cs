@@ -1,20 +1,20 @@
-using BirMuhendisinGunlugu.Application.Interfaces.Auth;
-using BirMuhendisinGunlugu.Application.Interfaces.Blog;
-using BirMuhendisinGunlugu.Application.Interfaces.Dashboard;
-using BirMuhendisinGunlugu.Application.Interfaces.Dictionary;
-using BirMuhendisinGunlugu.Application.Interfaces.Journals;
-using BirMuhendisinGunlugu.Application.Interfaces.Notes;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
-using BirMuhendisinGunlugu.Persistence.Contexts;
-using BirMuhendisinGunlugu.Persistence.Identity;
-using BirMuhendisinGunlugu.Persistence.Repositories;
-using BirMuhendisinGunlugu.Persistence.Services;
+﻿using Chronic.Application.Interfaces.Auth;
+using Chronic.Application.Interfaces.Blog;
+using Chronic.Application.Interfaces.Dashboard;
+using Chronic.Application.Interfaces.Dictionary;
+using Chronic.Application.Interfaces.Journals;
+using Chronic.Application.Interfaces.Notes;
+using Chronic.Application.Interfaces.Projects;
+using Chronic.Persistence.Contexts;
+using Chronic.Persistence.Identity;
+using Chronic.Persistence.Repositories;
+using Chronic.Persistence.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BirMuhendisinGunlugu.Persistence;
+namespace Chronic.Persistence;
 
 public static class DependencyInjection
 {

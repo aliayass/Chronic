@@ -1,9 +1,9 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dashboard;
-using BirMuhendisinGunlugu.Application.Interfaces.Dashboard;
-using BirMuhendisinGunlugu.Persistence.Contexts;
+﻿using Chronic.Application.DTOs.Dashboard;
+using Chronic.Application.Interfaces.Dashboard;
+using Chronic.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace BirMuhendisinGunlugu.Persistence.Repositories;
+namespace Chronic.Persistence.Repositories;
 
 public class DashboardRepository : IDashboardRepository
 {

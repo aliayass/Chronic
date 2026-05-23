@@ -1,15 +1,15 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Features.Tasks.Commands.Create;
-using BirMuhendisinGunlugu.Application.Features.Tasks.Commands.Delete;
-using BirMuhendisinGunlugu.Application.Features.Tasks.Commands.UpdateStatus;
-using BirMuhendisinGunlugu.Application.Features.Tasks.Queries.GetAllByUser;
-using BirMuhendisinGunlugu.Application.Features.Tasks.Queries.GetByProject;
+﻿using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Features.Tasks.Commands.Create;
+using Chronic.Application.Features.Tasks.Commands.Delete;
+using Chronic.Application.Features.Tasks.Commands.UpdateStatus;
+using Chronic.Application.Features.Tasks.Queries.GetAllByUser;
+using Chronic.Application.Features.Tasks.Queries.GetByProject;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -38,7 +38,7 @@ public class TasksController : ControllerBase
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateTaskDto dto)
     {
-        var result = await _mediator.Send(new BirMuhendisinGunlugu.Application.Features.Tasks.Commands.Update.UpdateTaskCommand(id, dto.Title, dto.Description, dto.Status, dto.Priority, dto.DueDate));
+        var result = await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Update.UpdateTaskCommand(id, dto.Title, dto.Description, dto.Status, dto.Priority, dto.DueDate));
         return Ok(result);
     }
 
@@ -56,7 +56,7 @@ public class TasksController : ControllerBase
     [HttpPatch("{id:guid}/toggle")]
     public async Task<IActionResult> Toggle(Guid id)
     {
-        var result = await _mediator.Send(new BirMuhendisinGunlugu.Application.Features.Tasks.Commands.Update.ToggleTaskCommand(id));
+        var result = await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Update.ToggleTaskCommand(id));
         return Ok(result);
     }
 

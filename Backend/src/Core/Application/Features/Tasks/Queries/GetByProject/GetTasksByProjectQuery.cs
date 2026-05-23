@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
+﻿using Chronic.Application.DTOs.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Tasks.Queries.GetByProject;
+namespace Chronic.Application.Features.Tasks.Queries.GetByProject;
 
 public record GetTasksByProjectQuery(Guid ProjectId) : IRequest<List<TaskDto>>;

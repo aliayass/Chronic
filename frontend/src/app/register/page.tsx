@@ -82,7 +82,7 @@ export default function RegisterPage() {
             </div>
           </Link>
           <h1 className="text-4xl font-black tracking-tight">Yeni Bir Başlangıç</h1>
-          <p className="text-muted-foreground">Mühendislik serüvenine bugün katıl.</p>
+          <p className="text-muted-foreground">Chronic serüvenine bugün katıl.</p>
         </div>
 
         <form onSubmit={handleRegister} className="glass p-5 sm:p-10 rounded-[2.5rem] border-white/5 space-y-6 shadow-2xl">

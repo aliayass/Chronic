@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
+﻿using Chronic.Application.DTOs.Projects;
 
-namespace BirMuhendisinGunlugu.Application.Interfaces.Projects;
+namespace Chronic.Application.Interfaces.Projects;
 
 public interface IProjectRepository
 {

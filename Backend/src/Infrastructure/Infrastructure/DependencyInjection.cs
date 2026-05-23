@@ -1,14 +1,14 @@
-using System.Text;
-using BirMuhendisinGunlugu.Application.Interfaces.Auth;
-using BirMuhendisinGunlugu.Application.Interfaces.AI;
-using BirMuhendisinGunlugu.Application.Interfaces.Caching;
-using BirMuhendisinGunlugu.Infrastructure.Services;
+﻿using System.Text;
+using Chronic.Application.Interfaces.Auth;
+using Chronic.Application.Interfaces.AI;
+using Chronic.Application.Interfaces.Caching;
+using Chronic.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 
-namespace BirMuhendisinGunlugu.Infrastructure;
+namespace Chronic.Infrastructure;
 
 public static class DependencyInjection
 {

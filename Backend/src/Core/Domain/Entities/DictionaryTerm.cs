@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Domain.Common;
+﻿using Chronic.Domain.Common;
 
-namespace BirMuhendisinGunlugu.Domain.Entities;
+namespace Chronic.Domain.Entities;
 
 public class DictionaryTerm : BaseEntity
 {

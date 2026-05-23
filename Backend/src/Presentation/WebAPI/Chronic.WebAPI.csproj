@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -16,9 +16,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Application\BirMuhendisinGunlugu.Application.csproj" />
-    <ProjectReference Include="..\..\Infrastructure\Infrastructure\BirMuhendisinGunlugu.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\Infrastructure\Persistence\BirMuhendisinGunlugu.Persistence.csproj" />
+    <ProjectReference Include="..\..\Core\Application\Chronic.Application.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Infrastructure\Chronic.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Persistence\Chronic.Persistence.csproj" />
   </ItemGroup>
 
 </Project>

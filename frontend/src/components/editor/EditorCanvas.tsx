@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect, useCallback, ReactNode } from 'react';
 import type { JSONContent } from '@tiptap/react';
 import {
-  ArrowLeft, Save, Loader2, Sparkles, Pin, Wand2, BookOpen,
+  ArrowLeft, Save, Loader2, Sparkles, Pin, Wand2, BookOpen, X,
 } from 'lucide-react';
 import { marked } from 'marked';
 import { formatDistanceToNow } from 'date-fns';
@@ -111,6 +111,10 @@ export function EditorCanvas({
   };
 
   const tagList = tags.split(',').map(t => t.trim()).filter(Boolean);
+
+  const removeTag = (tag: string) => {
+    setTags(tagList.filter(t => t !== tag).join(', '));
+  };
   const wordCount = content ? jsonToText(content).split(/\s+/).filter(Boolean).length : 0;
   const charCount = content ? jsonToText(content).length : 0;
 
@@ -266,8 +270,16 @@ export function EditorCanvas({
               {tagList.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   {tagList.map(t => (
-                    <span key={t} className="text-xs text-muted-foreground bg-white/5 border border-white/10 rounded px-1.5 py-0.5">
+                    <span key={t} className="flex items-center gap-1 text-xs text-muted-foreground bg-white/5 border border-white/10 rounded px-1.5 py-0.5">
                       #{t}
+                      <button
+                        type="button"
+                        onClick={() => removeTag(t)}
+                        className="hover:text-red-400 transition-colors"
+                        aria-label={`${t} etiketini kaldır`}
+                      >
+                        <X className="w-2.5 h-2.5" />
+                      </button>
                     </span>
                   ))}
                 </div>

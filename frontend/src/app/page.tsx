@@ -1,131 +1,157 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight, Code, Zap, Shield, Globe, BookOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import Navbar from "@/components/layout/Navbar";
+import React from 'react';
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import Navbar from '@/components/layout/Navbar';
+import { Hero } from '@/components/landing/Hero';
+import { Features } from '@/components/landing/Features';
+import { Pricing } from '@/components/landing/Pricing';
+import { Footer } from '@/components/landing/Footer';
+import { ArrowRight, FileText, Zap, Book } from 'lucide-react';
+import { staggerContainer, staggerItem } from '@/lib/animations';
 
-export default function Home() {
+function HowItWorks() {
+  const steps = [
+    {
+      num: '01',
+      title: 'Not Oluştur',
+      desc: 'Markdown ile hızlıca teknik notlar, fikirler veya günlükler yaz. Hiyerarşik yapı ile düzenle.',
+      icon: FileText,
+      color: '#7c5cff',
+    },
+    {
+      num: '02',
+      title: 'AI Analiz',
+      desc: 'Notunuzu AI ile özetle, eksikleri bul, benzer içeriklerle karşılaştır ve akıllı öneriler al.',
+      icon: Zap,
+      color: '#00d4a8',
+    },
+    {
+      num: '03',
+      title: 'Blog\'a Dönüştür',
+      desc: 'Tek tıkla notunu profesyonel bir blog yazısına dönüştür ve dünyayla paylaş.',
+      icon: Book,
+      color: '#a78bfa',
+    },
+  ];
+
   return (
-    <main className="relative min-h-screen overflow-hidden">
-      <Navbar />
-
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 md:px-8 flex flex-col items-center justify-center min-h-screen text-center">
-        {/* Background Gradient Orbs */}
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[120px] -z-10 animate-pulse" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/20 rounded-full blur-[120px] -z-10 animate-pulse" />
-
+    <section id="how-it-works" className="relative py-24 px-4">
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 1, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl space-y-8"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-80px' }}
+          className="text-center mb-16 space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border-primary/20 text-sm font-medium text-primary mb-4">
-            <Zap className="w-4 h-4 fill-primary" />
-            <span>Yeni Nesil Çalışma Defteri</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-black tracking-tight leading-tight">
-            Geleceği <br />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">
-              Not Edin.
-            </span>
-          </h1>
-
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Her şey tek platformda. Notlar, proje yönetimi,
-            AI destekli içerik analizi ve profesyonel blog deneyimi.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <Button size="lg" className="h-14 px-8 text-lg bg-primary hover:bg-primary-dark group">
-              Hemen Başlayın
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button size="lg" variant="outline" className="h-14 px-8 text-lg glass border-white/10">
-              Nasıl Çalışır?
-            </Button>
-          </div>
+          <motion.div variants={staggerItem} className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00d4a8]/10 border border-[#00d4a8]/20 text-xs font-medium text-[#00d4a8]">
+            Nasıl Çalışır?
+          </motion.div>
+          <motion.h2 variants={staggerItem} className="text-4xl md:text-5xl font-black text-[#f5f3ff] tracking-tight">
+            3 Adımda Üret
+          </motion.h2>
         </motion.div>
 
-        {/* Hero Image / Illustration */}
-        <motion.div
-          initial={{ opacity: 1, scale: 1, y: 0 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="mt-20 w-full max-w-6xl relative"
-        >
-          <div className="relative aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 border border-white/10">
-            <Image
-              src="/hero.png"
-              alt="Engineer Workspace"
-              fill
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-          </div>
-          
-          {/* Floating Feature Tags */}
-          <div className="hidden sm:block absolute -top-6 -left-6 glass p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '4s' }}>
-            <Code className="text-primary w-6 h-6" />
-          </div>
-          <div className="hidden sm:block absolute top-1/2 -right-8 glass p-4 rounded-2xl shadow-xl animate-bounce" style={{ animationDuration: '3s' }}>
-            <Globe className="text-accent w-6 h-6" />
-          </div>
-        </motion.div>
-      </section>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          {/* Connector line */}
+          <div className="absolute top-10 left-1/6 right-1/6 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent hidden md:block" />
 
-      {/* Features Grid */}
-      <section className="px-4 sm:px-6 md:px-8 py-24 bg-surface-muted/50 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="text-4xl font-bold">Her Şey Üretkenliğin İçin Tasarlandı</h2>
-            <p className="text-muted-foreground text-lg">Karmaşık projelerinizi ve fikirlerinizi düzene sokun.</p>
-          </div>
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.num}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.15, duration: 0.5, ease: 'easeOut' }}
+              whileHover={{ y: -6 }}
+              className="glass rounded-2xl p-8 border border-white/8 hover:border-white/15 relative group transition-all"
+            >
+              <div
+                className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ background: `radial-gradient(circle at 30% 20%, ${step.color}12, transparent 60%)` }}
+              />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <FeatureCard 
-              icon={<BookOpen className="w-8 h-8 text-primary" />}
-              title="Teknik Notlar"
-              description="Markdown destekli, hiyerarşik not tutma sistemi ile teknik bilgilerinizi kristalleştirin."
-            />
-            <FeatureCard 
-              icon={<Zap className="w-8 h-8 text-secondary" />}
-              title="AI Destekli"
-              description="OpenAI entegrasyonu ile notlarınızı özetleyin ve kod parçacıklarını anında analiz edin."
-            />
-            <FeatureCard 
-              icon={<Shield className="w-8 h-8 text-accent" />}
-              title="Güvenli Veri"
-              description="Tüm verileriniz şifrelenmiş olarak saklanır ve sadece size özeldir."
-            />
-          </div>
+              <div className="relative z-10">
+                <div className="flex items-center justify-between mb-6">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center"
+                    style={{ background: `${step.color}18`, border: `1px solid ${step.color}30` }}
+                  >
+                    <step.icon className="w-5 h-5" style={{ color: step.color }} />
+                  </div>
+                  <span className="text-5xl font-black" style={{ color: `${step.color}20` }}>{step.num}</span>
+                </div>
+                <h3 className="text-xl font-bold text-[#f5f3ff] mb-3">{step.title}</h3>
+                <p className="text-[#a1a1aa] text-sm leading-relaxed">{step.desc}</p>
+              </div>
+            </motion.div>
+          ))}
         </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="px-4 md:px-8 py-12 border-t border-white/5 text-center text-muted-foreground">
-        <p>© 2024 Chronic. Tüm hakları saklıdır.</p>
-      </footer>
-    </main>
+      </div>
+    </section>
   );
 }
 
-function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
+function CTASection() {
   return (
-    <motion.div
-      whileHover={{ y: -10 }}
-      className="p-5 md:p-8 rounded-3xl glass border-white/5 hover:border-primary/30 transition-colors group"
-    >
-      <div className="mb-6 p-4 bg-white/5 rounded-2xl inline-block group-hover:scale-110 transition-transform">
-        {icon}
+    <section className="relative py-24 px-4 overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#7c5cff] opacity-[0.07] rounded-full blur-[100px]" />
+        <div className="absolute inset-0 dot-pattern opacity-40" />
       </div>
-      <h3 className="text-xl font-bold mb-4">{title}</h3>
-      <p className="text-muted-foreground leading-relaxed">{description}</p>
-    </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="max-w-3xl mx-auto text-center relative z-10"
+      >
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-[#7c5cff]/30 text-sm font-medium text-[#a78bfa] mb-8">
+          <Zap className="w-4 h-4 text-[#7c5cff]" />
+          Hemen Başla
+        </div>
+
+        <h2 className="text-5xl md:text-6xl font-black text-[#f5f3ff] tracking-tight mb-6 leading-tight">
+          Üretkenliğini{' '}
+          <span className="gradient-text-animate" style={{ fontFamily: 'Instrument Serif, Georgia, serif', fontStyle: 'italic' }}>
+            bugün başlat.
+          </span>
+        </h2>
+
+        <p className="text-lg text-[#a1a1aa] mb-10 max-w-xl mx-auto">
+          12.000+ kullanıcıya katıl. Kredi kartı gerekmez.
+        </p>
+
+        <Link href="/register">
+          <motion.button
+            whileHover={{ scale: 1.04, boxShadow: '0 0 40px rgba(124,92,255,0.6)' }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl text-base font-semibold text-white relative overflow-hidden group"
+          >
+            <span className="absolute inset-0 bg-gradient-to-r from-[#7c5cff] to-[#a78bfa]" />
+            <span className="absolute inset-0 bg-gradient-to-r from-[#6344ee] to-[#7c5cff] opacity-0 group-hover:opacity-100 transition-opacity" />
+            <span className="relative">Ücretsiz Hesap Oluştur</span>
+            <ArrowRight className="relative w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          </motion.button>
+        </Link>
+      </motion.div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#07060d]">
+      <Navbar />
+      <Hero />
+      <Features />
+      <HowItWorks />
+      <Pricing />
+      <CTASection />
+      <Footer />
+    </main>
   );
 }

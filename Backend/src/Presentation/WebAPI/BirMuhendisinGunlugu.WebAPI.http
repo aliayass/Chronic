@@ -1,6 +1,0 @@
-@BirMuhendisinGunlugu.WebAPI_HostAddress = http://localhost:5265
-
-GET {{BirMuhendisinGunlugu.WebAPI_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

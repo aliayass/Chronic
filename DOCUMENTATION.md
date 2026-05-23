@@ -1,11 +1,11 @@
-# Bir Mühendisin Günlüğü (BMG) - Teknik Dökümantasyon 📚
+# Chronic - Teknik Dökümantasyon 📚
 
-Bu döküman, **Bir Mühendisin Günlüğü** projesinin mimarisini, veritabanı yapısını, backend ve frontend işleyişini detaylı bir şekilde açıklar.
+Bu döküman, **Chronic** projesinin mimarisini, veritabanı yapısını, backend ve frontend işleyişini detaylı bir şekilde açıklar.
 
 ---
 
 ## 1. Proje Genel Bakış
-BMG, mühendislerin teknik bilgilerini, günlüklerini ve projelerini tek bir merkezden yönetebilmeleri için tasarlanmış bir platformdur. Clean Architecture prensipleriyle geliştirilmiş bir .NET backend ve modern bir Next.js frontend'den oluşur.
+Chronic, kullanıcıların bilgilerini, günlüklerini ve projelerini tek bir merkezden yönetebilmeleri için tasarlanmış bir platformdur. Clean Architecture prensipleriyle geliştirilmiş bir .NET backend ve modern bir Next.js frontend'den oluşur.
 
 ## 2. Sistem Mimarisi (Clean Architecture)
 

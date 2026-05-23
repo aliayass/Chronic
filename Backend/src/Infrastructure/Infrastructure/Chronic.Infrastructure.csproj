@@ -1,7 +1,7 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Application\BirMuhendisinGunlugu.Application.csproj" />
+    <ProjectReference Include="..\..\Core\Application\Chronic.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

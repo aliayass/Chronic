@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Tasks.Commands.UpdateStatus;
+namespace Chronic.Application.Features.Tasks.Commands.UpdateStatus;
 
 public class UpdateTaskStatusCommandHandler : IRequestHandler<UpdateTaskStatusCommand, TaskDto>
 {

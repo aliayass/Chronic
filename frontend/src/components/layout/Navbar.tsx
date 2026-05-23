@@ -24,10 +24,10 @@ const Navbar = () => {
             <Terminal className="w-6 h-6 text-white" />
           </div>
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary hidden sm:inline">
-            Bir Mühendisin Günlüğü
+            Chronic
           </span>
           <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary sm:hidden">
-            BMG
+            Chronic
           </span>
         </Link>
 

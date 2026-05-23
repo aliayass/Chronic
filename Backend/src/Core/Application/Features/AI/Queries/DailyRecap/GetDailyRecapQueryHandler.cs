@@ -1,12 +1,12 @@
-using System.Text;
-using BirMuhendisinGunlugu.Application.DTOs.AI;
-using BirMuhendisinGunlugu.Application.Interfaces.AI;
-using BirMuhendisinGunlugu.Application.Interfaces.Journals;
-using BirMuhendisinGunlugu.Application.Interfaces.Notes;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using System.Text;
+using Chronic.Application.DTOs.AI;
+using Chronic.Application.Interfaces.AI;
+using Chronic.Application.Interfaces.Journals;
+using Chronic.Application.Interfaces.Notes;
+using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.AI.Queries.DailyRecap;
+namespace Chronic.Application.Features.AI.Queries.DailyRecap;
 
 public class GetDailyRecapQueryHandler : IRequestHandler<GetDailyRecapQuery, DailyRecapDto>
 {

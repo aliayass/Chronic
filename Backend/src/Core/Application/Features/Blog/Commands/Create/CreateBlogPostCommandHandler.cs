@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.Blog;
-using BirMuhendisinGunlugu.Application.Interfaces.Blog;
+﻿using Chronic.Application.DTOs.Blog;
+using Chronic.Application.Interfaces.Blog;
 using MediatR;
-namespace BirMuhendisinGunlugu.Application.Features.Blog.Commands.Create;
+namespace Chronic.Application.Features.Blog.Commands.Create;
 public class CreateBlogPostCommandHandler : IRequestHandler<CreateBlogPostCommand, BlogPostDto>
 {
     private readonly IBlogRepository _repository;

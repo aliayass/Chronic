@@ -1,4 +1,4 @@
-namespace BirMuhendisinGunlugu.Application.Interfaces.AI;
+﻿namespace Chronic.Application.Interfaces.AI;
 
 public interface IAIService
 {

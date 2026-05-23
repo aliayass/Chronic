@@ -1,5 +1,5 @@
-using BirMuhendisinGunlugu.Application.DTOs.Blog;
-namespace BirMuhendisinGunlugu.Application.Interfaces.Blog;
+﻿using Chronic.Application.DTOs.Blog;
+namespace Chronic.Application.Interfaces.Blog;
 public interface IBlogRepository
 {
     Task<List<BlogPostDto>> GetAllAsync(CancellationToken ct = default);

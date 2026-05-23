@@ -1,4 +1,4 @@
-namespace BirMuhendisinGunlugu.Application.Interfaces.Auth;
+﻿namespace Chronic.Application.Interfaces.Auth;
 
 public interface IJwtService
 {

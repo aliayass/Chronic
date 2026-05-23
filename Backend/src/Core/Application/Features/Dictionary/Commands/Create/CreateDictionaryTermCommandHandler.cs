@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dictionary;
-using BirMuhendisinGunlugu.Application.Interfaces.Dictionary;
+﻿using Chronic.Application.DTOs.Dictionary;
+using Chronic.Application.Interfaces.Dictionary;
 using MediatR;
-namespace BirMuhendisinGunlugu.Application.Features.Dictionary.Commands.Create;
+namespace Chronic.Application.Features.Dictionary.Commands.Create;
 public class CreateDictionaryTermCommandHandler : IRequestHandler<CreateDictionaryTermCommand, DictionaryTermDto>
 {
     private readonly IDictionaryRepository _repository;

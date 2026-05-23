@@ -136,7 +136,7 @@ export default function DashboardPage() {
 
   const router = useRouter();
   const { searchQuery } = useSearch();
-  const greeting = useTypewriter('Hoş Geldin, Mühendis!', 45);
+  const greeting = useTypewriter('Hoş Geldin!', 45);
 
   const fetchDashboardData = useCallback(async () => {
     try {
@@ -282,7 +282,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Hoş Geldin, Mühendis!</h1>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Hoş Geldin!</h1>
           <p className="text-muted-foreground">
             {searchQuery ? `"${searchQuery}" için arama sonuçları` : 'İşte bugünlük genel bakışın.'}
           </p>

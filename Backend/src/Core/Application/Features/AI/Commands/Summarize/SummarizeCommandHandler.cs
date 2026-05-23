@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.AI;
-using BirMuhendisinGunlugu.Application.Interfaces.AI;
+﻿using Chronic.Application.DTOs.AI;
+using Chronic.Application.Interfaces.AI;
 using MediatR;
-namespace BirMuhendisinGunlugu.Application.Features.AI.Commands.Summarize;
+namespace Chronic.Application.Features.AI.Commands.Summarize;
 public class SummarizeCommandHandler : IRequestHandler<SummarizeCommand, AIResponseDto>
 {
     private readonly IAIService _aiService;

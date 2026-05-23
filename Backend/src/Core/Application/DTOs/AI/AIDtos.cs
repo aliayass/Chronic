@@ -1,4 +1,4 @@
-namespace BirMuhendisinGunlugu.Application.DTOs.AI;
+﻿namespace Chronic.Application.DTOs.AI;
 
 public record AISummarizeRequestDto(string Content);
 public record AIExplainCodeRequestDto(string Code, string Language);

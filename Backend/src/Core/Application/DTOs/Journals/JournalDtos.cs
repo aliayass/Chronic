@@ -1,4 +1,4 @@
-namespace BirMuhendisinGunlugu.Application.DTOs.Journals;
+﻿namespace Chronic.Application.DTOs.Journals;
 
 public record JournalDto(Guid Id, string Title, string Content, string Mood, DateTime CreatedAt);
 public record CreateJournalDto(string Title, string Content, string Mood);

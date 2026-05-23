@@ -1,15 +1,15 @@
-using BirMuhendisinGunlugu.Application.DTOs.Notes;
-using BirMuhendisinGunlugu.Application.Features.Notes.Commands.Create;
-using BirMuhendisinGunlugu.Application.Features.Notes.Commands.Delete;
-using BirMuhendisinGunlugu.Application.Features.Notes.Commands.TogglePin;
-using BirMuhendisinGunlugu.Application.Features.Notes.Commands.Update;
-using BirMuhendisinGunlugu.Application.Features.Notes.Queries.GetAll;
+﻿using Chronic.Application.DTOs.Notes;
+using Chronic.Application.Features.Notes.Commands.Create;
+using Chronic.Application.Features.Notes.Commands.Delete;
+using Chronic.Application.Features.Notes.Commands.TogglePin;
+using Chronic.Application.Features.Notes.Commands.Update;
+using Chronic.Application.Features.Notes.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

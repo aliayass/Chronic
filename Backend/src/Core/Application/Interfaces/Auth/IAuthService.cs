@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Auth;
+﻿using Chronic.Application.DTOs.Auth;
 
-namespace BirMuhendisinGunlugu.Application.Interfaces.Auth;
+namespace Chronic.Application.Interfaces.Auth;
 
 public interface IAuthService
 {

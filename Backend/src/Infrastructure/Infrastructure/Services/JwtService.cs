@@ -1,12 +1,12 @@
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using BirMuhendisinGunlugu.Application.Interfaces.Auth;
+using Chronic.Application.Interfaces.Auth;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
-namespace BirMuhendisinGunlugu.Infrastructure.Services;
+namespace Chronic.Infrastructure.Services;
 
 public class JwtService : IJwtService
 {

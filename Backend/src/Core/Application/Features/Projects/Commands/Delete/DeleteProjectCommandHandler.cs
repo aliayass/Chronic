@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Projects.Commands.Delete;
+namespace Chronic.Application.Features.Projects.Commands.Delete;
 
 public class DeleteProjectCommandHandler : IRequestHandler<DeleteProjectCommand>
 {

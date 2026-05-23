@@ -15,10 +15,10 @@ import {
   Search,
   Bell,
   CheckSquare,
-  BookMarked
+  BookMarked,
+  Zap,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { SearchProvider, useSearch } from '@/context/SearchContext';
@@ -40,176 +40,232 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
   const { searchQuery, setSearchQuery } = useSearch();
 
   useEffect(() => {
-    if (window.innerWidth < 768) {
-      setSidebarOpen(false);
-    }
+    if (window.innerWidth < 768) setSidebarOpen(false);
   }, []);
 
-  // Close sidebar on route change on mobile
   useEffect(() => {
-    if (window.innerWidth < 768) {
-      setSidebarOpen(false);
-    }
+    if (window.innerWidth < 768) setSidebarOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
+    if (!loading && !user) router.push('/login');
   }, [user, loading, router]);
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center bg-background">Yükleniyor...</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#07060d]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] flex items-center justify-center animate-pulse">
+            <Zap className="w-5 h-5 text-white" />
+          </div>
+          <p className="text-sm text-[#52525b]">Yükleniyor...</p>
+        </div>
+      </div>
+    );
   }
 
-  if (!user) {
-    return null;
-  }
+  if (!user) return null;
+
+  const initials = user.fullName.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-background flex overflow-hidden">
-      {/* Background orbs + grid — fixed, pointer-events-none, z-0 */}
+    <div className="min-h-screen bg-[#07060d] flex overflow-hidden">
+      {/* Fixed background */}
       <div className="fixed inset-0 overflow-hidden z-0 pointer-events-none">
-        <div className="absolute inset-0 grid-pattern opacity-40" />
-        <div className="bg-orb bg-orb-1" />
-        <div className="bg-orb bg-orb-2" />
-        <div className="bg-orb bg-orb-3" />
+        <div className="absolute inset-0 grid-pattern opacity-30" />
+        <div className="bg-orb bg-orb-1" style={{ opacity: 0.04 }} />
+        <div className="bg-orb bg-orb-2" style={{ opacity: 0.03 }} />
       </div>
 
       {/* Mobile backdrop */}
-      {isSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-30 md:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+      <AnimatePresence>
+        {isSidebarOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/60 z-30 md:hidden backdrop-blur-sm"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Sidebar */}
       <aside
         className={cn(
-          "glass h-screen border-r border-white/5 transition-all duration-300 z-40 flex flex-col",
-          "fixed md:relative",
+          'glass-dark h-screen border-r border-white/5 z-40 flex flex-col shrink-0 overflow-hidden',
+          'fixed md:relative transition-all duration-300',
           isSidebarOpen
-            ? "w-64 translate-x-0"
-            : "-translate-x-full md:translate-x-0 md:w-20"
+            ? 'w-60 translate-x-0'
+            : '-translate-x-full md:translate-x-0 md:w-[72px]'
         )}
       >
-        <div className="p-6 flex items-center justify-between">
-          {isSidebarOpen && (
-            <span className="font-black text-lg bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
-              BMG v1.0
-            </span>
-          )}
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setSidebarOpen(!isSidebarOpen)}
-            className="rounded-xl"
-          >
-            {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </Button>
-        </div>
-
-        <nav className="mt-8 px-4 flex-1 space-y-2">
-          {navItems.map((item) => {
-            const isActive = item.href === '/dashboard' ? pathname === item.href : pathname.startsWith(item.href);
-            return (
-              <Link key={item.name} href={item.href}>
-                <div className={cn(
-                  "flex items-center gap-4 p-4 rounded-2xl transition-all duration-200 group relative",
-                  isActive
-                    ? "bg-primary text-white shadow-lg shadow-primary/20 nav-active-glow"
-                    : "hover:bg-white/5 text-muted-foreground hover:text-foreground"
-                )}>
-                  <item.icon className={cn("w-6 h-6 shrink-0 transition-transform duration-200 group-hover:scale-110", isActive ? "text-white" : "group-hover:text-primary")} />
-                  {isSidebarOpen && <span className="font-medium">{item.name}</span>}
+        <div className={cn('flex flex-col h-full w-full', !isSidebarOpen && 'md:items-center')}>
+          {/* Logo row */}
+          <div className={cn('p-4 flex items-center border-b border-white/5 h-16 shrink-0', isSidebarOpen ? 'justify-between' : 'justify-center')}>
+            {isSidebarOpen && (
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] flex items-center justify-center">
+                  <Zap className="w-3.5 h-3.5 text-white" />
                 </div>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="p-4 mt-auto space-y-2">
-          {isSidebarOpen && user && (
-            <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 mb-4">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-white font-bold shrink-0">
-                {user.fullName.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase()}
+                <span className="font-black text-sm tracking-tight gradient-text">Chronic</span>
               </div>
-              <div className="flex-1 overflow-hidden">
-                <p className="text-sm font-medium text-white truncate">{user.fullName}</p>
-                <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-              </div>
-            </div>
-          )}
+            )}
+            <button
+              onClick={() => setSidebarOpen(!isSidebarOpen)}
+              className="p-2 rounded-xl hover:bg-white/5 transition-colors text-[#52525b] hover:text-[#a1a1aa]"
+            >
+              {isSidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
+          </div>
 
-          <Button
-            variant="ghost"
-            onClick={logout}
-            className="w-full justify-start gap-4 p-4 rounded-2xl text-destructive hover:bg-destructive/10 hover:text-destructive"
-          >
-            <LogOut className="w-6 h-6 shrink-0" />
-            {isSidebarOpen && <span className="font-medium">Çıkış Yap</span>}
-          </Button>
+          {/* Nav */}
+          <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+            {navItems.map((item) => {
+              const isActive = item.href === '/dashboard'
+                ? pathname === item.href
+                : pathname.startsWith(item.href);
+
+              return (
+                <Link key={item.name} href={item.href}>
+                  <div
+                    className={cn(
+                      'relative flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors duration-150 cursor-pointer group',
+                      isActive
+                        ? 'text-[#f5f3ff]'
+                        : 'text-[#52525b] hover:text-[#a1a1aa] hover:bg-white/4',
+                      !isSidebarOpen && 'justify-center'
+                    )}
+                  >
+                    {/* Animated active background */}
+                    {isActive && (
+                      <motion.div
+                        layoutId="sidebar-active-bg"
+                        className="absolute inset-0 rounded-xl"
+                        style={{ background: 'rgba(124,92,255,0.12)' }}
+                        transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      />
+                    )}
+
+                    {/* Left accent bar */}
+                    {isActive && (
+                      <motion.div
+                        layoutId="sidebar-accent-bar"
+                        className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 rounded-full bg-[#7c5cff]"
+                        transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                      />
+                    )}
+
+                    <item.icon
+                      className={cn(
+                        'w-[18px] h-[18px] shrink-0 relative z-10 transition-colors',
+                        isActive ? 'text-[#a78bfa]' : 'group-hover:text-[#7c5cff]'
+                      )}
+                    />
+                    {isSidebarOpen && (
+                      <span className="text-sm font-medium relative z-10 truncate">{item.name}</span>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* User card */}
+          <div className="p-3 border-t border-white/5 shrink-0 space-y-2">
+            {isSidebarOpen && user && (
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-white/4 border border-white/6">
+                <div className="relative shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#7c5cff] to-[#00d4a8] flex items-center justify-center text-white text-xs font-bold">
+                    {initials}
+                  </div>
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#00d4a8] border-2 border-[#07060d]" style={{ animation: 'pulse-dot 3s ease-in-out infinite' }} />
+                </div>
+                <div className="flex-1 overflow-hidden">
+                  <p className="text-xs font-semibold text-[#f5f3ff] truncate">{user.fullName}</p>
+                  <p className="text-[10px] text-[#52525b] truncate">{user.email}</p>
+                </div>
+              </div>
+            )}
+
+            {!isSidebarOpen && (
+              <div className="flex justify-center">
+                <div className="relative w-8 h-8 rounded-lg bg-gradient-to-tr from-[#7c5cff] to-[#00d4a8] flex items-center justify-center text-white text-xs font-bold">
+                  {initials}
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#00d4a8] border-2 border-[#07060d]" />
+                </div>
+              </div>
+            )}
+
+            <button
+              onClick={logout}
+              className={cn(
+                'flex items-center gap-3 px-3 py-2.5 rounded-xl text-red-400/70 hover:text-red-400 hover:bg-red-400/8 transition-all w-full text-sm font-medium',
+                !isSidebarOpen && 'justify-center'
+              )}
+            >
+              <LogOut className="w-4 h-4 shrink-0" />
+              {isSidebarOpen && 'Çıkış Yap'}
+            </button>
+          </div>
         </div>
       </aside>
 
-      {/* Main Content */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden min-w-0">
+      {/* Main content */}
+      <main className="flex-1 flex flex-col h-screen overflow-hidden min-w-0 relative z-10">
         {/* Topbar */}
-        <header className="h-16 md:h-20 border-b border-white/5 flex items-center justify-between px-4 md:px-8 gap-4 glass shrink-0">
+        <header className="h-16 border-b border-white/5 flex items-center justify-between px-4 md:px-6 gap-4 glass-dark shrink-0">
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            {/* Mobile hamburger */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden rounded-xl shrink-0"
+            <button
+              className="md:hidden p-2 rounded-xl hover:bg-white/5 transition-colors text-[#52525b]"
               onClick={() => setSidebarOpen(true)}
             >
               <Menu className="w-5 h-5" />
-            </Button>
+            </button>
 
-            <div className="relative w-full sm:w-64 md:w-96 group">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+            <div className="relative w-full sm:w-72 group">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#52525b] group-focus-within:text-[#7c5cff] transition-colors" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ara..."
-                className="w-full h-11 pl-11 pr-4 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                placeholder="Ara... (Ctrl+K)"
+                className="w-full h-10 pl-10 pr-4 bg-white/4 border border-white/8 rounded-xl focus:outline-none focus:border-[#7c5cff]/50 focus:bg-white/6 transition-all text-sm text-[#f5f3ff] placeholder:text-[#52525b]"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#52525b] hover:text-[#a1a1aa] transition-colors"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <Button variant="ghost" size="icon" className="rounded-xl relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full" />
-            </Button>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary p-[1px]">
-              <div className="w-full h-full rounded-xl bg-background flex items-center justify-center font-bold text-sm">
-                {user?.fullName?.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase() || 'ME'}
+          <div className="flex items-center gap-2 shrink-0">
+            <button className="relative p-2 rounded-xl hover:bg-white/5 transition-colors text-[#52525b] hover:text-[#a1a1aa]">
+              <Bell className="w-4.5 h-4.5" />
+              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-[#7c5cff] rounded-full" />
+            </button>
+
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] p-[1.5px] cursor-pointer">
+              <div className="w-full h-full rounded-[10px] bg-[#07060d] flex items-center justify-center font-bold text-xs text-[#f5f3ff]">
+                {initials}
               </div>
             </div>
           </div>
         </header>
 
-        {/* Page Content */}
-        <section className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+        {/* Page content */}
+        <section className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={pathname}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
             >
               {children}
             </motion.div>

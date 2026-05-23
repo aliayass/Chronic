@@ -1,11 +1,11 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dictionary;
-using BirMuhendisinGunlugu.Application.Features.Dictionary.Commands.Create;
-using BirMuhendisinGunlugu.Application.Features.Dictionary.Queries.GetAll;
+﻿using Chronic.Application.DTOs.Dictionary;
+using Chronic.Application.Features.Dictionary.Commands.Create;
+using Chronic.Application.Features.Dictionary.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

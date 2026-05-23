@@ -1,11 +1,11 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dashboard;
-using BirMuhendisinGunlugu.Application.DTOs.Notes;
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Interfaces.Notes;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using Chronic.Application.DTOs.Dashboard;
+using Chronic.Application.DTOs.Notes;
+using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Interfaces.Notes;
+using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Dashboard.Queries;
+namespace Chronic.Application.Features.Dashboard.Queries;
 
 public record GetDashboardSummaryQuery(string UserId) : IRequest<DashboardSummaryDto>;
 

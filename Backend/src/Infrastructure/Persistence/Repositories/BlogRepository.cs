@@ -1,10 +1,10 @@
-using BirMuhendisinGunlugu.Application.DTOs.Blog;
-using BirMuhendisinGunlugu.Application.Interfaces.Blog;
-using BirMuhendisinGunlugu.Domain.Entities;
-using BirMuhendisinGunlugu.Persistence.Contexts;
+﻿using Chronic.Application.DTOs.Blog;
+using Chronic.Application.Interfaces.Blog;
+using Chronic.Domain.Entities;
+using Chronic.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace BirMuhendisinGunlugu.Persistence.Repositories;
+namespace Chronic.Persistence.Repositories;
 
 public class BlogRepository : IBlogRepository
 {

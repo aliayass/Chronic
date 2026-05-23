@@ -1,4 +1,4 @@
-namespace BirMuhendisinGunlugu.Domain.Common;
+﻿namespace Chronic.Domain.Common;
 
 public abstract class BaseEntity
 {

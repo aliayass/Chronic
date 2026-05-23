@@ -1,5 +1,5 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dictionary;
-namespace BirMuhendisinGunlugu.Application.Interfaces.Dictionary;
+﻿using Chronic.Application.DTOs.Dictionary;
+namespace Chronic.Application.Interfaces.Dictionary;
 public interface IDictionaryRepository
 {
     Task<List<DictionaryTermDto>> GetAllAsync(CancellationToken ct = default);

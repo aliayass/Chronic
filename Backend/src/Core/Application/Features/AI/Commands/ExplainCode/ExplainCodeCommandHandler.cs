@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.AI;
-using BirMuhendisinGunlugu.Application.Interfaces.AI;
+﻿using Chronic.Application.DTOs.AI;
+using Chronic.Application.Interfaces.AI;
 using MediatR;
-namespace BirMuhendisinGunlugu.Application.Features.AI.Commands.ExplainCode;
+namespace Chronic.Application.Features.AI.Commands.ExplainCode;
 public class ExplainCodeCommandHandler : IRequestHandler<ExplainCodeCommand, AIResponseDto>
 {
     private readonly IAIService _aiService;

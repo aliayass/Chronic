@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // ngrok ve benzeri tüneller için host kontrolünü kapat
-  allowedDevOrigins: ["*"],
+  allowedDevOrigins: ["*.trycloudflare.com", "*"],
   async rewrites() {
     return [
       {

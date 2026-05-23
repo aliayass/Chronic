@@ -1,10 +1,10 @@
-using BirMuhendisinGunlugu.Application.DTOs.Notes;
-using BirMuhendisinGunlugu.Application.Interfaces.Notes;
-using BirMuhendisinGunlugu.Domain.Entities;
-using BirMuhendisinGunlugu.Persistence.Contexts;
+﻿using Chronic.Application.DTOs.Notes;
+using Chronic.Application.Interfaces.Notes;
+using Chronic.Domain.Entities;
+using Chronic.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace BirMuhendisinGunlugu.Persistence.Repositories;
+namespace Chronic.Persistence.Repositories;
 
 public class NoteRepository : INoteRepository
 {

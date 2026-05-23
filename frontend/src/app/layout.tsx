@@ -6,8 +6,8 @@ import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
-  title: "Bir Mühendisin Günlüğü",
-  description: "Mühendisler için dijital asistan ve not defteri.",
+  title: "Chronic",
+  description: "Düzenli çalış, ilerleni kaydet, başkalarıyla paylaş.",
 };
 
 export default function RootLayout({

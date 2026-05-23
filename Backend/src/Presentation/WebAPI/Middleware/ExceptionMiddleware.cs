@@ -1,7 +1,7 @@
-using System.Net;
+ï»¿using System.Net;
 using System.Text.Json;
 
-namespace BirMuhendisinGunlugu.WebAPI.Middleware;
+namespace Chronic.WebAPI.Middleware;
 
 public class ExceptionMiddleware
 {
@@ -22,7 +22,7 @@ public class ExceptionMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Sunucu hatasý: {Message}", ex.Message);
+            _logger.LogError(ex, "Sunucu hatasï¿½: {Message}", ex.Message);
             await HandleExceptionAsync(httpContext, ex);
         }
     }

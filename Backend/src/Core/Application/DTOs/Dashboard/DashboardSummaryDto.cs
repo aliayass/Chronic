@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.Notes;
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
+﻿using Chronic.Application.DTOs.Notes;
+using Chronic.Application.DTOs.Projects;
 
-namespace BirMuhendisinGunlugu.Application.DTOs.Dashboard;
+namespace Chronic.Application.DTOs.Dashboard;
 
 public record DashboardSummaryDto(
     int TotalNotes,

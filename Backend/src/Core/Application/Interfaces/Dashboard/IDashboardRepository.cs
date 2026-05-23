@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dashboard;
+﻿using Chronic.Application.DTOs.Dashboard;
 
-namespace BirMuhendisinGunlugu.Application.Interfaces.Dashboard;
+namespace Chronic.Application.Interfaces.Dashboard;
 
 public interface IDashboardRepository
 {

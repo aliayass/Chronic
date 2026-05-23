@@ -1,11 +1,11 @@
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using BirMuhendisinGunlugu.Application.Interfaces.AI;
+using Chronic.Application.Interfaces.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
-namespace BirMuhendisinGunlugu.Infrastructure.Services;
+namespace Chronic.Infrastructure.Services;
 
 public class AIService : IAIService
 {
@@ -24,7 +24,7 @@ public class AIService : IAIService
 
     public async Task<string> SummarizeNoteAsync(string content, CancellationToken ct = default)
     {
-        return await CallOpenAIAsync("Aşağıdaki teknik notu bir mühendis için özetle ve önemli noktaları maddeler halinde çıkar:\n\n" + content, ct);
+        return await CallOpenAIAsync("Aşağıdaki notu özetle ve önemli noktaları maddeler halinde çıkar:\n\n" + content, ct);
     }
 
     public async Task<string> ExplainCodeAsync(string code, string language, CancellationToken ct = default)
@@ -51,7 +51,7 @@ public class AIService : IAIService
                 model = _model,
                 messages = new[]
                 {
-                    new { role = "system", content = "Sen profesyonel bir mühendis asistanısın." },
+                    new { role = "system", content = "Sen profesyonel bir asistanısın." },
                     new { role = "user", content = prompt }
                 },
                 temperature = 0.7

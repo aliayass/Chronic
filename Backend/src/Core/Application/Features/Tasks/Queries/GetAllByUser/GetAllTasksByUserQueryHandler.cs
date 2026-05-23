@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Tasks.Queries.GetAllByUser;
+namespace Chronic.Application.Features.Tasks.Queries.GetAllByUser;
 
 public class GetAllTasksByUserQueryHandler : IRequestHandler<GetAllTasksByUserQuery, List<TaskDto>>
 {

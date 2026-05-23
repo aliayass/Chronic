@@ -1,4 +1,4 @@
-namespace BirMuhendisinGunlugu.Application.Interfaces.Caching;
+﻿namespace Chronic.Application.Interfaces.Caching;
 
 public interface ICacheService
 {

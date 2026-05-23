@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application;
-using BirMuhendisinGunlugu.Infrastructure;
-using BirMuhendisinGunlugu.Persistence;
-using BirMuhendisinGunlugu.WebAPI.Middleware;
-using BirMuhendisinGunlugu.WebAPI.Hubs;
+﻿using Chronic.Application;
+using Chronic.Infrastructure;
+using Chronic.Persistence;
+using Chronic.WebAPI.Middleware;
+using Chronic.WebAPI.Hubs;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -19,7 +19,7 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "Bir Mühendisin Günlüğü API",
+        Title = "Chronic API",
         Version = "v1",
         Description = "Modern kişisel bilgi yönetim sistemi API'si"
     });
@@ -53,7 +53,7 @@ app.UseMiddleware<ExceptionMiddleware>();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Bir Mühendisin Günlüğü v1"));
+    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Chronic v1"));
 }
 
 app.UseCors("AllowAll");

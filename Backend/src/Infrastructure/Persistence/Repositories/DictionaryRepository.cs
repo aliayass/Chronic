@@ -1,10 +1,10 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dictionary;
-using BirMuhendisinGunlugu.Application.Interfaces.Dictionary;
-using BirMuhendisinGunlugu.Domain.Entities;
-using BirMuhendisinGunlugu.Persistence.Contexts;
+﻿using Chronic.Application.DTOs.Dictionary;
+using Chronic.Application.Interfaces.Dictionary;
+using Chronic.Domain.Entities;
+using Chronic.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace BirMuhendisinGunlugu.Persistence.Repositories;
+namespace Chronic.Persistence.Repositories;
 
 public class DictionaryRepository : IDictionaryRepository
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace BirMuhendisinGunlugu.Persistence.Migrations
+namespace Chronic.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class AddPriorityDueDateAndNoteMeta : Migration

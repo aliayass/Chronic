@@ -1,6 +1,6 @@
-using Microsoft.AspNetCore.SignalR;
+﻿using Microsoft.AspNetCore.SignalR;
 
-namespace BirMuhendisinGunlugu.WebAPI.Hubs;
+namespace Chronic.WebAPI.Hubs;
 
 public class NotificationHub : Hub
 {

@@ -1,9 +1,9 @@
-using BirMuhendisinGunlugu.Domain.Entities;
-using BirMuhendisinGunlugu.Persistence.Identity;
+﻿using Chronic.Domain.Entities;
+using Chronic.Persistence.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace BirMuhendisinGunlugu.Persistence.Contexts;
+namespace Chronic.Persistence.Contexts;
 
 public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 {

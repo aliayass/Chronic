@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Journals;
-using BirMuhendisinGunlugu.Application.Interfaces.Journals;
+﻿using Chronic.Application.DTOs.Journals;
+using Chronic.Application.Interfaces.Journals;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Journals.Queries.GetAll;
+namespace Chronic.Application.Features.Journals.Queries.GetAll;
 
 public class GetAllJournalsQueryHandler : IRequestHandler<GetAllJournalsQuery, List<JournalDto>>
 {

@@ -1,7 +1,7 @@
-using MediatR;
+﻿using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BirMuhendisinGunlugu.Application;
+namespace Chronic.Application;
 
 public static class DependencyInjection
 {

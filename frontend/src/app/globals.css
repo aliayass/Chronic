@@ -1,184 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* TipTap editor placeholder */
-.ProseMirror p.is-editor-empty:first-child::before {
-  content: attr(data-placeholder);
-  float: left;
-  color: rgba(148, 163, 184, 0.4);
-  pointer-events: none;
-  height: 0;
-}
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg-base: #07060d;
+  --bg-elevated: #0d0c17;
+  --bg-overlay: rgba(21, 19, 32, 0.6);
+  --bg-glass: rgba(255, 255, 255, 0.03);
 
-/* Notion tarzı drag handle — 6 nokta ikonu, sadece hover'da görünür */
-.drag-handle {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  cursor: grab;
-  z-index: 50;
-  opacity: 0;
-  transition: opacity 120ms ease, background-color 120ms ease;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='5' r='1'/><circle cx='9' cy='12' r='1'/><circle cx='9' cy='19' r='1'/><circle cx='15' cy='5' r='1'/><circle cx='15' cy='12' r='1'/><circle cx='15' cy='19' r='1'/></svg>");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 16px 16px;
-}
-.drag-handle:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-.drag-handle:active {
-  cursor: grabbing;
-}
-/* Editör/blok üzerine gelince görünür yap */
-.ProseMirror:hover ~ .drag-handle,
-.drag-handle:hover,
-.drag-handle.is-visible {
-  opacity: 1;
-}
-/* Paket varsayılan olarak hover'da görünür kılar — bu sadece yedek */
+  /* Accents */
+  --accent-primary: #7c5cff;
+  --accent-secondary: #00d4a8;
+  --accent-glow: #a78bfa;
 
-/* Tippy: slash menüsünü kendi tasarımımız sarmalasın */
-.tippy-box[data-theme~='bmg-slash'] {
-  background: transparent;
-  box-shadow: none;
-}
-.tippy-box[data-theme~='bmg-slash'] .tippy-content {
-  padding: 0;
+  /* Text */
+  --text-primary: #f5f3ff;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #52525b;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Legacy / compat */
+  --background: #07060d;
+  --foreground: #f5f3ff;
+  --card: #0d0c17;
+  --card-foreground: #f5f3ff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #7c5cff;
+  --muted-foreground: #a1a1aa;
 }
 
 @theme {
-  --color-primary: #3b82f6;
-  --color-primary-dark: #2563eb;
-  --color-secondary: #6366f1;
-  --color-accent: #10b981;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-border: #e2e8f0;
-  
-  --radius-xl: 1rem;
+  /* Colors */
+  --color-primary: #7c5cff;
+  --color-secondary: #00d4a8;
+  --color-accent: #a78bfa;
+  --color-surface: #0d0c17;
+  --color-surface-muted: #13111f;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-background: #07060d;
+  --color-foreground: #f5f3ff;
+  --color-muted-foreground: #a1a1aa;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
+
+  /* Fonts */
+  --font-sans: var(--font-geist-sans, 'Geist', system-ui, sans-serif);
+  --font-mono: var(--font-geist-mono, 'JetBrains Mono', monospace);
+  --font-serif: 'Instrument Serif', Georgia, serif;
 }
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #3b82f6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #f8fafc;
-    --card: #0f172a;
-    --card-foreground: #f8fafc;
-    --border: #1e293b;
-    --input: #1e293b;
-    --ring: #3b82f6;
-  }
-  
-  @theme {
-    --color-surface: #0f172a;
-    --color-surface-muted: #1e293b;
-    --color-border: #1e293b;
-  }
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg-base);
+  color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* ─── Typography ────────────────────────────────────────────────────────────── */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-animate {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-glow), var(--accent-secondary), var(--accent-primary));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* ─── Glassmorphism ─────────────────────────────────────────────────────────── */
 .glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0.5px solid var(--border-default);
 }
 
-.dark .glass {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(30, 41, 59, 0.5);
+.glass-dark {
+  background: rgba(7, 6, 13, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0.5px solid var(--border-subtle);
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+.glass-elevated {
+  background: rgba(13, 12, 23, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 0.5px solid var(--border-default);
 }
 
-/* ── Background orbs: GPU-only (transform+opacity, no layout) ── */
+/* ─── Background Orbs ───────────────────────────────────────────────────────── */
 @keyframes orb-float-1 {
-  0%, 100% { transform: translate(0, 0); }
-  33%       { transform: translate(40px, -30px); }
-  66%       { transform: translate(-20px, 15px); }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(60px, -40px) scale(1.05); }
+  66%       { transform: translate(-30px, 25px) scale(0.97); }
 }
 @keyframes orb-float-2 {
-  0%, 100% { transform: translate(0, 0); }
-  50%       { transform: translate(-50px, 40px); }
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-70px, 55px) scale(1.08); }
 }
 @keyframes orb-float-3 {
-  0%, 100% { transform: translate(-50%, -50%); }
-  40%       { transform: translate(calc(-50% + 30px), calc(-50% + 50px)); }
-  80%       { transform: translate(calc(-50% - 15px), calc(-50% - 25px)); }
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  40%       { transform: translate(calc(-50% + 45px), calc(-50% + 65px)) scale(1.04); }
+  80%       { transform: translate(calc(-50% - 20px), calc(-50% - 35px)) scale(0.96); }
 }
 
 .bg-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
   will-change: transform;
   pointer-events: none;
 }
 .bg-orb-1 {
-  width: 700px; height: 700px;
-  background: var(--color-primary);
-  opacity: 0.06;
-  top: -200px; left: -200px;
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.25) 0%, transparent 70%);
+  filter: blur(80px);
+  top: -300px; left: -250px;
   animation: orb-float-1 22s ease-in-out infinite;
 }
 .bg-orb-2 {
-  width: 500px; height: 500px;
-  background: var(--color-secondary);
-  opacity: 0.05;
-  bottom: -100px; right: -100px;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0, 212, 168, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+  bottom: -150px; right: -150px;
   animation: orb-float-2 28s ease-in-out infinite;
 }
 .bg-orb-3 {
-  width: 400px; height: 400px;
-  background: var(--color-accent);
-  opacity: 0.04;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 70%);
+  filter: blur(80px);
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   animation: orb-float-3 35s ease-in-out infinite;
 }
 
-/* Subtle dot grid overlay */
+/* ─── Grid Pattern ──────────────────────────────────────────────────────────── */
 .grid-pattern {
-  background-image: radial-gradient(circle, rgba(59,130,246,0.12) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-image:
+    linear-gradient(rgba(124, 92, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 92, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Sidebar active glow pulse */
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(124, 92, 255, 0.15) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ─── Sidebar active glow ───────────────────────────────────────────────────── */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 6px 1px rgba(59,130,246,0.5); }
-  50%       { box-shadow: 0 0 12px 3px rgba(59,130,246,0.8); }
+  0%, 100% { box-shadow: 0 0 8px 2px rgba(124, 92, 255, 0.4); }
+  50%       { box-shadow: 0 0 16px 4px rgba(124, 92, 255, 0.7); }
 }
 .nav-active-glow {
   animation: glow-pulse 2.5s ease-in-out infinite;
 }
 
-/* prefers-reduced-motion: tüm animasyonları kapat */
+/* ─── Gradient animations ───────────────────────────────────────────────────── */
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* ─── Skeleton ──────────────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* ─── Custom scrollbar ──────────────────────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 255, 0.3);
+  border-radius: 2px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 92, 255, 0.5);
+}
+
+/* ─── Focus visible ─────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ─── TipTap editor ─────────────────────────────────────────────────────────── */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: rgba(161, 161, 170, 0.4);
+  pointer-events: none;
+  height: 0;
+}
+
+/* ─── Drag handle ───────────────────────────────────────────────────────────── */
+.drag-handle {
+  position: absolute;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  cursor: grab;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='5' r='1'/><circle cx='9' cy='12' r='1'/><circle cx='9' cy='19' r='1'/><circle cx='15' cy='5' r='1'/><circle cx='15' cy='12' r='1'/><circle cx='15' cy='19' r='1'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 16px 16px;
+}
+.drag-handle:hover { background-color: rgba(255, 255, 255, 0.08); }
+.drag-handle:active { cursor: grabbing; }
+.ProseMirror:hover ~ .drag-handle,
+.drag-handle:hover,
+.drag-handle.is-visible { opacity: 1; }
+
+/* ─── Tippy slash menu ──────────────────────────────────────────────────────── */
+.tippy-box[data-theme~='bmg-slash'] { background: transparent; box-shadow: none; }
+.tippy-box[data-theme~='bmg-slash'] .tippy-content { padding: 0; }
+
+/* ─── Reduced motion ────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .bg-orb,
-  .nav-active-glow {
+  .nav-active-glow,
+  .gradient-text-animate {
     animation: none !important;
     will-change: auto;
   }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
 }

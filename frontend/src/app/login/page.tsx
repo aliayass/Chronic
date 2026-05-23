@@ -110,7 +110,13 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <Button 
+          <div className="flex justify-end">
+            <Link href="/forgot-password" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+              Şifreni mi unuttun?
+            </Link>
+          </div>
+
+          <Button
             disabled={loading}
             className="w-full h-14 rounded-2xl bg-gradient-to-r from-primary to-secondary text-lg font-bold group"
           >

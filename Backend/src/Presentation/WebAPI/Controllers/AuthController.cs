@@ -1,6 +1,8 @@
 ﻿using Chronic.Application.DTOs.Auth;
+using Chronic.Application.Features.Auth.Commands.ForgotPassword;
 using Chronic.Application.Features.Auth.Commands.Login;
 using Chronic.Application.Features.Auth.Commands.Register;
+using Chronic.Application.Features.Auth.Commands.ResetPassword;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -48,6 +50,32 @@ public class AuthController : ControllerBase
         catch (UnauthorizedAccessException ex)
         {
             return Unauthorized(new { error = ex.Message });
+        }
+    }
+
+    /// <summary>Şifre sıfırlama e-postası gönder — her zaman 200 döner</summary>
+    [HttpPost("forgot-password")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
+    {
+        await _mediator.Send(new ForgotPasswordCommand(dto.Email));
+        return Ok(new { message = "Şifre sıfırlama bağlantısı e-posta adresinize gönderildi." });
+    }
+
+    /// <summary>Yeni şifreyi kaydet</summary>
+    [HttpPost("reset-password")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+    {
+        try
+        {
+            await _mediator.Send(new ResetPasswordCommand(dto.Email, dto.Token, dto.NewPassword));
+            return Ok(new { message = "Şifreniz başarıyla sıfırlandı." });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { error = ex.Message });
         }
     }
 }

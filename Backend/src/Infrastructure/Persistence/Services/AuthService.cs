@@ -1,7 +1,9 @@
 ﻿using Chronic.Application.DTOs.Auth;
 using Chronic.Application.Interfaces.Auth;
+using Chronic.Application.Interfaces.Email;
 using Chronic.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 
 namespace Chronic.Persistence.Services;
 
@@ -10,15 +12,21 @@ public class AuthService : IAuthService
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly IJwtService _jwtService;
+    private readonly IEmailService _emailService;
+    private readonly string _frontendUrl;
 
     public AuthService(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
-        IJwtService jwtService)
+        IJwtService jwtService,
+        IEmailService emailService,
+        IConfiguration configuration)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _jwtService = jwtService;
+        _emailService = emailService;
+        _frontendUrl = configuration["App:FrontendUrl"] ?? "http://localhost:3000";
     }
 
     public async Task<AuthResponseDto> RegisterAsync(string firstName, string lastName, string email, string password)
@@ -62,5 +70,28 @@ public class AuthService : IAuthService
         var refreshToken = _jwtService.GenerateRefreshToken();
 
         return new AuthResponseDto(accessToken, refreshToken, user.Email!, $"{user.FirstName} {user.LastName}");
+    }
+
+    public async Task ForgotPasswordAsync(string email, CancellationToken ct = default)
+    {
+        var user = await _userManager.FindByEmailAsync(email);
+        if (user is null) return;
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var encodedToken = Uri.EscapeDataString(token);
+        var encodedEmail = Uri.EscapeDataString(email);
+        var resetLink = $"{_frontendUrl}/reset-password?token={encodedToken}&email={encodedEmail}";
+
+        await _emailService.SendPasswordResetEmailAsync(email, resetLink, ct);
+    }
+
+    public async Task ResetPasswordAsync(string email, string token, string newPassword, CancellationToken ct = default)
+    {
+        var user = await _userManager.FindByEmailAsync(email)
+            ?? throw new InvalidOperationException("Geçersiz şifre sıfırlama talebi.");
+
+        var result = await _userManager.ResetPasswordAsync(user, token, newPassword);
+        if (!result.Succeeded)
+            throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
     }
 }

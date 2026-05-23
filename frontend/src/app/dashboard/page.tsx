@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -37,6 +37,7 @@ import { tr } from 'date-fns/locale';
 import Link from 'next/link';
 import { toast } from 'sonner';
 import { useSearch } from '@/context/SearchContext';
+import { staggerContainer, staggerItem } from '@/lib/animations';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -66,16 +67,7 @@ interface Project { id: string; name: string }
 const MOODS = ['Harika', 'İyi', 'Nötr', 'Yorgun', 'Zor'];
 const CHART_DAYS = [7, 14, 30] as const;
 
-const staggerContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
-};
-const fadeUpItem = {
-  hidden: { opacity: 0, y: 16 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
-};
-
-function useCountUp(target: number, duration = 1000) {
+function useCountUp(target: number, duration = 1200) {
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (target === 0) { setCount(0); return; }
@@ -91,18 +83,11 @@ function useCountUp(target: number, duration = 1000) {
   return count;
 }
 
-function useTypewriter(text: string, speed = 45) {
-  const [displayed, setDisplayed] = useState('');
-  useEffect(() => {
-    setDisplayed('');
-    let i = 0;
-    const id = setInterval(() => {
-      setDisplayed(text.slice(0, ++i));
-      if (i >= text.length) clearInterval(id);
-    }, speed);
-    return () => clearInterval(id);
-  }, [text, speed]);
-  return displayed;
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Günaydın';
+  if (h < 17) return 'İyi öğlenler';
+  return 'İyi akşamlar';
 }
 
 // ─── Page ────────────────────────────────────────────────────────────────────
@@ -114,13 +99,11 @@ export default function DashboardPage() {
   const [chartsLoading, setChartsLoading] = useState(false);
   const [loading, setLoading] = useState(true);
 
-  // Modals
   const [isProjectModalOpen, setProjectModalOpen] = useState(false);
   const [isNoteModalOpen, setNoteModalOpen] = useState(false);
   const [isTaskModalOpen, setTaskModalOpen] = useState(false);
   const [isJournalModalOpen, setJournalModalOpen] = useState(false);
 
-  // Form state
   const [newProjectName, setNewProjectName] = useState('');
   const [newProjectDesc, setNewProjectDesc] = useState('');
   const [newNoteTitle, setNewNoteTitle] = useState('');
@@ -136,7 +119,7 @@ export default function DashboardPage() {
 
   const router = useRouter();
   const { searchQuery } = useSearch();
-  const greeting = useTypewriter('Hoş Geldin!', 45);
+  const greeting = getGreeting();
 
   const fetchDashboardData = useCallback(async () => {
     try {
@@ -257,7 +240,6 @@ export default function DashboardPage() {
     finally { setIsSubmitting(false); }
   };
 
-  // Merge chart data for recharts
   const chartData = charts?.notesByDay.map((point, i) => ({
     date: format(new Date(point.date), 'd MMM', { locale: tr }),
     'Not': point.count,
@@ -272,79 +254,118 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <div className="min-h-[50vh] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] flex items-center justify-center animate-pulse">
+            <Zap className="w-4 h-4 text-white" />
+          </div>
+          <p className="text-sm text-[#52525b]">Yükleniyor...</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 pb-12 relative">
+    <div className="space-y-6 pb-12 relative">
       {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-black tracking-tight">Hoş Geldin!</h1>
-          <p className="text-muted-foreground">
-            {searchQuery ? `"${searchQuery}" için arama sonuçları` : 'İşte bugünlük genel bakışın.'}
-          </p>
-        </div>
-        <Button
-          onClick={() => setProjectModalOpen(true)}
-          className="h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark gap-2 shadow-lg shadow-primary/20 self-start sm:self-auto"
-        >
-          <FolderPlus className="w-5 h-5" /> Yeni Proje
-        </Button>
-      </div>
+      <motion.div
+        variants={staggerContainer}
+        initial="hidden"
+        animate="show"
+        className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <motion.div variants={staggerItem}>
+          <p className="text-xs font-medium text-[#52525b] uppercase tracking-widest mb-1">{greeting}</p>
+          <h1 className="text-2xl md:text-3xl font-black tracking-tight text-[#f5f3ff]">
+            {searchQuery ? `"${searchQuery}" arama sonuçları` : 'Genel Bakış'}
+          </h1>
+        </motion.div>
+        <motion.div variants={staggerItem}>
+          <motion.button
+            whileHover={{ scale: 1.03, boxShadow: '0 0 20px rgba(124,92,255,0.4)' }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => setProjectModalOpen(true)}
+            className="flex items-center gap-2 h-11 px-5 rounded-xl bg-gradient-to-r from-[#7c5cff] to-[#a78bfa] text-white text-sm font-semibold shadow-lg shadow-[#7c5cff]/20"
+          >
+            <FolderPlus className="w-4 h-4" /> Yeni Proje
+          </motion.button>
+        </motion.div>
+      </motion.div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <QuickActionButton
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <TiltCard
           icon={<BookOpen className="w-5 h-5" />}
           label="Yeni Not"
           description="Teknik not ekle"
-          color="from-primary/20 to-primary/5 border-primary/20 hover:border-primary/50"
+          accentColor="#7c5cff"
           onClick={() => router.push('/dashboard/notes/new')}
         />
-        <QuickActionButton
+        <TiltCard
           icon={<ListTodo className="w-5 h-5" />}
           label="Yeni Görev"
           description="Projeye görev ekle"
-          color="from-secondary/20 to-secondary/5 border-secondary/20 hover:border-secondary/50"
+          accentColor="#00d4a8"
           onClick={() => router.push('/dashboard/tasks')}
         />
-        <QuickActionButton
+        <TiltCard
           icon={<NotebookPen className="w-5 h-5" />}
           label="Günlük Yaz"
           description="Günü kaydet"
-          color="from-accent/20 to-accent/5 border-accent/20 hover:border-accent/50"
+          accentColor="#a78bfa"
           onClick={() => router.push('/dashboard/journal')}
         />
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={<FileText className="text-primary" />} label="Toplam Not" value={data?.totalNotes ?? 0} sub={`Bu hafta: ${data?.notesThisWeek ?? 0}`} />
-        <StatCard icon={<CheckCircle2 className="text-accent" />} label="Biten Görevler" value={data?.completedTasks ?? 0} sub={`Bugün: ${data?.tasksDoneToday ?? 0}`} />
-        <StatCard icon={<Target className="text-secondary" />} label="Tamamlanma" value={`%${data?.completionRate ?? 0}`} sub={`${data?.tasksPending ?? 0} görev bekliyor`} />
-        <StatCard icon={<Clock className="text-orange-500" />} label="Aktif Projeler" value={data?.activeProjects ?? 0} sub={`${data?.tasksPending ?? 0} açık görev`} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <StatCard
+          icon={<FileText className="w-4 h-4" />}
+          label="Toplam Not"
+          value={data?.totalNotes ?? 0}
+          sub={`Bu hafta: ${data?.notesThisWeek ?? 0}`}
+          color="#7c5cff"
+        />
+        <StatCard
+          icon={<CheckCircle2 className="w-4 h-4" />}
+          label="Biten Görevler"
+          value={data?.completedTasks ?? 0}
+          sub={`Bugün: ${data?.tasksDoneToday ?? 0}`}
+          color="#00d4a8"
+        />
+        <StatCard
+          icon={<Target className="w-4 h-4" />}
+          label="Tamamlanma"
+          value={`%${data?.completionRate ?? 0}`}
+          sub={`${data?.tasksPending ?? 0} görev bekliyor`}
+          color="#a78bfa"
+          isText
+        />
+        <StatCard
+          icon={<Clock className="w-4 h-4" />}
+          label="Aktif Projeler"
+          value={data?.activeProjects ?? 0}
+          sub={`${data?.tasksPending ?? 0} açık görev`}
+          color="#f59e0b"
+        />
       </div>
 
       {/* Chart */}
-      <div className="glass p-6 rounded-3xl border-white/5 space-y-4">
+      <div className="glass-dark rounded-2xl p-6 border border-white/6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-primary" />
-            <h2 className="text-xl font-bold">Aktivite Grafiği</h2>
+            <BarChart3 className="w-4 h-4 text-[#7c5cff]" />
+            <h2 className="text-base font-bold text-[#f5f3ff]">Aktivite Grafiği</h2>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-1.5">
             {CHART_DAYS.map(d => (
               <button
                 key={d}
                 onClick={() => setChartDays(d)}
                 className={cn(
-                  "px-3 py-1.5 text-xs font-bold rounded-lg transition-all",
+                  'px-3 py-1 text-xs font-bold rounded-lg transition-all',
                   chartDays === d
-                    ? "bg-primary text-white"
-                    : "bg-white/5 text-muted-foreground hover:bg-white/10"
+                    ? 'bg-[#7c5cff] text-white'
+                    : 'bg-white/5 text-[#52525b] hover:bg-white/8 hover:text-[#a1a1aa]'
                 )}
               >
                 {d}G
@@ -354,77 +375,86 @@ export default function DashboardPage() {
         </div>
         {chartsLoading ? (
           <div className="h-48 flex items-center justify-center">
-            <Loader2 className="w-6 h-6 animate-spin text-primary" />
+            <Loader2 className="w-5 h-5 animate-spin text-[#7c5cff]" />
           </div>
         ) : (
-          <ResponsiveContainer width="100%" height={220}>
+          <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={chartData} margin={{ top: 5, right: 5, left: -20, bottom: 5 }}>
               <defs>
                 <linearGradient id="colorNot" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#7c5cff" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#7c5cff" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorGorev" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-accent)" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="var(--color-accent)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#00d4a8" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#00d4a8" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#888' }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 11, fill: '#888' }} axisLine={false} tickLine={false} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#52525b' }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 10, fill: '#52525b' }} axisLine={false} tickLine={false} allowDecimals={false} />
               <Tooltip
-                contentStyle={{ background: 'rgba(10,10,20,0.95)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 12, fontSize: 12 }}
-                labelStyle={{ color: '#fff', fontWeight: 700 }}
+                contentStyle={{
+                  background: 'rgba(13,12,23,0.95)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  borderRadius: 12,
+                  fontSize: 12,
+                  backdropFilter: 'blur(20px)',
+                }}
+                labelStyle={{ color: '#f5f3ff', fontWeight: 700 }}
               />
-              <Legend wrapperStyle={{ fontSize: 12, paddingTop: 12 }} />
-              <Area type="monotone" dataKey="Not" stroke="var(--color-primary)" fill="url(#colorNot)" strokeWidth={2} dot={false} />
-              <Area type="monotone" dataKey="Görev Tamamlama" stroke="var(--color-accent)" fill="url(#colorGorev)" strokeWidth={2} dot={false} />
+              <Legend wrapperStyle={{ fontSize: 11, paddingTop: 12 }} />
+              <Area type="monotone" dataKey="Not" stroke="#7c5cff" fill="url(#colorNot)" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#7c5cff' }} />
+              <Area type="monotone" dataKey="Görev Tamamlama" stroke="#00d4a8" fill="url(#colorGorev)" strokeWidth={2} dot={false} activeDot={{ r: 4, fill: '#00d4a8' }} />
             </AreaChart>
           </ResponsiveContainer>
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Recent Notes */}
-        <div className="lg:col-span-2 space-y-6">
+      {/* Notes + Tasks */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">Son Notların</h2>
-            <Link href="/dashboard/notes" className="text-sm text-primary hover:underline">
-              Tümünü gör
+            <h2 className="text-base font-bold text-[#f5f3ff]">Son Notların</h2>
+            <Link href="/dashboard/notes" className="text-xs text-[#7c5cff] hover:text-[#a78bfa] transition-colors">
+              Tümünü gör →
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {filteredNotes && filteredNotes.length > 0 ? (
               filteredNotes.map((note) => (
                 <RecentNoteCard
                   key={note.id}
                   title={note.title}
                   date={formatDistanceToNow(new Date(note.createdAt), { addSuffix: true, locale: tr })}
-                  category="Genel"
                   searchQuery={q}
                 />
               ))
             ) : (
-              <p className="text-muted-foreground text-sm p-4">
-                {q ? 'Aramayla eşleşen not bulunamadı.' : 'Henüz not eklemedin.'}
-              </p>
+              <div className="col-span-2 flex flex-col items-center py-12 text-center">
+                <div className="w-12 h-12 rounded-xl bg-[#7c5cff]/10 flex items-center justify-center mb-3">
+                  <FileText className="w-5 h-5 text-[#7c5cff]/50" />
+                </div>
+                <p className="text-sm text-[#52525b]">
+                  {q ? 'Aramayla eşleşen not bulunamadı.' : 'Henüz not eklemedin.'}
+                </p>
+              </div>
             )}
           </div>
         </div>
 
-        {/* Tasks Summary */}
-        <div className="glass p-6 rounded-3xl border-white/5 h-fit space-y-6">
+        <div className="glass-dark p-5 rounded-2xl border border-white/6 h-fit space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold">Görevlerim</h2>
+            <h2 className="text-base font-bold text-[#f5f3ff]">Görevlerim</h2>
             <button
               onClick={openTaskModal}
-              className="p-1.5 rounded-lg hover:bg-white/10 transition-colors text-primary"
+              className="p-1.5 rounded-lg hover:bg-white/8 transition-colors text-[#7c5cff]"
               title="Yeni görev ekle"
             >
               <Plus className="w-4 h-4" />
             </button>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-3">
             {filteredTasks && filteredTasks.length > 0 ? (
               filteredTasks.map((task) => (
                 <TaskItem
@@ -436,15 +466,15 @@ export default function DashboardPage() {
                 />
               ))
             ) : (
-              <p className="text-muted-foreground text-sm">
-                {q ? 'Aramayla eşleşen görev bulunamadı.' : 'Bekleyen görev bulunmuyor. Harika!'}
+              <p className="text-[#52525b] text-sm py-2">
+                {q ? 'Eşleşen görev bulunamadı.' : 'Bekleyen görev yok. 🎉'}
               </p>
             )}
           </div>
           <Link href="/dashboard/projects" className="block">
-            <Button variant="outline" className="w-full rounded-xl border-white/10 glass">
+            <button className="w-full h-10 rounded-xl border border-white/8 hover:border-white/15 glass text-sm text-[#a1a1aa] hover:text-[#f5f3ff] transition-all">
               Tüm Görevleri Gör
-            </Button>
+            </button>
           </Link>
         </div>
       </div>
@@ -481,19 +511,19 @@ export default function DashboardPage() {
           </Field>
           <Field label="Proje" required>
             {projectsLoading ? (
-              <div className="flex items-center gap-2 text-muted-foreground text-sm py-2">
+              <div className="flex items-center gap-2 text-[#52525b] text-sm py-2">
                 <Loader2 className="w-4 h-4 animate-spin" /> Projeler yükleniyor...
               </div>
             ) : projects.length === 0 ? (
-              <p className="text-sm text-muted-foreground py-2">
+              <p className="text-sm text-[#52525b] py-2">
                 Henüz proje yok.{' '}
-                <button type="button" className="text-primary hover:underline" onClick={() => { setTaskModalOpen(false); setProjectModalOpen(true); }}>
+                <button type="button" className="text-[#7c5cff] hover:underline" onClick={() => { setTaskModalOpen(false); setProjectModalOpen(true); }}>
                   Önce proje oluştur.
                 </button>
               </p>
             ) : (
               <select value={newTaskProjectId} onChange={e => setNewTaskProjectId(e.target.value)} className={`${inputCls} cursor-pointer`}>
-                {projects.map(p => <option key={p.id} value={p.id} className="bg-background">{p.name}</option>)}
+                {projects.map(p => <option key={p.id} value={p.id} className="bg-[#0d0c17]">{p.name}</option>)}
               </select>
             )}
           </Field>
@@ -511,7 +541,9 @@ export default function DashboardPage() {
               {MOODS.map(mood => (
                 <button key={mood} type="button" onClick={() => setJournalMood(mood)}
                   className={cn("px-3 py-1.5 rounded-lg text-sm font-medium border transition-all",
-                    journalMood === mood ? "bg-primary border-primary text-white" : "border-white/10 hover:border-white/30 text-muted-foreground hover:text-foreground"
+                    journalMood === mood
+                      ? "bg-[#7c5cff] border-[#7c5cff] text-white"
+                      : "border-white/10 hover:border-white/20 text-[#52525b] hover:text-[#a1a1aa]"
                   )}>
                   {mood}
                 </button>
@@ -519,7 +551,7 @@ export default function DashboardPage() {
             </div>
           </Field>
           <Field label="Günlük" required>
-            <textarea required value={journalContent} onChange={e => setJournalContent(e.target.value)} className={`${inputCls} min-h-[160px] resize-none`} placeholder="Bugün ne yaptın? Neler öğrendin? Yarın ne yapacaksın?" />
+            <textarea required value={journalContent} onChange={e => setJournalContent(e.target.value)} className={`${inputCls} min-h-[160px] resize-none`} placeholder="Bugün ne yaptın? Neler öğrendin?" />
           </Field>
           <SubmitButton loading={isSubmitting} disabled={!journalTitle.trim() || !journalContent.trim()} label="Kaydet" />
         </form>
@@ -530,33 +562,73 @@ export default function DashboardPage() {
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
 
-const inputCls = "w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-sm";
+const inputCls = "w-full bg-white/4 border border-white/8 rounded-xl px-4 py-3 outline-none focus:border-[#7c5cff]/50 transition-colors text-sm text-[#f5f3ff] placeholder:text-[#52525b]";
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
-function QuickActionButton({ icon, label, description, color, onClick }: {
-  icon: React.ReactNode; label: string; description: string; color: string; onClick: () => void;
+function TiltCard({ icon, label, description, accentColor, onClick }: {
+  icon: React.ReactNode; label: string; description: string; accentColor: string; onClick: () => void;
 }) {
+  const ref = useRef<HTMLButtonElement>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
+    el.style.transform = `perspective(600px) rotateX(${y}deg) rotateY(${x}deg) scale(1.02)`;
+  };
+
+  const handleMouseLeave = () => {
+    if (ref.current) ref.current.style.transform = '';
+  };
+
   return (
-    <motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} onClick={onClick}
-      className={cn("flex items-center gap-4 p-5 rounded-2xl border bg-gradient-to-br transition-all text-left w-full", color)}>
-      <div className="p-2.5 bg-white/10 rounded-xl">{icon}</div>
+    <motion.button
+      ref={ref}
+      onClick={onClick}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      whileTap={{ scale: 0.97 }}
+      className="flex items-center gap-4 p-5 rounded-2xl glass-dark border border-white/6 hover:border-white/12 transition-all text-left w-full group"
+      style={{ transition: 'transform 0.1s ease, box-shadow 0.2s ease' }}
+    >
+      <div
+        className="p-2.5 rounded-xl shrink-0 transition-all group-hover:scale-110"
+        style={{ background: `${accentColor}18`, border: `1px solid ${accentColor}25` }}
+      >
+        <span style={{ color: accentColor }}>{icon}</span>
+      </div>
       <div>
-        <p className="font-bold text-sm">{label}</p>
-        <p className="text-xs text-muted-foreground">{description}</p>
+        <p className="font-bold text-sm text-[#f5f3ff]">{label}</p>
+        <p className="text-xs text-[#52525b]">{description}</p>
       </div>
     </motion.button>
   );
 }
 
-function StatCard({ icon, label, value, sub }: { icon: React.ReactNode; label: string; value: number | string; sub: string }) {
+function StatCard({ icon, label, value, sub, color, isText }: {
+  icon: React.ReactNode; label: string; value: number | string; sub: string; color: string; isText?: boolean;
+}) {
+  const numericVal = typeof value === 'number' ? value : 0;
+  const counted = useCountUp(isText ? 0 : numericVal);
+
   return (
-    <motion.div whileHover={{ y: -4 }} className="glass p-5 rounded-3xl border-white/5 space-y-3">
-      <div className="p-2.5 bg-white/5 rounded-2xl w-fit">{icon}</div>
+    <motion.div
+      whileHover={{ y: -3, boxShadow: `0 8px 32px ${color}15` }}
+      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      className="glass-dark p-5 rounded-2xl border border-white/6 space-y-3"
+    >
+      <div className="p-2 rounded-xl w-fit" style={{ background: `${color}18`, border: `1px solid ${color}25` }}>
+        <span style={{ color }}>{icon}</span>
+      </div>
       <div>
-        <p className="text-xs text-muted-foreground">{label}</p>
-        <h3 className="text-2xl font-black">{value}</h3>
-        <p className="text-xs text-muted-foreground mt-1">{sub}</p>
+        <p className="text-xs text-[#52525b] mb-1">{label}</p>
+        <h3 className="text-2xl font-black text-[#f5f3ff]">
+          {isText ? value : counted}
+        </h3>
+        <p className="text-xs text-[#52525b] mt-1">{sub}</p>
       </div>
     </motion.div>
   );
@@ -569,35 +641,48 @@ function highlight(text: string, query: string) {
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-primary/30 text-foreground rounded px-0.5">{text.slice(idx, idx + query.length)}</mark>
+      <mark className="bg-[#7c5cff]/30 text-[#f5f3ff] rounded px-0.5">{text.slice(idx, idx + query.length)}</mark>
       {text.slice(idx + query.length)}
     </>
   );
 }
 
-function RecentNoteCard({ title, date, category, searchQuery }: { title: string; date: string; category: string; searchQuery: string }) {
+function RecentNoteCard({ title, date, searchQuery }: { title: string; date: string; searchQuery: string }) {
   return (
-    <div className="p-5 rounded-2xl glass border-white/5 hover:border-primary/20 transition-all cursor-pointer group">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-primary px-2 py-1 bg-primary/10 rounded-md">{category}</span>
-        <span className="text-xs text-muted-foreground">{date}</span>
+    <motion.div
+      whileHover={{ y: -2, boxShadow: '0 4px 20px rgba(124,92,255,0.1)' }}
+      className="p-4 rounded-xl glass-dark border border-white/6 hover:border-[#7c5cff]/20 transition-all cursor-pointer group"
+    >
+      <div className="flex items-start gap-2 mb-2">
+        <div className="w-1 h-full min-h-[32px] rounded-full bg-[#7c5cff]/40 shrink-0" />
+        <div className="flex-1 min-w-0">
+          <h4 className="font-semibold text-sm text-[#f5f3ff] group-hover:text-[#a78bfa] transition-colors truncate">
+            {highlight(title, searchQuery)}
+          </h4>
+          <p className="text-xs text-[#52525b] mt-0.5">{date}</p>
+        </div>
       </div>
-      <h4 className="font-bold group-hover:text-primary transition-colors">{highlight(title, searchQuery)}</h4>
-    </div>
+    </motion.div>
   );
 }
 
 function TaskItem({ label, done, onClick, searchQuery }: { label: string; done: boolean; onClick?: () => void; searchQuery: string }) {
   return (
-    <div className="flex items-center gap-3 cursor-pointer group" onClick={onClick}>
-      <div className={cn("w-5 h-5 rounded-md border flex items-center justify-center transition-all shrink-0",
-        done ? "bg-accent border-accent" : "border-white/20 group-hover:border-white/50")}>
-        {done && <CheckCircle2 className="w-3 h-3 text-white" />}
+    <motion.div
+      animate={done ? { opacity: 0.5 } : { opacity: 1 }}
+      className="flex items-center gap-3 cursor-pointer group py-0.5"
+      onClick={onClick}
+    >
+      <div className={cn(
+        "w-4.5 h-4.5 rounded-md border flex items-center justify-center transition-all shrink-0",
+        done ? "bg-[#00d4a8] border-[#00d4a8]" : "border-white/15 group-hover:border-[#7c5cff]/50"
+      )}>
+        {done && <CheckCircle2 className="w-3 h-3 text-[#07060d]" />}
       </div>
-      <span className={cn("text-sm transition-all", done && "text-muted-foreground line-through")}>
+      <span className={cn("text-sm transition-all", done && "line-through text-[#52525b]")}>
         {highlight(label, searchQuery)}
       </span>
-    </div>
+    </motion.div>
   );
 }
 
@@ -605,15 +690,27 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-          onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-          <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-            className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto">
-            <button onClick={onClose} className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors">
-              <X className="w-5 h-5" />
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          onClick={e => { if (e.target === e.currentTarget) onClose(); }}
+        >
+          <motion.div
+            initial={{ scale: 0.95, opacity: 0, y: 16 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            exit={{ scale: 0.95, opacity: 0, y: 8 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+            className="glass-elevated border border-white/10 rounded-2xl p-6 w-full max-w-md relative shadow-2xl max-h-[90vh] overflow-y-auto"
+          >
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 p-2 rounded-lg hover:bg-white/8 transition-colors text-[#52525b] hover:text-[#a1a1aa]"
+            >
+              <X className="w-4 h-4" />
             </button>
-            <h2 className="text-2xl font-bold mb-6">{title}</h2>
+            <h2 className="text-xl font-bold text-[#f5f3ff] mb-6">{title}</h2>
             {children}
           </motion.div>
         </motion.div>
@@ -625,8 +722,8 @@ function Modal({ isOpen, onClose, title, children }: { isOpen: boolean; onClose:
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <label className="text-sm font-medium text-muted-foreground">
-        {label}{required && <span className="text-primary ml-1">*</span>}
+      <label className="text-xs font-medium text-[#52525b] uppercase tracking-wide">
+        {label}{required && <span className="text-[#7c5cff] ml-1">*</span>}
       </label>
       {children}
     </div>
@@ -635,8 +732,19 @@ function Field({ label, required, children }: { label: string; required?: boolea
 
 function SubmitButton({ loading, disabled, label }: { loading: boolean; disabled: boolean; label: string }) {
   return (
-    <Button type="submit" disabled={loading || disabled} className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark mt-4">
-      {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : label}
-    </Button>
+    <motion.button
+      type="submit"
+      disabled={loading || disabled}
+      whileHover={!disabled ? { scale: 1.02 } : {}}
+      whileTap={!disabled ? { scale: 0.98 } : {}}
+      className={cn(
+        "w-full h-11 rounded-xl text-sm font-semibold text-white transition-all mt-4",
+        disabled
+          ? "bg-white/8 text-[#52525b] cursor-not-allowed"
+          : "bg-gradient-to-r from-[#7c5cff] to-[#a78bfa] hover:shadow-lg hover:shadow-[#7c5cff]/25"
+      )}
+    >
+      {loading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : label}
+    </motion.button>
   );
 }

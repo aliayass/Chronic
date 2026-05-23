@@ -112,3 +112,73 @@ body {
     @apply border-border;
   }
 }
+
+/* ── Background orbs: GPU-only (transform+opacity, no layout) ── */
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0); }
+  33%       { transform: translate(40px, -30px); }
+  66%       { transform: translate(-20px, 15px); }
+}
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(-50px, 40px); }
+}
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(-50%, -50%); }
+  40%       { transform: translate(calc(-50% + 30px), calc(-50% + 50px)); }
+  80%       { transform: translate(calc(-50% - 15px), calc(-50% - 25px)); }
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+  pointer-events: none;
+}
+.bg-orb-1 {
+  width: 700px; height: 700px;
+  background: var(--color-primary);
+  opacity: 0.06;
+  top: -200px; left: -200px;
+  animation: orb-float-1 22s ease-in-out infinite;
+}
+.bg-orb-2 {
+  width: 500px; height: 500px;
+  background: var(--color-secondary);
+  opacity: 0.05;
+  bottom: -100px; right: -100px;
+  animation: orb-float-2 28s ease-in-out infinite;
+}
+.bg-orb-3 {
+  width: 400px; height: 400px;
+  background: var(--color-accent);
+  opacity: 0.04;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orb-float-3 35s ease-in-out infinite;
+}
+
+/* Subtle dot grid overlay */
+.grid-pattern {
+  background-image: radial-gradient(circle, rgba(59,130,246,0.12) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Sidebar active glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 6px 1px rgba(59,130,246,0.5); }
+  50%       { box-shadow: 0 0 12px 3px rgba(59,130,246,0.8); }
+}
+.nav-active-glow {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+/* prefers-reduced-motion: tüm animasyonları kapat */
+@media (prefers-reduced-motion: reduce) {
+  .bg-orb,
+  .nav-active-glow {
+    animation: none !important;
+    will-change: auto;
+  }
+}

@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.Dictionary;
-using BirMuhendisinGunlugu.Application.Interfaces.Dictionary;
+﻿using Chronic.Application.DTOs.Dictionary;
+using Chronic.Application.Interfaces.Dictionary;
 using MediatR;
-namespace BirMuhendisinGunlugu.Application.Features.Dictionary.Queries.GetAll;
+namespace Chronic.Application.Features.Dictionary.Queries.GetAll;
 public class GetAllDictionaryTermsQueryHandler : IRequestHandler<GetAllDictionaryTermsQuery, List<DictionaryTermDto>>
 {
     private readonly IDictionaryRepository _repository;

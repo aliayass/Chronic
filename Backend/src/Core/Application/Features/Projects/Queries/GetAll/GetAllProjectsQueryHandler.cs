@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Projects.Queries.GetAll;
+namespace Chronic.Application.Features.Projects.Queries.GetAll;
 
 public class GetAllProjectsQueryHandler : IRequestHandler<GetAllProjectsQuery, List<ProjectDto>>
 {

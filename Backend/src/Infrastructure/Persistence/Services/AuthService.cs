@@ -1,9 +1,9 @@
-using BirMuhendisinGunlugu.Application.DTOs.Auth;
-using BirMuhendisinGunlugu.Application.Interfaces.Auth;
-using BirMuhendisinGunlugu.Persistence.Identity;
+﻿using Chronic.Application.DTOs.Auth;
+using Chronic.Application.Interfaces.Auth;
+using Chronic.Persistence.Identity;
 using Microsoft.AspNetCore.Identity;
 
-namespace BirMuhendisinGunlugu.Persistence.Services;
+namespace Chronic.Persistence.Services;
 
 public class AuthService : IAuthService
 {

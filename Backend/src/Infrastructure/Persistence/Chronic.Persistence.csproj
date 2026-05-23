@@ -1,8 +1,8 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Application\BirMuhendisinGunlugu.Application.csproj" />
-    <ProjectReference Include="..\Infrastructure\BirMuhendisinGunlugu.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Core\Application\Chronic.Application.csproj" />
+    <ProjectReference Include="..\Infrastructure\Chronic.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

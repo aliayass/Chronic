@@ -1,14 +1,14 @@
-using BirMuhendisinGunlugu.Application.DTOs.AI;
-using BirMuhendisinGunlugu.Application.Features.AI.Commands.ExplainCode;
-using BirMuhendisinGunlugu.Application.Features.AI.Commands.SuggestTags;
-using BirMuhendisinGunlugu.Application.Features.AI.Commands.Summarize;
-using BirMuhendisinGunlugu.Application.Features.AI.Queries.DailyRecap;
+﻿using Chronic.Application.DTOs.AI;
+using Chronic.Application.Features.AI.Commands.ExplainCode;
+using Chronic.Application.Features.AI.Commands.SuggestTags;
+using Chronic.Application.Features.AI.Commands.Summarize;
+using Chronic.Application.Features.AI.Queries.DailyRecap;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

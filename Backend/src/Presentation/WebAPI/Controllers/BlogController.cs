@@ -1,12 +1,12 @@
-using BirMuhendisinGunlugu.Application.DTOs.Blog;
-using BirMuhendisinGunlugu.Application.Features.Blog.Commands.Create;
-using BirMuhendisinGunlugu.Application.Features.Blog.Queries.GetAll;
+﻿using Chronic.Application.DTOs.Blog;
+using Chronic.Application.Features.Blog.Commands.Create;
+using Chronic.Application.Features.Blog.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

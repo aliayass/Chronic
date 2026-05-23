@@ -68,7 +68,7 @@ export default function LoginPage() {
             </div>
           </Link>
           <h1 className="text-4xl font-black tracking-tight">Tekrar Hoş Geldin</h1>
-          <p className="text-muted-foreground">Mühendislik dünyasına geri dön.</p>
+          <p className="text-muted-foreground">Chronic'e geri dön.</p>
         </div>
 
         <form onSubmit={handleLogin} className="glass p-5 sm:p-8 rounded-[2rem] border-white/5 space-y-6 shadow-2xl">

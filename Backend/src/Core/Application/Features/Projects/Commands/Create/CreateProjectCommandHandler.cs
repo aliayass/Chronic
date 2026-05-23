@@ -1,8 +1,8 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Interfaces.Projects;
+﻿using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Interfaces.Projects;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Projects.Commands.Create;
+namespace Chronic.Application.Features.Projects.Commands.Create;
 
 public class CreateProjectCommandHandler : IRequestHandler<CreateProjectCommand, ProjectDto>
 {

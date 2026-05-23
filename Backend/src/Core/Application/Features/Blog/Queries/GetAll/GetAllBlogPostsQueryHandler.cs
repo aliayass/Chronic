@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.DTOs.Blog;
-using BirMuhendisinGunlugu.Application.Interfaces.Blog;
+﻿using Chronic.Application.DTOs.Blog;
+using Chronic.Application.Interfaces.Blog;
 using MediatR;
-namespace BirMuhendisinGunlugu.Application.Features.Blog.Queries.GetAll;
+namespace Chronic.Application.Features.Blog.Queries.GetAll;
 public class GetAllBlogPostsQueryHandler : IRequestHandler<GetAllBlogPostsQuery, List<BlogPostDto>>
 {
     private readonly IBlogRepository _repository;

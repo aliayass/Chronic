@@ -1,6 +1,6 @@
-# Bir Mühendisin Günlüğü (BMG) 🛠️📖
+# Chronic
 
-Mühendislerin teknik notlarını, projelerini ve günlük rutinlerini takip edebileceği, modern teknolojilerle donatılmış bir mühendislik ajandası ve dashboard platformu.
+Düzenli çalışmak isteyen herkes için notlar, projeler ve günlük rutinleri tek platformda toplayan modern bir üretkenlik ve paylaşım uygulaması.
 
 > [!WARNING]
 > **Proje Durumu:** Bu proje şu anda aktif geliştirme aşamasındadır (Work in Progress). Henüz tamamlanmamıştır ve yeni özellikler eklenmeye devam edilmektedir.
@@ -8,7 +8,7 @@ Mühendislerin teknik notlarını, projelerini ve günlük rutinlerini takip ede
 ## ✨ Özellikler
 
 - **Modern Dashboard:** Kişisel projelerin ve görevlerin genel bakışı.
-- **Teknik Notlar:** Mühendislik odaklı not tutma ve kategori yönetimi.
+- **Notlar:** Kategori yönetimiyle güçlü not tutma sistemi.
 - **Proje Yönetimi:** Devam eden projelerin takibi ve görev (task) listeleri.
 - **Blog Yönetimi:** Teknik yazıların paylaşılabileceği entegre blog sistemi.
 - **Güvenli Kimlik Doğrulama:** JWT tabanlı, Role-based erişim kontrolü (Login/Register).
@@ -66,4 +66,4 @@ npm run dev
 - [ ] Dark/Light mode iyileştirmeleri
 
 ---
-*Bu proje bir mühendisin gelişim serüvenini dijitalleştirmek amacıyla geliştirilmektedir.*
+*Bu proje üretkenliği ve paylaşımı merkezine alan herkese açık bir platform olarak geliştirilmektedir.*

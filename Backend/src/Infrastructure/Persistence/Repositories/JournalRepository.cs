@@ -1,10 +1,10 @@
-using BirMuhendisinGunlugu.Application.DTOs.Journals;
-using BirMuhendisinGunlugu.Application.Interfaces.Journals;
-using BirMuhendisinGunlugu.Domain.Entities;
-using BirMuhendisinGunlugu.Persistence.Contexts;
+﻿using Chronic.Application.DTOs.Journals;
+using Chronic.Application.Interfaces.Journals;
+using Chronic.Domain.Entities;
+using Chronic.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace BirMuhendisinGunlugu.Persistence.Repositories;
+namespace Chronic.Persistence.Repositories;
 
 public class JournalRepository : IJournalRepository
 {

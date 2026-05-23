@@ -28,6 +28,17 @@ import {
 } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { toast } from 'sonner';
+import { JSONContent } from '@tiptap/react';
+import { jsonToText } from '@/lib/ai';
+
+function getPreviewText(raw: string): string {
+  if (!raw?.trim()) return '';
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed?.type === 'doc') return jsonToText(parsed as JSONContent);
+  } catch { /* plain text */ }
+  return raw;
+}
 
 interface JournalEntry {
   id: string;
@@ -134,7 +145,7 @@ export default function JournalPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black tracking-tight">Mühendis Günlüğü</h1>
+          <h1 className="text-3xl font-black tracking-tight">Günlük</h1>
           <p className="text-muted-foreground">
             {entries.length} giriş
             {selectedDate && <span className="ml-2 text-primary">· {format(selectedDate, 'd MMMM yyyy', { locale: tr })} seçili</span>}
@@ -276,7 +287,7 @@ export default function JournalPage() {
                         {format(parseISO(entry.createdAt), 'HH:mm')}
                       </span>
                     </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">{entry.content}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{getPreviewText(entry.content)}</p>
                   </div>
                 ))}
               </motion.div>

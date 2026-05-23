@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Journals;
+﻿using Chronic.Application.DTOs.Journals;
 
-namespace BirMuhendisinGunlugu.Application.Interfaces.Journals;
+namespace Chronic.Application.Interfaces.Journals;
 
 public interface IJournalRepository
 {

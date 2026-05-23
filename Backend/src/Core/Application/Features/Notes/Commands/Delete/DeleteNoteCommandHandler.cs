@@ -1,7 +1,7 @@
-using BirMuhendisinGunlugu.Application.Interfaces.Notes;
+﻿using Chronic.Application.Interfaces.Notes;
 using MediatR;
 
-namespace BirMuhendisinGunlugu.Application.Features.Notes.Commands.Delete;
+namespace Chronic.Application.Features.Notes.Commands.Delete;
 
 public class DeleteNoteCommandHandler : IRequestHandler<DeleteNoteCommand>
 {

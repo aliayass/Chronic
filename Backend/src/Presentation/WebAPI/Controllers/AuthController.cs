@@ -1,10 +1,10 @@
-using BirMuhendisinGunlugu.Application.DTOs.Auth;
-using BirMuhendisinGunlugu.Application.Features.Auth.Commands.Login;
-using BirMuhendisinGunlugu.Application.Features.Auth.Commands.Register;
+﻿using Chronic.Application.DTOs.Auth;
+using Chronic.Application.Features.Auth.Commands.Login;
+using Chronic.Application.Features.Auth.Commands.Register;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]

@@ -18,6 +18,17 @@ import { toast } from 'sonner';
 import { useSearch } from '@/context/SearchContext';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { jsonToText } from '@/lib/ai';
+import type { JSONContent } from '@tiptap/react';
+
+function getPreviewText(raw: string): string {
+  if (!raw?.trim()) return '';
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed?.type === 'doc') return jsonToText(parsed as JSONContent);
+  } catch { /* plain text */ }
+  return raw;
+}
 
 interface Note {
   id: string;
@@ -226,7 +237,7 @@ function NoteCard({
         </div>
       </div>
 
-      <p className="text-sm text-muted-foreground line-clamp-4 leading-relaxed mb-3">{note.content}</p>
+      <p className="text-sm text-muted-foreground line-clamp-4 leading-relaxed mb-3">{getPreviewText(note.content)}</p>
 
       <div className="flex items-center gap-2 flex-wrap">
         {note.category && (

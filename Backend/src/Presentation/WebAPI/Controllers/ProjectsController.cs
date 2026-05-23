@@ -1,12 +1,12 @@
-using BirMuhendisinGunlugu.Application.DTOs.Projects;
-using BirMuhendisinGunlugu.Application.Features.Projects.Commands.Create;
-using BirMuhendisinGunlugu.Application.Features.Projects.Queries.GetAll;
+﻿using Chronic.Application.DTOs.Projects;
+using Chronic.Application.Features.Projects.Commands.Create;
+using Chronic.Application.Features.Projects.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
-namespace BirMuhendisinGunlugu.WebAPI.Controllers;
+namespace Chronic.WebAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -33,7 +33,7 @@ public class ProjectsController : ControllerBase
     {
         try
         {
-            await _mediator.Send(new BirMuhendisinGunlugu.Application.Features.Projects.Commands.Delete.DeleteProjectCommand(id, GetUserId()));
+            await _mediator.Send(new Chronic.Application.Features.Projects.Commands.Delete.DeleteProjectCommand(id, GetUserId()));
             return NoContent();
         }
         catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }

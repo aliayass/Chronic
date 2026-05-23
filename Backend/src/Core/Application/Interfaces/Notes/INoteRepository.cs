@@ -1,6 +1,6 @@
-using BirMuhendisinGunlugu.Application.DTOs.Notes;
+﻿using Chronic.Application.DTOs.Notes;
 
-namespace BirMuhendisinGunlugu.Application.Interfaces.Notes;
+namespace Chronic.Application.Interfaces.Notes;
 
 public interface INoteRepository
 {

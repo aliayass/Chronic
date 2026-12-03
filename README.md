@@ -18,7 +18,7 @@ Düzenli çalışmak isteyen herkes için notlar, projeler, görevler ve günlü
 ## 🚀 Teknoloji Yığını
 
 ### Backend
-- **Framework:** .NET 8 (ASP.NET Core Web API)
+- **Framework:** .NET 10 LTS (ASP.NET Core Web API)
 - **Mimari:** Clean Architecture (Domain, Application, Infrastructure, Persistence, WebAPI)
 - **CQRS:** MediatR
 - **Veritabanı:** PostgreSQL (Neon) + Entity Framework Core 8 + ASP.NET Core Identity
@@ -59,7 +59,7 @@ Chronic/
 
 ### Ön Gereksinimler
 - Docker Desktop
-- .NET 8 SDK
+- .NET 10 SDK (sürüm `global.json` ile sabit)
 - Node.js 20.9 veya üstü (Next.js 16 gereksinimi)
 - Bir PostgreSQL veritabanı (ör. Neon)
 
@@ -123,7 +123,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-> `Backend/Chronic.slnx` dosyası .NET 9.0.200 veya daha yeni bir SDK gerektirir. .NET 8 SDK ile projeleri doğrudan (`dotnet build Backend/src/Presentation/WebAPI`) derleyin.
+> EF Core CLI (`dotnet ef`) repo içinde sabitlenmiştir: ilk kez kullanmadan önce kök dizinde `dotnet tool restore` çalıştırın.
 
 ## 📅 Yol Haritası
 Güncel plan, tamamlananlar ve sıradaki işler: **[docs/ROADMAP.md](docs/ROADMAP.md)**.

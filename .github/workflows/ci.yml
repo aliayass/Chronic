@@ -39,13 +39,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # Projects target net8.0; the 9.0 SDK is needed to read Chronic.slnx,
-      # and the 8.0 runtime is needed to run the net8.0 tests.
+      # SDK version comes from global.json (.NET 10 LTS).
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: |
-            8.0.x
-            9.0.x
+          global-json-file: global.json
 
       - name: Cache NuGet packages
         uses: actions/cache@v4

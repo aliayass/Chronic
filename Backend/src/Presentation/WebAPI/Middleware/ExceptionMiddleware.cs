@@ -37,7 +37,9 @@ public class ExceptionMiddleware
         {
             KeyNotFoundException => (int)HttpStatusCode.NotFound,
             UnauthorizedAccessException => (int)HttpStatusCode.Unauthorized,
-            InvalidOperationException => (int)HttpStatusCode.BadRequest,
+            // Uygulama iş kuralı hataları 400; EF Core/altyapı kaynaklı InvalidOperationException'lar 500.
+            InvalidOperationException when exception.Source?.StartsWith("Microsoft.") != true
+                && exception.Source?.StartsWith("Npgsql") != true => (int)HttpStatusCode.BadRequest,
             _ => (int)HttpStatusCode.InternalServerError
         };
 

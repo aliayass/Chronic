@@ -49,7 +49,8 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 - **AuthContext (Frontend):** Giriş yapan kullanıcının durumu frontend tarafında bir Context provider ile tüm uygulamaya dağıtılır.
 - **Validation:** 
   - *Frontend:* E-posta formatı, şifre uzunluğu ve zorunlu alanlar `useEffect` ve state bazlı doğrulanır.
-  - *Backend:* `FluentValidation` veya manuel kontrollerle veritabanına gitmeden önce veri doğruluğu test edilir.
+  - *Backend:* Auth DTO'larında DataAnnotations (`[Required]`, `[EmailAddress]`, uzunluk sınırları); `[ApiController]` geçersiz isteği otomatik 400 ile reddeder.
+- **Ek önlemler:** CORS allowlist, rate limiting, hesap kilitleme, güvenlik başlıkları. Ayrıntı ve sır yönetimi için bkz. [`SECURITY.md`](../SECURITY.md).
 
 ---
 

@@ -1,38 +1,38 @@
-version: "3.9"
-
 services:
   redis:
     image: redis:7-alpine
-    container_name: bmg_redis
+    container_name: chronic_redis
+    # Yalnızca bu makineden erişilebilir; Redis'i dış ağa açmayın.
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
+    restart: unless-stopped
 
   api:
     build:
       context: ./Backend
       dockerfile: Dockerfile
-    container_name: bmg_api
+    container_name: chronic_api
     ports:
-      - "5000:8080"
+      - "127.0.0.1:5000:8080"
     environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=${POSTGRES_CONNECTION_STRING}
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
+      - ConnectionStrings__DefaultConnection=${POSTGRES_CONNECTION_STRING:?POSTGRES_CONNECTION_STRING .env içinde tanımlı olmalı}
       - ConnectionStrings__Redis=redis:6379
-      - Jwt__SecretKey=${JWT_SECRET_KEY}
-      - Jwt__Issuer=${JWT_ISSUER}
-      - Jwt__Audience=${JWT_AUDIENCE}
+      - Jwt__SecretKey=${JWT_SECRET_KEY:?JWT_SECRET_KEY .env içinde tanımlı olmalı}
+      - Jwt__Issuer=${JWT_ISSUER:-Chronic.API}
+      - Jwt__Audience=${JWT_AUDIENCE:-Chronic.Client}
       - Jwt__ExpiresInMinutes=60
-      - AI__OpenAI__ApiKey=${OPENAI_API_KEY}
-      - Resend__ApiKey=${RESEND_API_KEY}
+      - AI__OpenAI__ApiKey=${OPENAI_API_KEY:-}
+      - Resend__ApiKey=${RESEND_API_KEY:-}
       - Resend__FromAddress=${RESEND_FROM_ADDRESS:-onboarding@resend.dev}
       - App__FrontendUrl=${APP_FRONTEND_URL:-http://localhost:3000}
+      - Cors__AllowedOrigins=${CORS_ALLOWED_ORIGINS:-}
     depends_on:
       redis:
         condition: service_healthy
     restart: unless-stopped
-

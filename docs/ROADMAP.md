@@ -18,7 +18,7 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 
 - [ ] **npm güvenlik açıkları** — Dependabot'ta yüksek önemli uyarılar (next, axios, postcss, sharp, js-yaml, brace-expansion). Dependabot security PR'ları gözden geçirilip merge edilecek.
 - [x] **.NET 8 → .NET 10 (LTS)** — .NET 8 desteği Kasım 2026'da bitti. `*.csproj`, NuGet paketleri, `Backend/Dockerfile` imajları, CI `setup-dotnet`.
-- [ ] **Migration akışı** — runbook (`docs/`), Development'ta açılışta otomatik `Migrate()`; production'da elle/CI adımıyla.
+- [x] **Migration akışı** — runbook (`docs/MIGRATIONS.md`), Development'ta açılışta otomatik `Migrate()`; production'da elle/CI adımıyla.
 - [ ] **Entegrasyon testleri** — `WebApplicationFactory` ile: auth (kilit, genel hata mesajı), her controller için sahiplik (Notes/Projects/Tasks/Journals/Blog), rate limit (429).
 - [ ] **Frontend testleri** — Vitest + Testing Library: `lib/ai.ts` (`parseProposal`), `lib/blog.ts`; CI'a ekle.
 

@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Chronic.Application.Features.Tasks.Commands.UpdateStatus;
 
-public record UpdateTaskStatusCommand(Guid Id, string Status) : IRequest<TaskDto>;
+public record UpdateTaskStatusCommand(Guid Id, string Status, string UserId) : IRequest<TaskDto>;

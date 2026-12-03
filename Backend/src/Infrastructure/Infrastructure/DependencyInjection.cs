@@ -16,6 +16,12 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
         // JWT Authentication
+        // Sır koda/repoya yazılmaz: env (Jwt__SecretKey) veya `dotnet user-secrets` ile verilir.
+        var jwtSecret = configuration["Jwt:SecretKey"];
+        if (string.IsNullOrWhiteSpace(jwtSecret) || jwtSecret.StartsWith("YOUR_") || jwtSecret.Length < 32)
+            throw new InvalidOperationException(
+                "Jwt:SecretKey yapılandırılmamış veya 32 karakterden kısa. Jwt__SecretKey ortam değişkenini ya da dotnet user-secrets'ı kullanın.");
+
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {
@@ -28,7 +34,7 @@ public static class DependencyInjection
                     ValidIssuer = configuration["Jwt:Issuer"],
                     ValidAudience = configuration["Jwt:Audience"],
                     IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"]!))
+                        Encoding.UTF8.GetBytes(jwtSecret))
                 };
             });
 

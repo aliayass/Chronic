@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Terminal, Lock, ArrowRight, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 import { useSearchParams } from 'next/navigation';
 
 function ResetPasswordForm() {
@@ -54,8 +54,8 @@ function ResetPasswordForm() {
     try {
       await api.post('/auth/reset-password', { email, token, newPassword });
       setSuccess(true);
-    } catch (err: any) {
-      setError(err.response?.data?.error || 'Şifre sıfırlanamadı. Bağlantı geçersiz veya süresi dolmuş olabilir.');
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Şifre sıfırlanamadı. Bağlantı geçersiz veya süresi dolmuş olabilir.'));
     } finally {
       setLoading(false);
     }

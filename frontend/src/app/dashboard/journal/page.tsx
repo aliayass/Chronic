@@ -19,7 +19,6 @@ import {
   startOfMonth,
   endOfMonth,
   eachDayOfInterval,
-  isSameMonth,
   isToday,
   isSameDay,
   addMonths,
@@ -76,16 +75,11 @@ export default function JournalPage() {
   const [newMood, setNewMood] = useState('iyi');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const fetchEntries = useCallback(async () => {
-    try {
-      const res = await api.get('/journals');
-      setEntries(res.data);
-    } catch {
-      toast.error('Günlük girişleri yüklenemedi.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const fetchEntries = useCallback(() =>
+    api.get('/journals')
+      .then((res) => setEntries(res.data))
+      .catch(() => { toast.error('Günlük girişleri yüklenemedi.'); })
+      .finally(() => setLoading(false)), []);
 
   useEffect(() => { fetchEntries(); }, [fetchEntries]);
 

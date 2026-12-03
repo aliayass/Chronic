@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   DndContext,
   DragEndEvent,
-  DragOverEvent,
   DragStartEvent,
   PointerSensor,
   useSensor,
@@ -15,14 +14,11 @@ import {
   useDraggable,
 } from '@dnd-kit/core';
 import {
-  CheckSquare,
   Plus,
   Loader2,
   X,
   Trash2,
   Calendar,
-  Flag,
-  GripVertical,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -191,23 +187,16 @@ export default function TasksPage() {
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } })
   );
 
-  const fetchTasks = useCallback(async () => {
-    try {
-      const res = await api.get('/tasks');
-      setTasks(res.data);
-    } catch {
-      toast.error('Görevler yüklenemedi.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const fetchTasks = useCallback(() =>
+    api.get('/tasks')
+      .then((res) => setTasks(res.data))
+      .catch(() => { toast.error('Görevler yüklenemedi.'); })
+      .finally(() => setLoading(false)), []);
 
-  const fetchProjects = useCallback(async () => {
-    try {
-      const res = await api.get('/projects');
-      setProjects(res.data);
-    } catch { /* silent */ }
-  }, []);
+  const fetchProjects = useCallback(() =>
+    api.get('/projects')
+      .then((res) => setProjects(res.data))
+      .catch(() => { /* silent */ }), []);
 
   useEffect(() => { fetchTasks(); fetchProjects(); }, [fetchTasks, fetchProjects]);
 

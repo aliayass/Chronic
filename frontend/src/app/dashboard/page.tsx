@@ -7,7 +7,6 @@ import {
   FileText,
   CheckCircle2,
   Clock,
-  TrendingUp,
   Plus,
   Loader2,
   X,
@@ -29,7 +28,6 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { formatDistanceToNow, format } from 'date-fns';
@@ -70,14 +68,13 @@ const CHART_DAYS = [7, 14, 30] as const;
 function useCountUp(target: number, duration = 1200) {
   const [count, setCount] = useState(0);
   useEffect(() => {
-    if (target === 0) { setCount(0); return; }
     const startTime = performance.now();
     const tick = (now: number) => {
       const p = Math.min((now - startTime) / duration, 1);
       setCount(Math.floor((1 - Math.pow(1 - p, 3)) * target));
-      if (p < 1) requestAnimationFrame(tick);
+      if (p < 1) id = requestAnimationFrame(tick);
     };
-    const id = requestAnimationFrame(tick);
+    let id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
   }, [target, duration]);
   return count;
@@ -96,7 +93,7 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [charts, setCharts] = useState<ChartsData | null>(null);
   const [chartDays, setChartDays] = useState<7 | 14 | 30>(7);
-  const [chartsLoading, setChartsLoading] = useState(false);
+  const [chartsLoading, setChartsLoading] = useState(true);
   const [loading, setLoading] = useState(true);
 
   const [isProjectModalOpen, setProjectModalOpen] = useState(false);
@@ -121,31 +118,29 @@ export default function DashboardPage() {
   const { searchQuery } = useSearch();
   const greeting = getGreeting();
 
-  const fetchDashboardData = useCallback(async () => {
-    try {
-      const response = await api.get('/dashboard/summary');
-      setData(response.data);
-    } catch {
-      toast.error('Dashboard verileri yüklenemedi.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  const fetchCharts = useCallback(async (days: number) => {
-    setChartsLoading(true);
-    try {
-      const response = await api.get(`/dashboard/charts?days=${days}`);
-      setCharts(response.data);
-    } catch {
-      toast.error('Grafik verileri yüklenemedi.');
-    } finally {
-      setChartsLoading(false);
-    }
-  }, []);
+  const fetchDashboardData = useCallback(() =>
+    api.get('/dashboard/summary')
+      .then((response) => setData(response.data))
+      .catch(() => { toast.error('Dashboard verileri yüklenemedi.'); })
+      .finally(() => setLoading(false)), []);
 
   useEffect(() => { fetchDashboardData(); }, [fetchDashboardData]);
-  useEffect(() => { fetchCharts(chartDays); }, [fetchCharts, chartDays]);
+
+  // chartsLoading is raised by the range buttons (and initially), so the effect only resolves it.
+  useEffect(() => {
+    let cancelled = false;
+    api.get(`/dashboard/charts?days=${chartDays}`)
+      .then((response) => { if (!cancelled) setCharts(response.data); })
+      .catch(() => { if (!cancelled) toast.error('Grafik verileri yüklenemedi.'); })
+      .finally(() => { if (!cancelled) setChartsLoading(false); });
+    return () => { cancelled = true; };
+  }, [chartDays]);
+
+  const selectChartDays = (days: 7 | 14 | 30) => {
+    if (days === chartDays) return;
+    setChartsLoading(true);
+    setChartDays(days);
+  };
 
   const fetchProjects = async () => {
     setProjectsLoading(true);
@@ -360,7 +355,7 @@ export default function DashboardPage() {
             {CHART_DAYS.map(d => (
               <button
                 key={d}
-                onClick={() => setChartDays(d)}
+                onClick={() => selectChartDays(d)}
                 className={cn(
                   'px-3 py-1 text-xs font-bold rounded-lg transition-all',
                   chartDays === d

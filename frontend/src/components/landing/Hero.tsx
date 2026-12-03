@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Zap, FileText, CheckSquare, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowRight, Zap, CheckSquare, Sparkles, TrendingUp } from 'lucide-react';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
 const floatingCards = [

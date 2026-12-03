@@ -18,4 +18,7 @@
   <Folder Name="/src/Presentation/WebAPI/">
     <Project Path="src/Presentation/WebAPI/Chronic.WebAPI.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Chronic.Tests/Chronic.Tests.csproj" />
+  </Folder>
 </Solution>

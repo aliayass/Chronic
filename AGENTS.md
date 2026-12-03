@@ -8,6 +8,7 @@ This file contains the core principles and coding standards for this project. An
 - **Frontend:** Next.js 16 (App Router) + React 19. Use Client/Server components appropriately.
 - **Database:** PostgreSQL (Neon.tech). All schema changes must be done via EF Core Migrations.
 - **State Management:** Use React Context for global auth, local state for UI.
+- **Mobile-ready (see `docs/MOBILE.md`):** A native Expo app will consume the same API. Keep the API client-agnostic (Bearer auth everywhere; `X-Client: mobile` gets the refresh token in the body instead of a cookie), never put business rules only in the web UI, and write frontend logic/data transforms as pure TS in `src/lib` (no DOM/Next APIs) so it can move to a shared package.
 
 ## 💎 Coding Style
 - **Naming:** PascalCase for C# files/classes, camelCase for JS/TS variables, kebab-case for CSS classes.

@@ -127,6 +127,7 @@ npm run build
 
 ## 📅 Yol Haritası
 Güncel plan, tamamlananlar ve sıradaki işler: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
+Mobil uygulama (iOS/Android, Expo) stratejisi: **[docs/MOBILE.md](docs/MOBILE.md)**.
 
 ---
 *Bu proje üretkenliği ve paylaşımı merkezine alan herkese açık bir platform olarak geliştirilmektedir.*

@@ -46,7 +46,7 @@ API, `Jwt:SecretKey` boşsa, placeholder ise veya 32 karakterden kısaysa **aç�
 - Şifre politikası: en az 8 karakter, büyük/küçük harf ve rakam.
 - Production'da 500 hatalarında iç ayrıntı döndürülmez; HSTS ve güvenlik başlıkları açık.
 - OpenAI anahtarı yalnızca backend'de; frontend AI'a `/api/AI/*` üzerinden erişir.
-- Docker: API ve Redis portları yalnızca `127.0.0.1`'e bağlı, API container'ı root olmayan kullanıcıyla çalışır.
+- Docker: API portu yalnızca `127.0.0.1`'e bağlı, API container'ı root olmayan kullanıcıyla çalışır.
 
 ## Bir sır sızarsa
 

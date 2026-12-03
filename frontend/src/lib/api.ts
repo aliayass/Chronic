@@ -22,6 +22,9 @@ api.interceptors.response.use(
       if (!isAuthEndpoint && typeof window !== 'undefined') {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
+        // Interceptor React dışında çalışır (useRouter yok); tam sayfa yeniden yükleme bilinçli:
+        // bellekteki oturum durumu da temizlenir. Faz 2'de (refresh token) yeniden ele alınacak.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.href = '/login';
       }
     }

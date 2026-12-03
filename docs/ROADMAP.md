@@ -16,11 +16,11 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 
 ## Faz 1 — Teknik temel
 
-- [ ] **npm güvenlik açıkları** — Dependabot'ta yüksek önemli uyarılar (next, axios, postcss, sharp, js-yaml, brace-expansion). Dependabot security PR'ları gözden geçirilip merge edilecek.
+- [x] **npm güvenlik açıkları** (#17) — next 16.4.6, axios, TipTap 3.35 ve dolaylı paketler güncellendi; `npm audit` 57 → 0.
 - [x] **.NET 8 → .NET 10 (LTS)** — .NET 8 desteği Kasım 2026'da bitti. `*.csproj`, NuGet paketleri, `Backend/Dockerfile` imajları, CI `setup-dotnet`.
-- [x] **Migration akışı** — runbook (`docs/MIGRATIONS.md`), Development'ta açılışta otomatik `Migrate()`; production'da elle/CI adımıyla.
-- [ ] **Entegrasyon testleri** — `WebApplicationFactory` ile: auth (kilit, genel hata mesajı), her controller için sahiplik (Notes/Projects/Tasks/Journals/Blog), rate limit (429).
-- [ ] **Frontend testleri** — Vitest + Testing Library: `lib/ai.ts` (`parseProposal`), `lib/blog.ts`; CI'a ekle.
+- [x] **Migration akışı** (#15) — runbook (`docs/MIGRATIONS.md`), Development'ta açılışta otomatik `Migrate()`; production'da elle/CI adımıyla.
+- [x] **Entegrasyon testleri** (#16) — `WebApplicationFactory` ile: auth (kilit, genel hata mesajı), her controller için sahiplik (Notes/Projects/Tasks/Journals/Blog), rate limit (429).
+- [x] **Frontend testleri** (#18) — Vitest + Testing Library: `lib/ai.ts`, `lib/blog.ts`, `parseJournalContent`, onay diyaloğu; CI'da `npm test`.
 
 ## Faz 2 — Kimlik doğrulama
 

@@ -27,13 +27,17 @@ export function parseProposal(raw: string): ParsedReply {
 /** AI bazen tüm yanıtı ``` ile sarıyor — dış fence'i soyar. */
 export function stripOuterFence(text: string): string {
   const t = text.trim();
-  if (t.startsWith('```') && t.endsWith('```') && t.length > 6) {
-    const lines = t.split('\n');
-    lines.shift();
-    lines.pop();
-    return lines.join('\n').trim();
-  }
-  return t;
+  if (!t.startsWith('```') || !t.endsWith('```') || t.length <= 6) return t;
+
+  const lines = t.split(/\r?\n/);
+  // Tek satırlık fence: ```metin```
+  if (lines.length === 1) return t.slice(3, -3).trim();
+
+  // Yalnızca ilk ve son satır fence ise soy. Arada başka fence varsa yanıt dış sarmal değil,
+  // ayrı kod bloklarıyla başlayıp bitiyordur — dokunma.
+  const fenceLines = lines.filter(l => l.trimStart().startsWith('```')).length;
+  if (fenceLines !== 2 || lines[lines.length - 1].trim() !== '```') return t;
+  return lines.slice(1, -1).join('\n').trim();
 }
 
 /** TipTap JSON dokümanını düz metne çevirir (özyinelemeli). */

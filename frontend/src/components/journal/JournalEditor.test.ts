@@ -65,7 +65,17 @@ describe('parseJournalContent', () => {
     });
   });
 
-  // Bilinen hata: baştaki/sondaki boş satırlar ('\n\nmetin') boş text node'u ({ text: '' })
-  // üretiyor; ProseMirror boş text node'larını kabul etmez. parseBlogContent bunu doğru ele alıyor.
-  it.todo('does not emit empty text nodes when the text starts or ends with blank lines');
+  it('does not emit empty text nodes when the text starts or ends with blank lines', () => {
+    expect(parseJournalContent('\n\nmetin\n\n\n')).toEqual({
+      type: 'doc',
+      content: [{ type: 'paragraph', content: [{ type: 'text', text: 'metin' }] }],
+    });
+  });
+
+  it('splits paragraphs separated by whitespace-only or CRLF blank lines', () => {
+    expect(parseJournalContent('bir\r\n  \r\niki\n\t\nüç')).toEqual({
+      type: 'doc',
+      content: ['bir', 'iki', 'üç'].map(text => ({ type: 'paragraph', content: [{ type: 'text', text }] })),
+    });
+  });
 });

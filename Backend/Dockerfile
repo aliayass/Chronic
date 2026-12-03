@@ -18,4 +18,6 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
 EXPOSE 8080
+# Root olmayan kullanıcıyla çalış (aspnet imajındaki hazır "app" kullanıcısı)
+USER $APP_UID
 ENTRYPOINT ["dotnet", "Chronic.WebAPI.dll"]

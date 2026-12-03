@@ -51,7 +51,9 @@ Chronic/
 │   └── tests/Chronic.Tests/                 # xUnit testleri
 ├── frontend/                                # Next.js uygulaması
 ├── docker-compose.yml                       # API + Redis
-└── DOCUMENTATION.md                         # Ayrıntılı teknik doküman
+├── docs/                                    # Teknik doküman (DOCUMENTATION.md) ve tasarım prompt'ları
+├── .github/                                 # CI, Dependabot
+└── SECURITY.md                              # Güvenlik politikası ve sır yönetimi
 ```
 
 ## 🛠️ Kurulum
@@ -76,7 +78,8 @@ cp .env.example .env
 | `JWT_ISSUER`, `JWT_AUDIENCE` | JWT issuer/audience değerleri |
 | `OPENAI_API_KEY` | Backend'in yapay zekâ özellikleri için |
 | `RESEND_API_KEY`, `RESEND_FROM_ADDRESS` | Şifre sıfırlama e-postaları için |
-| `APP_FRONTEND_URL` | E-postadaki bağlantıların açılacağı adres |
+| `APP_FRONTEND_URL` | Frontend adresi: e-posta bağlantıları ve CORS izni için |
+| `CORS_ALLOWED_ORIGINS` | (Opsiyonel) API'ye erişebilecek ek origin'ler, virgülle ayrılmış |
 
 > Gizli anahtarları asla `appsettings*.json` dosyalarına yazıp commit etmeyin. Yerelde `.env` veya `dotnet user-secrets` kullanın.
 

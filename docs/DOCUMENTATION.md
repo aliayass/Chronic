@@ -49,7 +49,8 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 - **AuthContext (Frontend):** Giriş yapan kullanıcının durumu frontend tarafında bir Context provider ile tüm uygulamaya dağıtılır.
 - **Validation:** 
   - *Frontend:* E-posta formatı, şifre uzunluğu ve zorunlu alanlar `useEffect` ve state bazlı doğrulanır.
-  - *Backend:* `FluentValidation` veya manuel kontrollerle veritabanına gitmeden önce veri doğruluğu test edilir.
+  - *Backend:* Auth DTO'larında DataAnnotations (`[Required]`, `[EmailAddress]`, uzunluk sınırları); `[ApiController]` geçersiz isteği otomatik 400 ile reddeder.
+- **Ek önlemler:** CORS allowlist, rate limiting, hesap kilitleme, güvenlik başlıkları. Ayrıntı ve sır yönetimi için bkz. [`SECURITY.md`](../SECURITY.md).
 
 ---
 
@@ -86,8 +87,19 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
    dotnet ef database update
    ```
 3. **Environment Variables:**
-   - `.env.local` (Frontend): API adresi.
-   - `appsettings.json` (Backend): Connection strings ve JWT secret keys.
+   - `.env.local` (Frontend): yalnızca API adresi (`NEXT_PUBLIC_API_URL`). Tarayıcıya giden `NEXT_PUBLIC_*` değişkenlerine **asla** sır (API anahtarı) koyma.
+   - Backend sırları repoya yazılmaz; `appsettings*.json` içinde sadece boş/örnek değerler durur.
+     - Docker ile: kök dizindeki `.env.example`'ı `.env` olarak kopyala ve doldur (`docker-compose.yml` bunları okur).
+     - Yerelde `dotnet run` ile: `dotnet user-secrets` kullan:
+       ```bash
+       cd Backend/src/Presentation/WebAPI
+       dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=...;Password=..."
+       dotnet user-secrets set "Jwt:SecretKey" "<en az 32 karakterlik rastgele değer>"
+       dotnet user-secrets set "AI:OpenAI:ApiKey" "sk-..."
+       dotnet user-secrets set "Resend:ApiKey" "re_..."
+       ```
+   - API, `Jwt:SecretKey` boşsa veya 32 karakterden kısaysa açılmaz.
+   - Not editöründeki AI sohbeti `POST /api/AI/chat` üzerinden backend'e gider; OpenAI anahtarı sadece sunucudadır.
 
 ---
 

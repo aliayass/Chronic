@@ -18,7 +18,7 @@ This file contains the core principles and coding standards for this project. An
 ## 🔄 Workflow
 - **Git:** Always use descriptive commit messages (e.g., `feat:`, `fix:`, `docs:`).
 - **Docker:** All backend dependencies (Redis, Postgres context) should be managed via `docker-compose`.
-- **Documentation:** Keep `DOCUMENTATION.md` updated when adding new modules.
+- **Documentation:** Keep `docs/DOCUMENTATION.md` updated when adding new modules.
 
 ## 🛠️ Tech Stack Specifics
 - **Backend:** Npgsql for Postgres, AutoMapper (if applicable), FluentValidation.

@@ -26,19 +26,19 @@ public class TasksController : ControllerBase
 
     [HttpGet("project/{projectId:guid}")]
     public async Task<IActionResult> GetByProject(Guid projectId)
-        => Ok(await _mediator.Send(new GetTasksByProjectQuery(projectId)));
+        => Ok(await _mediator.Send(new GetTasksByProjectQuery(projectId, GetUserId())));
 
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateTaskDto dto)
     {
-        var result = await _mediator.Send(new CreateTaskCommand(dto.Title, dto.Description, dto.ProjectId, dto.Priority, dto.DueDate));
+        var result = await _mediator.Send(new CreateTaskCommand(dto.Title, dto.Description, dto.ProjectId, GetUserId(), dto.Priority, dto.DueDate));
         return Ok(result);
     }
 
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateTaskDto dto)
     {
-        var result = await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Update.UpdateTaskCommand(id, dto.Title, dto.Description, dto.Status, dto.Priority, dto.DueDate));
+        var result = await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Update.UpdateTaskCommand(id, GetUserId(), dto.Title, dto.Description, dto.Status, dto.Priority, dto.DueDate));
         return Ok(result);
     }
 
@@ -47,7 +47,7 @@ public class TasksController : ControllerBase
     {
         try
         {
-            var result = await _mediator.Send(new UpdateTaskStatusCommand(id, dto.Status));
+            var result = await _mediator.Send(new UpdateTaskStatusCommand(id, dto.Status, GetUserId()));
             return Ok(result);
         }
         catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
@@ -56,7 +56,7 @@ public class TasksController : ControllerBase
     [HttpPatch("{id:guid}/toggle")]
     public async Task<IActionResult> Toggle(Guid id)
     {
-        var result = await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Update.ToggleTaskCommand(id));
+        var result = await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Update.ToggleTaskCommand(id, GetUserId()));
         return Ok(result);
     }
 
@@ -65,7 +65,7 @@ public class TasksController : ControllerBase
     {
         try
         {
-            await _mediator.Send(new DeleteTaskCommand(id));
+            await _mediator.Send(new DeleteTaskCommand(id, GetUserId()));
             return NoContent();
         }
         catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }

@@ -48,16 +48,11 @@ export default function NotesPage() {
   const { searchQuery } = useSearch();
   const router = useRouter();
 
-  const fetchNotes = useCallback(async () => {
-    try {
-      const res = await api.get('/notes');
-      setNotes(res.data);
-    } catch {
-      toast.error('Notlar yüklenemedi.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+  const fetchNotes = useCallback(() =>
+    api.get('/notes')
+      .then((res) => setNotes(res.data))
+      .catch(() => { toast.error('Notlar yüklenemedi.'); })
+      .finally(() => setLoading(false)), []);
 
   useEffect(() => { fetchNotes(); }, [fetchNotes]);
 

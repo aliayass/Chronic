@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Terminal, Lock, Mail, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import api from '@/lib/api';
-import { useRouter } from 'next/navigation';
+import api, { getApiErrorMessage } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 
 export default function LoginPage() {
@@ -14,7 +13,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const router = useRouter();
   const { login } = useAuth();
 
   const validateForm = () => {
@@ -43,8 +41,8 @@ export default function LoginPage() {
     try {
       const response = await api.post('/auth/login', { email, password });
       login(response.data.accessToken, { email: response.data.email, fullName: response.data.fullName });
-    } catch (err: any) {
-      setError(err.response?.data?.message || err.response?.data?.error || 'Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin.');
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin.'));
     } finally {
       setLoading(false);
     }
@@ -68,7 +66,7 @@ export default function LoginPage() {
             </div>
           </Link>
           <h1 className="text-4xl font-black tracking-tight">Tekrar Hoş Geldin</h1>
-          <p className="text-muted-foreground">Chronic'e geri dön.</p>
+          <p className="text-muted-foreground">Chronic&apos;e geri dön.</p>
         </div>
 
         <form onSubmit={handleLogin} className="glass p-5 sm:p-8 rounded-[2rem] border-white/5 space-y-6 shadow-2xl">

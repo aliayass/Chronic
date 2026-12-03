@@ -3,9 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Terminal, Lock, Mail, User, ArrowRight, Loader2, Cpu } from 'lucide-react';
+import { Lock, Mail, User, ArrowRight, Loader2, Cpu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 import { useRouter } from 'next/navigation';
 
 export default function RegisterPage() {
@@ -53,8 +53,8 @@ export default function RegisterPage() {
     try {
       await api.post('/auth/register', formData);
       router.push('/login?registered=true');
-    } catch (err: any) {
-      setError(err.response?.data?.message || err.response?.data?.error || 'Kayıt işlemi başarısız oldu.');
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Kayıt işlemi başarısız oldu.'));
     } finally {
       setLoading(false);
     }

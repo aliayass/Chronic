@@ -1,7 +1,6 @@
 "use client";
 
 import React from 'react';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Zap, GitFork, ExternalLink, Link2 } from 'lucide-react';
 
@@ -60,7 +59,7 @@ export function Footer() {
 
         <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#52525b]">© 2025 Chronic. Tüm hakları saklıdır.</p>
-          <p className="text-xs text-[#52525b]">Türkiye'den 🇹🇷 ile yapıldı</p>
+          <p className="text-xs text-[#52525b]">Türkiye&apos;den 🇹🇷 ile yapıldı</p>
         </div>
       </div>
 

@@ -1,0 +1,14 @@
+# gitleaks yapılandırması — varsayılan kurallar + örnek/placeholder değerleri yok say.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholder ve test değerleri"
+paths = [
+  '''\.env\.example$''',
+  '''Backend/tests/''',
+]
+regexes = [
+  '''YOUR_[A-Z_]+''',
+  '''(sk|re)_?-?x{10,}''',
+]

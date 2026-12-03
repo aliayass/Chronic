@@ -5,14 +5,29 @@
 *.userosscache
 *.sln.docstates
 .vs/
+TestResults/
+appsettings.*.local.json
+secrets.json
 
 # Node (Frontend)
 node_modules/
 .next/
 dist/
 build/
+coverage/
+
+# Ortam değişkenleri / sırlar — ASLA commit'lenmez
 .env
-.env*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Editor / kişisel ayarlar
+.idea/
+.vscode/
+.claude/settings.local.json
 
 # OS Files
 .DS_Store

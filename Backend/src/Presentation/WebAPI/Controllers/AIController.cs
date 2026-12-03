@@ -1,11 +1,13 @@
 ﻿using Chronic.Application.DTOs.AI;
 using Chronic.Application.Features.AI.Commands.ExplainCode;
+using Chronic.Application.Features.AI.Commands.NoteChat;
 using Chronic.Application.Features.AI.Commands.SuggestTags;
 using Chronic.Application.Features.AI.Commands.Summarize;
 using Chronic.Application.Features.AI.Queries.DailyRecap;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 namespace Chronic.WebAPI.Controllers;
@@ -13,6 +15,7 @@ namespace Chronic.WebAPI.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
+[EnableRateLimiting(RateLimitPolicies.AI)]
 public class AIController : ControllerBase
 {
     private readonly IMediator _mediator;
@@ -30,6 +33,10 @@ public class AIController : ControllerBase
     [HttpPost("suggest-tags")]
     public async Task<IActionResult> SuggestTags([FromBody] AISuggestTagsRequestDto dto)
         => Ok(await _mediator.Send(new SuggestTagsCommand(dto.Content)));
+
+    [HttpPost("chat")]
+    public async Task<IActionResult> Chat([FromBody] AINoteChatRequestDto dto)
+        => Ok(await _mediator.Send(new NoteChatCommand(dto.Title ?? "", dto.NoteText ?? "", dto.History ?? new(), dto.Message)));
 
     [HttpGet("daily-recap")]
     public async Task<IActionResult> DailyRecap([FromQuery] DateTime? date = null)

@@ -1,8 +1,11 @@
-﻿using Chronic.Application;
+using System.Security.Claims;
+using System.Threading.RateLimiting;
+using Chronic.Application;
 using Chronic.Infrastructure;
 using Chronic.Persistence;
-using Chronic.WebAPI.Middleware;
 using Chronic.WebAPI.Hubs;
+using Chronic.WebAPI.Middleware;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -40,26 +43,68 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+// --- CORS: yalnızca bilinen frontend origin'lerine izin ver ---
+// App:FrontendUrl + Cors:AllowedOrigins (virgülle ayrılmış) birleştirilir.
+var allowedOrigins = new[] { builder.Configuration["App:FrontendUrl"] }
+    .Concat((builder.Configuration["Cors:AllowedOrigins"] ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+    .Where(o => !string.IsNullOrWhiteSpace(o))
+    .Select(o => o!.TrimEnd('/'))
+    .Distinct()
+    .ToArray();
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
-        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins(allowedOrigins)
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials());
+});
+
+// --- Rate limiting: brute-force ve AI maliyet istismarına karşı ---
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // Giriş/kayıt/şifre sıfırlama: IP başına dakikada 10 istek
+    options.AddPolicy(RateLimitPolicies.Auth, ctx =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+
+    // AI uçları: kullanıcı başına dakikada 20 istek
+    options.AddPolicy(RateLimitPolicies.AI, ctx =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            ctx.User.FindFirstValue(ClaimTypes.NameIdentifier) ?? ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 
 var app = builder.Build();
 
 app.UseMiddleware<ExceptionMiddleware>();
+app.UseMiddleware<SecurityHeadersMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Chronic v1"));
 }
+else
+{
+    app.UseHsts();
+}
 
-app.UseCors("AllowAll");
 app.UseHttpsRedirection();
+app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 app.MapControllers();
 app.MapHub<NotificationHub>("/hubs/notifications");
 app.Run();
+
+public static class RateLimitPolicies
+{
+    public const string Auth = "auth";
+    public const string AI = "ai";
+}

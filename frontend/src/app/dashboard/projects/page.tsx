@@ -62,18 +62,12 @@ export default function ProjectsPage() {
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [isSubmittingTask, setIsSubmittingTask] = useState(false);
 
-  const fetchProjects = async () => {
-    try {
-      const response = await api.get('/projects');
-      setProjects(response.data);
-    } catch {
-      toast.error('Projeler yüklenemedi.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { fetchProjects(); }, []);
+  useEffect(() => {
+    api.get('/projects')
+      .then((response) => setProjects(response.data))
+      .catch(() => { toast.error('Projeler yüklenemedi.'); })
+      .finally(() => setLoading(false));
+  }, []);
 
   const fetchTasksForProject = async (projectId: string) => {
     try {

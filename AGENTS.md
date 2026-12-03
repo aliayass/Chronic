@@ -5,7 +5,7 @@ This file contains the core principles and coding standards for this project. An
 ## 🏗️ Architecture Standards
 - **Pattern:** Clean Architecture.
 - **Backend:** .NET 8 Web API. Follow CQRS with MediatR.
-- **Frontend:** Next.js 15 (App Router). Use Client/Server components appropriately.
+- **Frontend:** Next.js 16 (App Router) + React 19. Use Client/Server components appropriately.
 - **Database:** PostgreSQL (Neon.tech). All schema changes must be done via EF Core Migrations.
 - **State Management:** Use React Context for global auth, local state for UI.
 
@@ -18,7 +18,7 @@ This file contains the core principles and coding standards for this project. An
 ## 🔄 Workflow
 - **Git:** Always use descriptive commit messages (e.g., `feat:`, `fix:`, `docs:`).
 - **Docker:** All backend dependencies (Redis, Postgres context) should be managed via `docker-compose`.
-- **Documentation:** Keep `DOCUMENTATION.md` updated when adding new modules.
+- **Documentation:** Keep `docs/DOCUMENTATION.md` updated when adding new modules.
 
 ## 🛠️ Tech Stack Specifics
 - **Backend:** Npgsql for Postgres, AutoMapper (if applicable), FluentValidation.

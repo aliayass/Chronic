@@ -1,4 +1,6 @@
+import axios from 'axios';
 import type { JSONContent } from '@tiptap/react';
+import api from './api';
 
 export type ProposalAction = 'replace' | 'insert';
 
@@ -62,58 +64,34 @@ interface ChatOptions {
   context: NoteContext;
   history: ChatTurn[];
   message: string;
-  model?: string;
   signal?: AbortSignal;
 }
 
-/** OpenAI Chat Completions çağrısı — not içeriğini system prompt olarak yedirir. */
+/**
+ * Not editörü AI sohbeti. İstek backend'e (/ai/chat) gider; OpenAI anahtarı yalnızca
+ * sunucuda tutulur ve tarayıcıya hiç ulaşmaz. System prompt da backend'de oluşturulur.
+ */
 export async function chatWithNoteContext({
   context,
   history,
   message,
-  model = 'gpt-4o-mini',
   signal,
 }: ChatOptions): Promise<string> {
-  const apiKey = process.env.NEXT_PUBLIC_OPENAI_API_KEY;
-  if (!apiKey) throw new Error('NEXT_PUBLIC_OPENAI_API_KEY tanımlı değil. .env.local dosyasını kontrol et.');
-
-  const systemPrompt = `Sen yardımcı, Türkçe konuşan bir not asistanısın. Kullanıcının üzerinde çalıştığı notu bağlam olarak alıyorsun. Cevaplarını bu nota göre ver, gerektiğinde Markdown kullan, kısa ve net ol.
-
-ÖNEMLİ — Yanıt formatı kuralları:
-1. Kullanıcı NOT İÇERİĞİNİ değiştirmeni isterse (örn: yeniden yaz, iyileştir, özetle, vs.), yanıtının İLK SATIRINA "[ÖNERI:DEĞİŞTİR]" etiketini koy, sonraki satırlarda SADECE yeni içeriği Markdown olarak ver. Başka açıklama EKLEME.
-2. Kullanıcı NOTA YENİ BİR PARAGRAF/BÖLÜM EKLEMENİ isterse, yanıtının ilk satırına "[ÖNERI:EKLE]" etiketini koy, sonra eklenecek içeriği Markdown olarak ver.
-3. Yanıtı ASLA \`\`\` üçlü backtick ile sarma; doğrudan ham Markdown yaz.
-4. Soru-cevap, açıklama, sohbet ise etiket KULLANMA — normal cevap ver.
-
-═══ NOT BAŞLIĞI ═══
-${context.title || '(başlıksız)'}
-
-═══ NOT İÇERİĞİ ═══
-${context.text || '(içerik henüz yazılmamış)'}`;
-
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 0.7,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        ...history,
-        { role: 'user', content: message },
-      ],
-    }),
-    signal,
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`OpenAI ${res.status}: ${err.slice(0, 200)}`);
+  try {
+    const { data } = await api.post<{ result: string }>(
+      '/ai/chat',
+      { title: context.title, noteText: context.text, history, message },
+      { signal },
+    );
+    return data.result ?? '';
+  } catch (err) {
+    if (axios.isCancel(err)) {
+      throw new DOMException('İstek iptal edildi', 'AbortError');
+    }
+    if (axios.isAxiosError(err)) {
+      const serverMsg = (err.response?.data as { message?: string } | undefined)?.message;
+      throw new Error(serverMsg || `AI isteği başarısız (${err.response?.status ?? 'ağ hatası'})`);
+    }
+    throw err;
   }
-
-  const data = await res.json();
-  return data.choices?.[0]?.message?.content ?? '';
 }

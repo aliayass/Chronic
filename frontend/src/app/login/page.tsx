@@ -7,6 +7,7 @@ import { Terminal, Lock, Mail, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api, { getApiErrorMessage } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
+import type { AuthResponse } from '@/lib/session';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -39,8 +40,8 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await api.post('/auth/login', { email, password });
-      login(response.data.accessToken, { email: response.data.email, fullName: response.data.fullName });
+      const response = await api.post<AuthResponse>('/auth/login', { email, password });
+      login(response.data);
     } catch (err) {
       setError(getApiErrorMessage(err, 'Giriş yapılamadı. Lütfen bilgilerinizi kontrol edin.'));
     } finally {

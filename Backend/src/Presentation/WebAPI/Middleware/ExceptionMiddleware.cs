@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Text.Json;
 
 namespace Chronic.WebAPI.Middleware;
@@ -7,11 +7,13 @@ public class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;
     private readonly ILogger<ExceptionMiddleware> _logger;
+    private readonly IHostEnvironment _env;
 
-    public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger)
+    public ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddleware> logger, IHostEnvironment env)
     {
         _next = next;
         _logger = logger;
+        _env = env;
     }
 
     public async Task InvokeAsync(HttpContext httpContext)
@@ -22,15 +24,15 @@ public class ExceptionMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Sunucu hatas�: {Message}", ex.Message);
+            _logger.LogError(ex, "Sunucu hatası: {Message}", ex.Message);
             await HandleExceptionAsync(httpContext, ex);
         }
     }
 
-    private static Task HandleExceptionAsync(HttpContext context, Exception exception)
+    private Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
         context.Response.ContentType = "application/json";
-        
+
         var statusCode = exception switch
         {
             KeyNotFoundException => (int)HttpStatusCode.NotFound,
@@ -41,11 +43,16 @@ public class ExceptionMiddleware
 
         context.Response.StatusCode = statusCode;
 
+        // 500 hatalarında iç ayrıntılar (DB, stack, bağlantı bilgisi) istemciye sızmasın.
+        // Ayrıntılar yalnızca loglarda ve Development ortamında görünür.
+        var isServerError = statusCode == (int)HttpStatusCode.InternalServerError;
         var response = new
         {
-            statusCode = context.Response.StatusCode,
-            message = exception.Message,
-            detail = exception.InnerException?.Message
+            statusCode,
+            message = isServerError && !_env.IsDevelopment()
+                ? "Beklenmeyen bir hata oluştu."
+                : exception.Message,
+            detail = _env.IsDevelopment() ? exception.InnerException?.Message : null
         };
 
         var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };

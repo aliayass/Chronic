@@ -7,6 +7,7 @@ using Chronic.Application.Features.AI.Queries.DailyRecap;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 namespace Chronic.WebAPI.Controllers;
@@ -14,6 +15,7 @@ namespace Chronic.WebAPI.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
+[EnableRateLimiting(RateLimitPolicies.AI)]
 public class AIController : ControllerBase
 {
     private readonly IMediator _mediator;

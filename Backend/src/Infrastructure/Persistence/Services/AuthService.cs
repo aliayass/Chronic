@@ -57,12 +57,18 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> LoginAsync(string email, string password)
     {
-        var user = await _userManager.FindByEmailAsync(email)
-            ?? throw new UnauthorizedAccessException("Sistemde bu e-posta adresine ait kayıtlı bir kullanıcı bulunamadı.");
+        // Kullanıcı yok / şifre yanlış ayrımı yapılmaz: e-posta numaralandırmasını önler.
+        const string invalidCredentials = "E-posta veya şifre hatalı.";
 
-        var result = await _signInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: false);
+        var user = await _userManager.FindByEmailAsync(email)
+            ?? throw new UnauthorizedAccessException(invalidCredentials);
+
+        // lockoutOnFailure: art arda hatalı denemelerde hesap geçici olarak kilitlenir (brute-force koruması).
+        var result = await _signInManager.CheckPasswordSignInAsync(user, password, lockoutOnFailure: true);
+        if (result.IsLockedOut)
+            throw new UnauthorizedAccessException("Çok fazla hatalı deneme. Lütfen birkaç dakika sonra tekrar deneyin.");
         if (!result.Succeeded)
-            throw new UnauthorizedAccessException("Girdiğiniz şifre hatalı, lütfen tekrar deneyin.");
+            throw new UnauthorizedAccessException(invalidCredentials);
 
         var roles = await _userManager.GetRolesAsync(user);
         var role = roles.FirstOrDefault() ?? "User";

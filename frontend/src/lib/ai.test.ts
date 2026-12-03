@@ -92,8 +92,18 @@ describe('stripOuterFence', () => {
     expect(stripOuterFence('``````')).toBe('``````');
   });
 
-  // Bilinen hata: tek satırlık fence içeriği (```metin```) tamamen siliniyor ve '' dönüyor.
-  it.todo('keeps the content of a single-line fence such as ```metin```');
+  it('keeps the content of a single-line fence such as ```metin```', () => {
+    expect(stripOuterFence('```metin```')).toBe('metin');
+  });
+
+  it('does not strip when the reply starts and ends with two separate code blocks', () => {
+    const raw = '```js\na()\n```\naçıklama\n```py\nb()\n```';
+    expect(stripOuterFence(raw)).toBe(raw);
+  });
+
+  it('handles CRLF line endings', () => {
+    expect(stripOuterFence('```\r\nmetin\r\n```')).toBe('metin');
+  });
 });
 
 describe('jsonToText', () => {

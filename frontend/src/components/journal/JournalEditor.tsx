@@ -43,9 +43,11 @@ export function parseJournalContent(raw: string): JSONContent {
       const parsed = JSON.parse(raw);
       if (parsed?.type === 'doc') return parsed as JSONContent;
     } catch { /* JSON değil — düz metin */ }
+    // Boş text node'u üretme: ProseMirror boş metinli text node'u kabul etmez.
+    const paragraphs = raw.split(/\r?\n(?:[ \t]*\r?\n)+/).map(p => p.trim()).filter(Boolean);
     return {
       type: 'doc',
-      content: raw.split(/\n{2,}/).map(p => ({ type: 'paragraph', content: [{ type: 'text', text: p }] })),
+      content: paragraphs.map(p => ({ type: 'paragraph', content: [{ type: 'text', text: p }] })),
     };
   }
   return { type: 'doc', content: [{ type: 'paragraph' }] };

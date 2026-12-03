@@ -1,4 +1,6 @@
 ﻿using Chronic.Application.DTOs.AI;
+using Chronic.Application.Features.AI.Commands.EvaluateJournal;
+using Chronic.Application.Features.AI.Commands.ExtractJournalTags;
 using Chronic.Application.Features.AI.Commands.ExplainCode;
 using Chronic.Application.Features.AI.Commands.NoteChat;
 using Chronic.Application.Features.AI.Commands.SuggestTags;
@@ -41,4 +43,12 @@ public class AIController : ControllerBase
     [HttpGet("daily-recap")]
     public async Task<IActionResult> DailyRecap([FromQuery] DateTime? date = null)
         => Ok(await _mediator.Send(new GetDailyRecapQuery(GetUserId(), date)));
+
+    [HttpPost("evaluate-journal")]
+    public async Task<IActionResult> EvaluateJournal([FromBody] AIEvaluateJournalRequestDto dto)
+        => Ok(await _mediator.Send(new EvaluateJournalCommand(dto.Title, dto.Content, dto.Mood)));
+
+    [HttpPost("extract-journal-tags")]
+    public async Task<IActionResult> ExtractJournalTags([FromBody] AIExtractJournalTagsRequestDto dto)
+        => Ok(await _mediator.Send(new ExtractJournalTagsCommand(dto.Title, dto.Content)));
 }

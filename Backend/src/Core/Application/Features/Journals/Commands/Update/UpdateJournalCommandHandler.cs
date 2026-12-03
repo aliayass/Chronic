@@ -10,5 +10,5 @@ public class UpdateJournalCommandHandler : IRequestHandler<UpdateJournalCommand,
     public UpdateJournalCommandHandler(IJournalRepository journalRepository) => _journalRepository = journalRepository;
 
     public Task<JournalDto> Handle(UpdateJournalCommand request, CancellationToken ct)
-        => _journalRepository.UpdateAsync(request.Id, request.Title, request.Content, request.Mood, request.UserId, ct);
+        => _journalRepository.UpdateAsync(request.Id, request.Title, request.Content, request.Mood, request.UserId, request.Tags, ct);
 }

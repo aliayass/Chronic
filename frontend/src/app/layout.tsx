@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "sonner";
+import { ConfirmProvider } from "@/components/ui/confirm-dialog";
 
 export const metadata: Metadata = {
   title: "Chronic — Yeni Nesil Çalışma Defteri",
@@ -26,19 +27,21 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-[#07060d] text-[#f5f3ff]">
         <AuthProvider>
-          {children}
-          <Toaster
-            richColors
-            position="top-right"
-            toastOptions={{
-              style: {
-                background: 'rgba(13, 12, 23, 0.95)',
-                border: '1px solid rgba(255,255,255,0.1)',
-                color: '#f5f3ff',
-                backdropFilter: 'blur(20px)',
-              },
-            }}
-          />
+          <ConfirmProvider>
+            {children}
+            <Toaster
+              richColors
+              position="top-right"
+              toastOptions={{
+                style: {
+                  background: 'rgba(13, 12, 23, 0.95)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  color: '#f5f3ff',
+                  backdropFilter: 'blur(20px)',
+                },
+              }}
+            />
+          </ConfirmProvider>
         </AuthProvider>
       </body>
     </html>

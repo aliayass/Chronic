@@ -3,6 +3,8 @@
 public record AISummarizeRequestDto(string Content);
 public record AIExplainCodeRequestDto(string Code, string Language);
 public record AISuggestTagsRequestDto(string Content);
+public record AIEvaluateJournalRequestDto(string Title, string Content, string Mood);
+public record AIExtractJournalTagsRequestDto(string Title, string Content);
 public record AIResponseDto(string Result);
 
 public record AIChatTurnDto(string Role, string Content);

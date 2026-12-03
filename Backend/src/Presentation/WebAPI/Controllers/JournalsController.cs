@@ -3,6 +3,7 @@ using Chronic.Application.Features.Journals.Commands.Create;
 using Chronic.Application.Features.Journals.Commands.Delete;
 using Chronic.Application.Features.Journals.Commands.Update;
 using Chronic.Application.Features.Journals.Queries.GetAll;
+using Chronic.Application.Features.Journals.Queries.GetById;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -33,13 +34,23 @@ public class JournalsController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>Tek günlük girdisi (yalnızca sahibi)</summary>
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(JournalDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(Guid id)
+    {
+        var result = await _mediator.Send(new GetJournalByIdQuery(id, GetUserId()));
+        return result is null ? NotFound() : Ok(result);
+    }
+
     /// <summary>Yeni günlük girdisi oluştur</summary>
     [HttpPost]
     [ProducesResponseType(typeof(JournalDto), StatusCodes.Status201Created)]
     public async Task<IActionResult> Create([FromBody] CreateJournalDto dto)
     {
-        var result = await _mediator.Send(new CreateJournalCommand(dto.Title, dto.Content, dto.Mood, GetUserId()));
-        return CreatedAtAction(nameof(GetAll), new { id = result.Id }, result);
+        var result = await _mediator.Send(new CreateJournalCommand(dto.Title, dto.Content, dto.Mood, GetUserId(), dto.Tags ?? ""));
+        return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
     }
 
     /// <summary>Günlük girdisini güncelle</summary>
@@ -49,7 +60,7 @@ public class JournalsController : ControllerBase
     {
         try
         {
-            var result = await _mediator.Send(new UpdateJournalCommand(id, dto.Title, dto.Content, dto.Mood, GetUserId()));
+            var result = await _mediator.Send(new UpdateJournalCommand(id, dto.Title, dto.Content, dto.Mood, GetUserId(), dto.Tags ?? ""));
             return Ok(result);
         }
         catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
@@ -57,13 +68,11 @@ public class JournalsController : ControllerBase
 
     /// <summary>Günlük girdisini sil</summary>
     [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Delete(Guid id)
     {
-        try
-        {
-            await _mediator.Send(new DeleteJournalCommand(id, GetUserId()));
-            return NoContent();
-        }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        var deleted = await _mediator.Send(new DeleteJournalCommand(id, GetUserId()));
+        return deleted ? NoContent() : NotFound();
     }
 }

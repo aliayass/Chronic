@@ -37,7 +37,7 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 - **TaskItems:** Projelere bağlı görevler (1 Proje -> N Görev).
 - **Notes:** Hiyerarşik teknik notlar (Parent/Child desteği ile).
 - **Journals:** Günlük teknik ve kişisel kayıtlar.
-- **BlogPosts:** Yayınlanmak üzere hazırlanan teknik yazılar.
+- **BlogPosts:** Teknik yazılar. Taslak/yayında durumu (`IsPublished`, `PublishedAt`), benzersiz `Slug`, özet, etiketler, kapak görseli ve okunma sayısı (`ViewCount`) tutar.
 - **DictionaryTerms:** Teknik terimler sözlüğü.
 - **Tags:** Notlara veya projelere atanabilen etiketler.
 
@@ -64,6 +64,22 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |
 | `/api/Notes` | Zengin içerikli not yönetimi. |
 | `/api/AI` | OpenAI destekli teknik asistan ve not özetleme. |
+| `/api/Blog` | Blog yazıları (aşağıya bakın). |
+
+### Blog uçları
+
+| Metot | Yol | Yetki | Açıklama |
+| :--- | :--- | :--- | :--- |
+| GET | `/api/blog` | Herkese açık | Yayınlanmış yazılar (içerik gövdesi olmadan). |
+| GET | `/api/blog/slug/{slug}` | Herkese açık | Yayınlanmış yazı; her çağrı okunma sayısını 1 artırır. Yoksa 404. |
+| GET | `/api/blog/mine` | Oturum | Kullanıcının tüm yazıları (taslaklar dahil). |
+| GET | `/api/blog/mine/{id}` | Sahibi | Editör için tek yazı. |
+| POST | `/api/blog` | Oturum | Yeni yazı. `slug` boşsa başlıktan üretilir; çakışırsa `-2`, `-3` eklenir. |
+| PUT | `/api/blog/{id}` | Sahibi | Başlık/içerik/özet/etiket/kapak/slug günceller. Slug yalnızca açıkça değiştirilirse değişir. |
+| PATCH | `/api/blog/{id}/publish` | Sahibi | `{ "isPublished": true/false }` — yayınla / taslağa al. İlk yayın tarihi korunur. |
+| DELETE | `/api/blog/{id}` | Sahibi | Soft delete (yayından da kalkar). |
+
+Doğrulama hataları 400 (`{ message }`), başkasına ait veya olmayan yazı 404 döner.
 
 ---
 
@@ -72,7 +88,8 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 
 - **src/app/(auth):** Giriş ve Kayıt sayfaları.
-- **src/app/dashboard:** Ana uygulama arayüzü ve modüller.
+- **src/app/dashboard:** Ana uygulama arayüzü ve modüller (`dashboard/blog`: yazı listesi, `new` ve `[id]` editörleri).
+- **src/app/blog:** Herkese açık blog listesi ve `blog/[slug]` okuma sayfası.
 - **src/components/ui:** Shadcn/ui tabanlı tekrar kullanılabilir bileşenler.
 - **src/context:** Global durum yönetimi (AuthContext).
 - **src/lib:** Axios instance ve yardımcı araçlar (`api.ts`, `utils.ts`).
@@ -111,4 +128,4 @@ Proje şu an **MVP (Minimum Viable Product)** aşamasındadır. Gelecekte eklene
 - Gerçek zamanlı bildirimler (SignalR).
 
 ---
-*Son Güncelleme: 13 Mayıs 2026*
+*Son Güncelleme: 3 Aralık 2026*

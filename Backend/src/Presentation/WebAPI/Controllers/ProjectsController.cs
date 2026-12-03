@@ -1,5 +1,6 @@
 ﻿using Chronic.Application.DTOs.Projects;
 using Chronic.Application.Features.Projects.Commands.Create;
+using Chronic.Application.Features.Projects.Commands.Update;
 using Chronic.Application.Features.Projects.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -26,6 +27,17 @@ public class ProjectsController : ControllerBase
     {
         var result = await _mediator.Send(new CreateProjectCommand(dto.Name, dto.Description, GetUserId()));
         return CreatedAtAction(nameof(GetAll), new { id = result.Id }, result);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> Update(Guid id, [FromBody] UpdateProjectDto dto)
+    {
+        try
+        {
+            var result = await _mediator.Send(new UpdateProjectCommand(id, dto.Name, dto.Description, GetUserId()));
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
     }
 
     [HttpDelete("{id:guid}")]

@@ -59,10 +59,12 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | :--- | :--- |
 | `/api/Auth` | Giriş (Login), Kayıt (Register) ve Token işlemleri. |
 | `/api/Dashboard` | İstatistikler ve genel bakış verileri. |
-| `/api/Projects` | Proje CRUD işlemleri. |
+| `/api/Projects` | Proje CRUD işlemleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |
 | `/api/Notes` | Zengin içerikli not yönetimi. |
-| `/api/AI` | OpenAI destekli teknik asistan ve not özetleme. |
+| `/api/Journals` | Günlük girişleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
+| `/api/Dictionary` | Ortak teknik terimler sözlüğü (listele, oluştur). |
+| `/api/AI` | OpenAI destekli özetleme (`summarize`), kod açıklama (`explain-code`), etiket önerisi (`suggest-tags`) ve günün özeti (`daily-recap`). |
 
 ---
 

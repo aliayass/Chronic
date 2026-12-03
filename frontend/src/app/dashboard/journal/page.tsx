@@ -10,6 +10,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar,
+  Pencil,
+  Trash2,
+  Sparkles,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -75,6 +78,10 @@ export default function JournalPage() {
   const [newContent, setNewContent] = useState('');
   const [newMood, setNewMood] = useState('iyi');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+
+  const [summaries, setSummaries] = useState<Record<string, string>>({});
+  const [summarizingId, setSummarizingId] = useState<string | null>(null);
 
   const fetchEntries = useCallback(async () => {
     try {
@@ -89,22 +96,85 @@ export default function JournalPage() {
 
   useEffect(() => { fetchEntries(); }, [fetchEntries]);
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setEditingId(null);
+    setNewTitle(''); setNewContent(''); setNewMood('iyi');
+  };
+
+  const openCreateModal = () => {
+    setEditingId(null);
+    setNewTitle(''); setNewContent(''); setNewMood('iyi');
+    setIsModalOpen(true);
+  };
+
+  const openEditModal = (entry: JournalEntry) => {
+    setEditingId(entry.id);
+    setNewTitle(entry.title);
+    setNewContent(getPreviewText(entry.content));
+    setNewMood(entry.mood || 'iyi');
+    setIsModalOpen(true);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const title = newTitle.trim();
     const content = newContent.trim();
     if (!title || !content) return;
+    if (title.length > 200) { toast.error('Başlık en fazla 200 karakter olabilir.'); return; }
     setIsSubmitting(true);
     try {
-      const res = await api.post('/journals', { title, content, mood: newMood });
-      setEntries(prev => [res.data, ...prev]);
-      toast.success('Günlük girişi kaydedildi!');
-      setIsModalOpen(false);
-      setNewTitle(''); setNewContent(''); setNewMood('iyi');
+      if (editingId) {
+        const res = await api.put(`/journals/${editingId}`, { title, content, mood: newMood });
+        setEntries(prev => prev.map(en => en.id === editingId ? res.data : en));
+        setSummaries(prev => { const next = { ...prev }; delete next[editingId]; return next; });
+        toast.success('Günlük girişi güncellendi!');
+      } else {
+        const res = await api.post('/journals', { title, content, mood: newMood });
+        setEntries(prev => [res.data, ...prev]);
+        toast.success('Günlük girişi kaydedildi!');
+      }
+      closeModal();
     } catch {
-      toast.error('Günlük kaydedilemedi.');
+      toast.error(editingId ? 'Günlük güncellenemedi.' : 'Günlük kaydedilemedi.');
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleDelete = (entry: JournalEntry) => {
+    toast(`"${entry.title}" girişini silmek istediğine emin misin?`, {
+      action: {
+        label: 'Evet, Sil',
+        onClick: async () => {
+          try {
+            await api.delete(`/journals/${entry.id}`);
+            setEntries(prev => prev.filter(en => en.id !== entry.id));
+            toast.success('Günlük girişi silindi.');
+          } catch {
+            toast.error('Günlük girişi silinemedi.');
+          }
+        },
+      },
+      cancel: { label: 'Vazgeç', onClick: () => {} },
+    });
+  };
+
+  const handleSummarize = async (entry: JournalEntry) => {
+    if (summaries[entry.id]) {
+      setSummaries(prev => { const next = { ...prev }; delete next[entry.id]; return next; });
+      return;
+    }
+    const text = getPreviewText(entry.content);
+    if (!text.trim()) return;
+    setSummarizingId(entry.id);
+    try {
+      const res = await api.post('/ai/summarize', { content: `${entry.title}\n\n${text}` });
+      setSummaries(prev => ({ ...prev, [entry.id]: res.data?.result ?? '' }));
+    } catch {
+      toast.error('AI özeti alınamadı.');
+    } finally {
+      setSummarizingId(null);
     }
   };
 
@@ -158,7 +228,7 @@ export default function JournalPage() {
             </Button>
           )}
           <Button
-            onClick={() => setIsModalOpen(true)}
+            onClick={openCreateModal}
             className="h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark gap-2 shadow-lg shadow-primary/20"
           >
             <Plus className="w-5 h-5" /> Yeni Giriş
@@ -283,11 +353,48 @@ export default function JournalPage() {
                           <span className="text-xs text-muted-foreground">{getMoodLabel(entry.mood)}</span>
                         </div>
                       </div>
-                      <span className="text-xs text-muted-foreground shrink-0">
-                        {format(parseISO(entry.createdAt), 'HH:mm')}
-                      </span>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <span className="text-xs text-muted-foreground mr-1">
+                          {format(parseISO(entry.createdAt), 'HH:mm')}
+                        </span>
+                        <button
+                          onClick={() => handleSummarize(entry)}
+                          disabled={summarizingId === entry.id}
+                          className={cn(
+                            "p-1.5 rounded-lg transition-colors hover:bg-primary/10",
+                            summaries[entry.id] ? "text-primary" : "text-muted-foreground hover:text-primary"
+                          )}
+                          title={summaries[entry.id] ? 'AI özetini gizle' : 'AI ile özetle'}
+                        >
+                          {summarizingId === entry.id
+                            ? <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                            : <Sparkles className="w-3.5 h-3.5" />}
+                        </button>
+                        <button
+                          onClick={() => openEditModal(entry)}
+                          className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-white/10 transition-colors"
+                          title="Düzenle"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(entry)}
+                          className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                          title="Sil"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{getPreviewText(entry.content)}</p>
+                    {summaries[entry.id] && (
+                      <div className="mt-3 p-3 rounded-xl bg-primary/5 border border-primary/20">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold text-primary mb-1.5">
+                          <Sparkles className="w-3 h-3" /> AI Özeti
+                        </p>
+                        <p className="text-sm leading-relaxed whitespace-pre-line">{summaries[entry.id]}</p>
+                      </div>
+                    )}
                   </div>
                 ))}
               </motion.div>
@@ -304,7 +411,7 @@ export default function JournalPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-            onClick={e => { if (e.target === e.currentTarget) setIsModalOpen(false); }}
+            onClick={e => { if (e.target === e.currentTarget) closeModal(); }}
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -313,18 +420,24 @@ export default function JournalPage() {
               className="glass border border-white/10 rounded-3xl p-5 sm:p-6 w-full max-w-lg mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto"
             >
               <button
-                onClick={() => setIsModalOpen(false)}
+                onClick={closeModal}
                 className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <h2 className="text-2xl font-bold mb-1">Günlük Girişi</h2>
+              <h2 className="text-2xl font-bold mb-1">{editingId ? 'Girişi Düzenle' : 'Günlük Girişi'}</h2>
               <p className="text-sm text-muted-foreground mb-6">
-                {format(new Date(), 'd MMMM yyyy, EEEE', { locale: tr })}
+                {format(
+                  editingId
+                    ? parseISO(entries.find(en => en.id === editingId)?.createdAt ?? new Date().toISOString())
+                    : new Date(),
+                  'd MMMM yyyy, EEEE',
+                  { locale: tr },
+                )}
               </p>
 
-              <form onSubmit={handleCreate} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Mood selection */}
                 <div>
                   <label className="text-sm font-medium text-muted-foreground block mb-2">Bugün nasılsın?</label>
@@ -353,6 +466,7 @@ export default function JournalPage() {
                     type="text"
                     required
                     autoFocus
+                    maxLength={200}
                     value={newTitle}
                     onChange={e => setNewTitle(e.target.value)}
                     className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors font-medium"
@@ -376,7 +490,7 @@ export default function JournalPage() {
                   disabled={isSubmitting || !newTitle.trim() || !newContent.trim()}
                   className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark"
                 >
-                  {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Kaydet'}
+                  {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : editingId ? 'Güncelle' : 'Kaydet'}
                 </Button>
               </form>
             </motion.div>

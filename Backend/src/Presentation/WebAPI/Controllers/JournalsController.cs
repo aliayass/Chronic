@@ -1,5 +1,7 @@
 ﻿using Chronic.Application.DTOs.Journals;
 using Chronic.Application.Features.Journals.Commands.Create;
+using Chronic.Application.Features.Journals.Commands.Delete;
+using Chronic.Application.Features.Journals.Commands.Update;
 using Chronic.Application.Features.Journals.Queries.GetAll;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -38,5 +40,30 @@ public class JournalsController : ControllerBase
     {
         var result = await _mediator.Send(new CreateJournalCommand(dto.Title, dto.Content, dto.Mood, GetUserId()));
         return CreatedAtAction(nameof(GetAll), new { id = result.Id }, result);
+    }
+
+    /// <summary>Günlük girdisini güncelle</summary>
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(typeof(JournalDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> Update(Guid id, [FromBody] CreateJournalDto dto)
+    {
+        try
+        {
+            var result = await _mediator.Send(new UpdateJournalCommand(id, dto.Title, dto.Content, dto.Mood, GetUserId()));
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+    }
+
+    /// <summary>Günlük girdisini sil</summary>
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id)
+    {
+        try
+        {
+            await _mediator.Send(new DeleteJournalCommand(id, GetUserId()));
+            return NoContent();
+        }
+        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
     }
 }

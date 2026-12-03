@@ -101,10 +101,15 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 ## 7. Geliştirme ve Çalıştırma Akışı
 
 1. **Docker Altyapısı:** `docker-compose.yml` dosyası .NET API'yi paketler (veritabanı Neon üzerinde).
-2. **Migrations:** Veritabanı değişiklikleri EF Core üzerinden yönetilir:
-   ```bash
-   dotnet ef database update
+2. **Migrations:** Veritabanı değişiklikleri EF Core üzerinden yönetilir. Migration'lar API açılışında otomatik uygulanmaz.
+   `dotnet ef` sürümü repo kökündeki `dotnet-tools.json` ile sabittir. Bağlantı dizesi `dotnet user-secrets`'tan okunur (aşağıya bakın):
+   ```powershell
+   dotnet tool restore                      # repo kökünde, ilk seferde
+   cd Backend
+   $env:ASPNETCORE_ENVIRONMENT = "Development"   # user-secrets yalnızca Development'ta yüklenir
+   dotnet ef database update -p src/Infrastructure/Persistence -s src/Presentation/WebAPI
    ```
+   Yeni migration: `dotnet ef migrations add <Ad> -p src/Infrastructure/Persistence -s src/Presentation/WebAPI` (yine `Backend` içinde).
 3. **Environment Variables:**
    - `.env.local` (Frontend): yalnızca API adresi (`NEXT_PUBLIC_API_URL`). Tarayıcıya giden `NEXT_PUBLIC_*` değişkenlerine **asla** sır (API anahtarı) koyma.
    - Backend sırları repoya yazılmaz; `appsettings*.json` içinde sadece boş/örnek değerler durur.

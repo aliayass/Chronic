@@ -3,9 +3,11 @@ using System.Threading.RateLimiting;
 using Chronic.Application;
 using Chronic.Infrastructure;
 using Chronic.Persistence;
+using Chronic.Persistence.Contexts;
 using Chronic.WebAPI.Hubs;
 using Chronic.WebAPI.Middleware;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -78,6 +80,23 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+
+// --- Development: bekleyen EF Core migration'larını açılışta uygula ---
+// Yalnızca Development + Database:AutoMigrate=true iken. Production'da migration'lar elle uygulanır (docs/MIGRATIONS.md).
+if (app.Environment.IsDevelopment() && app.Configuration.GetValue("Database:AutoMigrate", false))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    if (db.Database.IsRelational()) // InMemory (testler) atlanır
+    {
+        var pending = db.Database.GetPendingMigrations().ToList();
+        if (pending.Count > 0)
+        {
+            app.Logger.LogInformation("Bekleyen migration'lar uygulanıyor: {Migrations}", string.Join(", ", pending));
+            db.Database.Migrate();
+        }
+    }
+}
 
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseMiddleware<SecurityHeadersMiddleware>();

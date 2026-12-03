@@ -101,7 +101,7 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 ## 7. Geliştirme ve Çalıştırma Akışı
 
 1. **Docker Altyapısı:** `docker-compose.yml` dosyası .NET API'yi paketler (veritabanı Neon üzerinde).
-2. **Migrations:** Veritabanı değişiklikleri EF Core üzerinden yönetilir. Migration'lar API açılışında otomatik uygulanmaz.
+2. **Migrations:** Veritabanı değişiklikleri EF Core üzerinden yönetilir. Development'ta API açılışında bekleyen migration'lar otomatik uygulanır (`Database:AutoMigrate`); production'da elle uygulanır. Ayrıntılı akış: [MIGRATIONS.md](MIGRATIONS.md).
    `dotnet ef` sürümü repo kökündeki `dotnet-tools.json` ile sabittir. Bağlantı dizesi `dotnet user-secrets`'tan okunur (aşağıya bakın):
    ```powershell
    dotnet tool restore                      # repo kökünde, ilk seferde

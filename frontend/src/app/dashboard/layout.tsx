@@ -17,6 +17,7 @@ import {
   CheckSquare,
   BookMarked,
   Zap,
+  BookA,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
@@ -29,6 +30,7 @@ const navItems = [
   { name: 'Görevler', href: '/dashboard/tasks', icon: CheckSquare },
   { name: 'Günlük', href: '/dashboard/journal', icon: BookMarked },
   { name: 'Projeler', href: '/dashboard/projects', icon: Cpu },
+  { name: 'Sözlük', href: '/dashboard/dictionary', icon: BookA },
   { name: 'Blog Yönetimi', href: '/dashboard/blog', icon: PenTool },
 ];
 

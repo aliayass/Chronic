@@ -39,4 +39,32 @@ public class JournalRepository : IJournalRepository
 
         return new JournalDto(journal.Id, journal.Title, journal.Content, journal.Mood, journal.CreatedAt);
     }
+
+    public async Task<JournalDto> UpdateAsync(Guid id, string title, string content, string mood, string userId, CancellationToken ct = default)
+    {
+        var journal = await _context.Journals
+            .FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId && !j.IsDeleted, ct)
+            ?? throw new KeyNotFoundException($"Günlük girişi bulunamadı: {id}");
+
+        journal.Title = title;
+        journal.Content = content;
+        journal.Mood = mood;
+        journal.UpdatedAt = DateTime.UtcNow;
+
+        await _context.SaveChangesAsync(ct);
+
+        return new JournalDto(journal.Id, journal.Title, journal.Content, journal.Mood, journal.CreatedAt);
+    }
+
+    public async Task DeleteAsync(Guid id, string userId, CancellationToken ct = default)
+    {
+        var journal = await _context.Journals
+            .FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId && !j.IsDeleted, ct)
+            ?? throw new KeyNotFoundException($"Günlük girişi bulunamadı: {id}");
+
+        journal.IsDeleted = true;
+        journal.UpdatedAt = DateTime.UtcNow;
+
+        await _context.SaveChangesAsync(ct);
+    }
 }

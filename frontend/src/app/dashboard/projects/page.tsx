@@ -12,6 +12,7 @@ import {
   Trash2,
   Clock,
   Circle,
+  Pencil,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -61,6 +62,13 @@ export default function ProjectsPage() {
   const [activeProjectIdForTask, setActiveProjectIdForTask] = useState<string | null>(null);
   const [newTaskTitle, setNewTaskTitle] = useState('');
   const [isSubmittingTask, setIsSubmittingTask] = useState(false);
+
+  // Proje oluştur / düzenle modalı (editingProjectId null ise yeni proje)
+  const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
+  const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [projectName, setProjectName] = useState('');
+  const [projectDescription, setProjectDescription] = useState('');
+  const [isSubmittingProject, setIsSubmittingProject] = useState(false);
 
   useEffect(() => {
     api.get('/projects')
@@ -138,6 +146,51 @@ export default function ProjectsPage() {
     });
   };
 
+  const openCreateProjectModal = () => {
+    setEditingProjectId(null);
+    setProjectName('');
+    setProjectDescription('');
+    setIsProjectModalOpen(true);
+  };
+
+  const openEditProjectModal = (project: Project, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditingProjectId(project.id);
+    setProjectName(project.name);
+    setProjectDescription(project.description ?? '');
+    setIsProjectModalOpen(true);
+  };
+
+  const closeProjectModal = () => {
+    setIsProjectModalOpen(false);
+    setEditingProjectId(null);
+  };
+
+  const handleSubmitProject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const name = projectName.trim();
+    const description = projectDescription.trim();
+    if (!name) return;
+    if (name.length > 100) { toast.error('Proje adı en fazla 100 karakter olabilir.'); return; }
+    setIsSubmittingProject(true);
+    try {
+      if (editingProjectId) {
+        const res = await api.put(`/projects/${editingProjectId}`, { name, description });
+        setProjects(prev => prev.map(p => p.id === editingProjectId ? res.data : p));
+        toast.success('Proje güncellendi!');
+      } else {
+        const res = await api.post('/projects', { name, description });
+        setProjects(prev => [res.data, ...prev]);
+        toast.success('Proje oluşturuldu!');
+      }
+      closeProjectModal();
+    } catch {
+      toast.error(editingProjectId ? 'Proje güncellenemedi.' : 'Proje oluşturulamadı.');
+    } finally {
+      setIsSubmittingProject(false);
+    }
+  };
+
   const openTaskModal = (projectId: string) => {
     setActiveProjectIdForTask(projectId);
     setIsTaskModalOpen(true);
@@ -178,6 +231,12 @@ export default function ProjectsPage() {
             {projects.length} proje · Tüm projelerinizi ve görevlerinizi buradan yönetin.
           </p>
         </div>
+        <Button
+          onClick={openCreateProjectModal}
+          className="h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark gap-2 shadow-lg shadow-primary/20"
+        >
+          <Plus className="w-5 h-5" /> Yeni Proje
+        </Button>
       </div>
 
       <div className="space-y-4">
@@ -185,7 +244,7 @@ export default function ProjectsPage() {
           <div className="text-center py-12 glass rounded-3xl border border-white/5">
             <Folder className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
             <p className="text-muted-foreground">Henüz bir proje oluşturmamışsınız.</p>
-            <p className="text-sm text-muted-foreground mt-2">Genel Bakış sayfasından yeni bir proje oluşturabilirsiniz.</p>
+            <p className="text-sm text-muted-foreground mt-2">Sağ üstteki &quot;Yeni Proje&quot; butonuyla başlayabilirsiniz.</p>
           </div>
         ) : (
           projects.map((project) => {
@@ -220,6 +279,13 @@ export default function ProjectsPage() {
                     <span className="text-xs text-muted-foreground bg-white/5 px-3 py-1 rounded-full hidden sm:inline-block">
                       {format(new Date(project.createdAt), 'dd MMM yyyy', { locale: tr })}
                     </span>
+                    <button
+                      onClick={(e) => openEditProjectModal(project, e)}
+                      className="p-2 text-muted-foreground hover:text-foreground hover:bg-white/10 rounded-full transition-colors"
+                      title="Projeyi Düzenle"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
                     <button
                       onClick={(e) => handleDeleteProject(project.id, e)}
                       className="p-2 text-destructive hover:bg-destructive/10 rounded-full transition-colors"
@@ -329,6 +395,74 @@ export default function ProjectsPage() {
           })
         )}
       </div>
+
+      {/* Create / Edit Project Modal */}
+      <AnimatePresence>
+        {isProjectModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={e => { if (e.target === e.currentTarget) closeProjectModal(); }}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="glass border border-white/10 rounded-3xl p-6 w-full max-w-md mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto"
+            >
+              <button
+                onClick={closeProjectModal}
+                className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <h2 className="text-2xl font-bold mb-6">{editingProjectId ? 'Projeyi Düzenle' : 'Yeni Proje'}</h2>
+
+              <form onSubmit={handleSubmitProject} className="space-y-4">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-muted-foreground">
+                    Proje Adı <span className="text-primary">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    maxLength={100}
+                    value={projectName}
+                    onChange={e => setProjectName(e.target.value)}
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-sm"
+                    placeholder="Örn: Chronic Backend"
+                    autoFocus
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-muted-foreground">Açıklama</label>
+                  <textarea
+                    rows={3}
+                    maxLength={500}
+                    value={projectDescription}
+                    onChange={e => setProjectDescription(e.target.value)}
+                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors text-sm resize-none"
+                    placeholder="Proje hakkında kısa bir açıklama"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isSubmittingProject || !projectName.trim()}
+                  className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark mt-4"
+                >
+                  {isSubmittingProject
+                    ? <Loader2 className="w-5 h-5 animate-spin" />
+                    : editingProjectId ? 'Güncelle' : 'Oluştur'}
+                </Button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Create Task Modal */}
       <AnimatePresence>

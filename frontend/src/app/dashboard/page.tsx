@@ -30,6 +30,7 @@ import {
 } from 'recharts';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
+import { DailyRecapCard } from '@/components/dashboard/DailyRecapCard';
 import { formatDistanceToNow, format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import Link from 'next/link';
@@ -310,6 +311,9 @@ export default function DashboardPage() {
           onClick={() => router.push('/dashboard/journal')}
         />
       </div>
+
+      {/* AI Daily Recap */}
+      {!searchQuery && <DailyRecapCard />}
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import {
   X, Send, Sparkles, FileText, Wand2, Loader2, Check, XCircle,
-  Replace, Plus, type LucideIcon,
+  Replace, Plus, Code2, type LucideIcon,
 } from 'lucide-react';
 import type { JSONContent } from '@tiptap/react';
 import ReactMarkdown from 'react-markdown';
@@ -13,6 +13,22 @@ import {
   chatWithNoteContext, jsonToText, parseProposal,
   type ChatTurn, type ProposalAction,
 } from '@/lib/ai';
+import api from '@/lib/api';
+
+/** Nottaki kod bloklarını (dil bilgisiyle) toplar. */
+function extractCodeBlocks(json: JSONContent | null): { code: string; language: string }[] {
+  const blocks: { code: string; language: string }[] = [];
+  const walk = (n: JSONContent) => {
+    if (n.type === 'codeBlock') {
+      const code = (n.content ?? []).map(c => c.text ?? '').join('');
+      if (code.trim()) blocks.push({ code, language: (n.attrs?.language as string) || 'bilinmeyen dil' });
+      return;
+    }
+    n.content?.forEach(walk);
+  };
+  if (json) walk(json);
+  return blocks;
+}
 
 type ProposalStatus = 'pending' | 'applied' | 'rejected';
 
@@ -175,6 +191,36 @@ export function AIChatSidebar({
       'replace',
     );
 
+  /** Backend /ai/explain-code ucunu kullanarak nottaki kod bloklarını açıklar. */
+  const handleExplainCode = async () => {
+    if (loading) return;
+    const blocks = extractCodeBlocks(noteContent);
+    setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'user', content: 'Koddaki mantığı açıkla' }]);
+    if (blocks.length === 0) {
+      setMessages(prev => [...prev, {
+        id: crypto.randomUUID(),
+        role: 'assistant',
+        content: 'Bu notta kod bloğu bulamadım. editör araç çubuğundaki kod bloğu düğmesiyle bir kod bloğu ekleyip tekrar deneyebilirsin.',
+      }]);
+      return;
+    }
+    setLoading(true);
+    try {
+      const results: string[] = [];
+      for (const [i, b] of blocks.slice(0, 3).entries()) {
+        const res = await api.post('/ai/explain-code', { code: b.code, language: b.language });
+        const header = blocks.length > 1 ? `### Kod bloğu ${i + 1} (${b.language})\n\n` : '';
+        results.push(header + (res.data?.result ?? ''));
+      }
+      if (blocks.length > 3) results.push(`_İlk 3 kod bloğu açıklandı (toplam ${blocks.length})._`);
+      setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: results.join('\n\n') }]);
+    } catch {
+      setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: '⚠️ Hata: Kod açıklaması alınamadı.' }]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const setProposalStatus = (msgId: string, status: ProposalStatus) =>
     setMessages(prev => prev.map(m =>
       m.id === msgId && m.proposal ? { ...m, proposal: { ...m.proposal, status } } : m,
@@ -248,9 +294,10 @@ export function AIChatSidebar({
         )}
       </div>
 
-      <div className="px-4 pt-3 pb-2 border-t border-white/5 flex gap-2 shrink-0">
+      <div className="px-4 pt-3 pb-2 border-t border-white/5 flex flex-wrap gap-2 shrink-0">
         <QuickAction icon={FileText} label="Notu Özetle" onClick={handleSummarize} disabled={loading} />
         <QuickAction icon={Wand2} label="Notu İyileştir" onClick={handleImprove} disabled={loading} />
+        <QuickAction icon={Code2} label="Kodu Açıkla" onClick={handleExplainCode} disabled={loading} />
       </div>
 
       <div className="px-4 pb-4 pt-2 shrink-0">

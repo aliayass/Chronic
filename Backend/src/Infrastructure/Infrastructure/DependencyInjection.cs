@@ -1,7 +1,6 @@
 ﻿using System.Text;
 using Chronic.Application.Interfaces.AI;
 using Chronic.Application.Interfaces.Auth;
-using Chronic.Application.Interfaces.Caching;
 using Chronic.Application.Interfaces.Email;
 using Chronic.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -56,7 +55,6 @@ public static class DependencyInjection
         services.AddScoped<IJwtService, JwtService>();
         services.AddHttpClient<IAIService, AIService>();
         services.AddHttpClient<IEmailService, EmailService>();
-        services.AddSingleton<ICacheService, RedisCacheService>();
 
         return services;
     }

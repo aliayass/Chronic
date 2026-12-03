@@ -100,7 +100,7 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 
 ## 7. Geliştirme ve Çalıştırma Akışı
 
-1. **Docker Altyapısı:** `docker-compose.yml` dosyası Redis ve .NET API'yi paketler.
+1. **Docker Altyapısı:** `docker-compose.yml` dosyası .NET API'yi paketler (veritabanı Neon üzerinde).
 2. **Migrations:** Veritabanı değişiklikleri EF Core üzerinden yönetilir:
    ```bash
    dotnet ef database update

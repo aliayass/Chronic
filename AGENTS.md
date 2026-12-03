@@ -17,11 +17,11 @@ This file contains the core principles and coding standards for this project. An
 
 ## 🔄 Workflow
 - **Git:** Always use descriptive commit messages (e.g., `feat:`, `fix:`, `docs:`).
-- **Docker:** All backend dependencies (Redis, Postgres context) should be managed via `docker-compose`.
+- **Docker:** The backend API runs via `docker-compose`; the database is Neon (remote PostgreSQL).
 - **Documentation:** Keep `docs/DOCUMENTATION.md` updated when adding new modules.
 
 ## 🛠️ Tech Stack Specifics
-- **Backend:** Npgsql for Postgres, AutoMapper (if applicable), FluentValidation.
+- **Backend:** Npgsql for Postgres; request validation via DataAnnotations on DTOs.
 - **Frontend:** Axios for API calls, Framer Motion for animations.
 
 ---

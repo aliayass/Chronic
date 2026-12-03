@@ -22,7 +22,6 @@ Düzenli çalışmak isteyen herkes için notlar, projeler, görevler ve günlü
 - **Mimari:** Clean Architecture (Domain, Application, Infrastructure, Persistence, WebAPI)
 - **CQRS:** MediatR
 - **Veritabanı:** PostgreSQL (Neon) + Entity Framework Core 8 + ASP.NET Core Identity
-- **Cache:** Redis (StackExchange.Redis)
 - **E-posta:** Resend
 - **Test:** xUnit + EF Core InMemory
 
@@ -45,13 +44,13 @@ Chronic/
 │   ├── src/
 │   │   ├── Core/Domain/                     # Entity'ler
 │   │   ├── Core/Application/                # MediatR komut/sorguları, DTO'lar, arayüzler
-│   │   ├── Infrastructure/Infrastructure/   # JWT, Redis, OpenAI, e-posta servisleri
+│   │   ├── Infrastructure/Infrastructure/   # JWT, OpenAI, e-posta servisleri
 │   │   ├── Infrastructure/Persistence/      # DbContext, repository'ler, migration'lar
 │   │   └── Presentation/WebAPI/             # Controller'lar, middleware, Program.cs
 │   └── tests/Chronic.Tests/                 # xUnit testleri
 ├── frontend/                                # Next.js uygulaması
-├── docker-compose.yml                       # API + Redis
-├── docs/                                    # Teknik doküman (DOCUMENTATION.md) ve tasarım prompt'ları
+├── docker-compose.yml                       # API
+├── docs/                                    # Teknik doküman, yol haritası (ROADMAP.md), tasarım prompt'ları
 ├── .github/                                 # CI, Dependabot
 └── SECURITY.md                              # Güvenlik politikası ve sır yönetimi
 ```
@@ -92,7 +91,7 @@ docker-compose up -d --build
 - API: `http://localhost:5000`
 - Swagger: `http://localhost:5000/swagger`
 
-Docker olmadan çalıştırmak için Redis'i ayrıca başlatıp şunu kullanabilirsiniz:
+Docker olmadan çalıştırmak için (sırlar `dotnet user-secrets` ile, bkz. `SECURITY.md`):
 
 ```bash
 dotnet run --project Backend/src/Presentation/WebAPI
@@ -127,16 +126,7 @@ npm run build
 > `Backend/Chronic.slnx` dosyası .NET 9.0.200 veya daha yeni bir SDK gerektirir. .NET 8 SDK ile projeleri doğrudan (`dotnet build Backend/src/Presentation/WebAPI`) derleyin.
 
 ## 📅 Yol Haritası
-- [x] Dashboard ve aktivite grafikleri
-- [x] JWT kimlik doğrulama ve şifre sıfırlama
-- [x] Neon PostgreSQL entegrasyonu
-- [x] Notlar, görevler (Kanban), projeler ve günlük modülleri
-- [x] Backend birim testleri (temel kapsam)
-- [ ] Blog sayfasının yayına alınması (backend hazır, arayüz "Yakında")
-- [ ] Sözlük (Dictionary) modülü arayüzü
-- [ ] Günlük ve projeler için düzenleme/silme
-- [ ] Görev uç noktalarına sahiplik kontrolü
-- [ ] Gerçek zamanlı bildirimler (SignalR)
+Güncel plan, tamamlananlar ve sıradaki işler: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
 
 ---
 *Bu proje üretkenliği ve paylaşımı merkezine alan herkese açık bir platform olarak geliştirilmektedir.*

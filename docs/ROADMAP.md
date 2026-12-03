@@ -10,11 +10,13 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 - [x] Eksik ekranlar: proje düzenleme, sözlük, günün özeti, günlük güncelleme API'si (#4)
 - [x] Günlük: tam ekran editör + düzenleme + AI değerlendirme/etiket (#10)
 - [x] Kullanılmayan Redis ve FluentValidation kaldırıldı
-- [ ] GitHub: ölü branch'ler silindi, `main` koruması, secret scanning + push protection
-- [ ] Yerel ortam: eski container'lar kaldırıldı, sırlar `dotnet user-secrets`'ta, Neon'a migration'lar uygulandı, uçtan uca test
+- [x] GitHub: ölü branch'ler silindi, `main` koruması (PR + 3 CI kontrolü zorunlu), secret scanning + push protection + Dependabot security updates
+- [x] Yerel ortam: eski `bmg_*` container'ları ve imajı kaldırıldı, eski checkout arşivlendi (push kapalı)
+- [ ] Yerel ortam: sırlar `dotnet user-secrets`'ta, Neon'a migration'lar uygulandı, uçtan uca test
 
 ## Faz 1 — Teknik temel
 
+- [ ] **npm güvenlik açıkları** — Dependabot'ta yüksek önemli uyarılar (next, axios, postcss, sharp, js-yaml, brace-expansion). Dependabot security PR'ları gözden geçirilip merge edilecek.
 - [ ] **.NET 8 → .NET 10 (LTS)** — .NET 8 desteği Kasım 2026'da bitti. `*.csproj`, NuGet paketleri, `Backend/Dockerfile` imajları, CI `setup-dotnet`.
 - [ ] **Migration akışı** — runbook (`docs/`), Development'ta açılışta otomatik `Migrate()`; production'da elle/CI adımıyla.
 - [ ] **Entegrasyon testleri** — `WebApplicationFactory` ile: auth (kilit, genel hata mesajı), her controller için sahiplik (Notes/Projects/Tasks/Journals/Blog), rate limit (429).

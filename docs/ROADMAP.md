@@ -24,8 +24,8 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 
 ## Faz 2 — Kimlik doğrulama
 
-- [ ] **Refresh token + httpOnly cookie** — refresh token DB'de hash'li ve rotasyonlu; `POST /api/Auth/refresh`, `logout` iptali; access token bellekte, `localStorage` kaldırılır; axios 401'de refresh dener.
-- [ ] **Sözlük sahipliği** — kullanıcı başına sözlük ya da Admin rolü (karar verilecek). Şu an giriş yapan herkes ortak sözlüğe terim ekleyebiliyor.
+- [ ] **Refresh token (web + mobil)** — refresh token DB'de hash'li ve rotasyonlu (yeniden kullanımda aile iptali, 30 sn tolerans); `POST /api/auth/refresh`, `logout`, `GET /api/auth/me`. Web: httpOnly cookie, access token bellekte, `localStorage` kaldırılır, axios 401'de sessiz refresh. Mobil: `X-Client: mobile` → refresh token gövdede ([MOBILE.md](MOBILE.md)).
+- [ ] **Sözlük sahipliği** — karar: **kullanıcı başına sözlük** (`UserId` + migration). Sahipsiz mevcut terimler herkese salt okunur "ortak" terim olarak kalır.
 
 ## Faz 3 — Ürün ve yayın
 
@@ -33,3 +33,20 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 - [ ] Neon'da production / development branch ayrımı
 - [ ] Gerçek zamanlı bildirimler (SignalR hub hazır, sunucu tarafı gönderim ve arayüz yok)
 - [ ] Özellik backlog'u (bu dosyada toplanır)
+
+## Faz 4 — Mobil uygulama
+
+Kararlar ve gerekçeler: [MOBILE.md](MOBILE.md) (Expo + TypeScript, tek API, monorepo + `packages/shared`).
+
+API hazırlığı (mobil yazılmadan önce):
+- [ ] Tutarlı hata formatı — tüm uçlar RFC 7807 `ProblemDetails`
+- [ ] Liste uçlarında sayfalama
+- [ ] `updatedSince` ile değişiklik tabanlı senkronizasyon (çevrimdışı mod temeli)
+- [ ] OpenAPI şemasından TS tip üretimi (CI)
+- [ ] API sürümleme kuralı (`/api/v2` yalnızca kırıcı değişiklikte)
+
+Uygulama:
+- [ ] Repo'yu npm workspaces monorepo'ya çevir: `frontend/`, `mobile/`, `packages/shared`
+- [ ] Expo iskeleti: giriş/kayıt (SecureStore), dashboard, notlar, görevler, günlük
+- [ ] Push bildirimleri (`DeviceTokens`, Expo Push)
+- [ ] EAS Build + mağaza yayını

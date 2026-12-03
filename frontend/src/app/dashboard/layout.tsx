@@ -34,20 +34,25 @@ const navItems = [
   { name: 'Blog Yönetimi', href: '/dashboard/blog', icon: PenTool },
 ];
 
+function isMobileViewport() {
+  return typeof window !== 'undefined' && window.innerWidth < 768;
+}
+
 function DashboardInner({ children }: { children: React.ReactNode }) {
-  const [isSidebarOpen, setSidebarOpen] = useState(true);
+  // Start collapsed on mobile. The sidebar is only rendered after auth has loaded on the
+  // client, so reading `window` here cannot cause a hydration mismatch.
+  const [isSidebarOpen, setSidebarOpen] = useState(() => !isMobileViewport());
   const pathname = usePathname();
   const { user, loading, logout } = useAuth();
   const router = useRouter();
   const { searchQuery, setSearchQuery } = useSearch();
 
-  useEffect(() => {
-    if (window.innerWidth < 768) setSidebarOpen(false);
-  }, []);
-
-  useEffect(() => {
-    if (window.innerWidth < 768) setSidebarOpen(false);
-  }, [pathname]);
+  // Close the sidebar on mobile after navigating (state adjusted during render, not in an effect).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    if (isMobileViewport()) setSidebarOpen(false);
+  }
 
   useEffect(() => {
     if (!loading && !user) router.push('/login');

@@ -15,9 +15,9 @@ public class ToggleTaskCommandHandler : IRequestHandler<ToggleTaskCommand, TaskD
 
     public async Task<TaskDto> Handle(ToggleTaskCommand request, CancellationToken cancellationToken)
     {
-        var task = await _repository.GetByIdAsync(request.Id, cancellationToken);
+        var task = await _repository.GetByIdAsync(request.Id, request.UserId, cancellationToken);
         var newStatus = task.Status == "Done" ? "Todo" : "Done";
 
-        return await _repository.UpdateAsync(request.Id, task.Title, task.Description, newStatus, task.Priority, task.DueDate, cancellationToken);
+        return await _repository.UpdateStatusAsync(request.Id, newStatus, request.UserId, cancellationToken);
     }
 }

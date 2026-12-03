@@ -29,5 +29,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(p => p.Tasks)
             .HasForeignKey(t => t.ProjectId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<BlogPost>(b =>
+        {
+            // Silinmemiş yazılar arasında slug benzersiz (silinen yazının slug'ı tekrar kullanılabilir).
+            b.HasIndex(p => p.Slug)
+                .IsUnique()
+                .HasFilter("\"IsDeleted\" = false");
+            b.HasIndex(p => new { p.IsPublished, p.PublishedAt });
+        });
     }
 }

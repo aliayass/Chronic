@@ -1,8 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
-import api from '@/lib/api';
 
 interface User {
   email: string;
@@ -23,35 +22,55 @@ const AuthContext = createContext<AuthContextType>({
   logout: () => {},
 });
 
+// The session lives in localStorage; expose it as an external store so React reads it
+// without a setState-in-effect, and other tabs stay in sync via the `storage` event.
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  window.addEventListener('storage', listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', listener);
+  };
+};
+
+// Returns the raw stored user JSON (a string is stable between calls), or null when logged out.
+const getSnapshot = () =>
+  localStorage.getItem('token') ? localStorage.getItem('user') : null;
+
+// On the server and during hydration the session is unknown: `undefined` means "still loading".
+const getServerSnapshot = () => undefined;
+
+function parseUser(raw: string | null | undefined): User | null {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as User;
+  } catch {
+    return null;
+  }
+}
+
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const rawUser = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const user = useMemo(() => parseUser(rawUser), [rawUser]);
+  const loading = rawUser === undefined;
 
-  useEffect(() => {
-    // Check if token exists on load
-    const token = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-
-    if (token && storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
-  }, []);
-
-  const login = (token: string, userData: User) => {
+  const login = useCallback((token: string, userData: User) => {
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(userData));
-    setUser(userData);
+    notify();
     router.push('/dashboard');
-  };
+  }, [router]);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    setUser(null);
+    notify();
     router.push('/login');
-  };
+  }, [router]);
 
   return (
     <AuthContext.Provider value={{ user, loading, login, logout }}>

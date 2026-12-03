@@ -9,5 +9,5 @@ public class UpdateTaskStatusCommandHandler : IRequestHandler<UpdateTaskStatusCo
     private readonly ITaskRepository _taskRepository;
     public UpdateTaskStatusCommandHandler(ITaskRepository taskRepository) => _taskRepository = taskRepository;
     public Task<TaskDto> Handle(UpdateTaskStatusCommand request, CancellationToken ct)
-        => _taskRepository.UpdateStatusAsync(request.Id, request.Status, ct);
+        => _taskRepository.UpdateStatusAsync(request.Id, request.Status, request.UserId, ct);
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 import {
   BookMarked,
   Plus,
@@ -10,6 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Calendar,
+  Trash2,
+  Pencil,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -38,12 +41,14 @@ function getPreviewText(raw: string): string {
   } catch { /* plain text */ }
   return raw;
 }
+import { useConfirm } from '@/components/ui/confirm-dialog';
 
 interface JournalEntry {
   id: string;
   title: string;
   content: string;
   mood: string;
+  tags: string;
   createdAt: string;
 }
 
@@ -63,17 +68,16 @@ function getMoodLabel(mood: string): string {
   return MOODS.find(m => m.key === mood)?.label ?? mood;
 }
 
+
 export default function JournalPage() {
+  const router = useRouter();
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [activeTag, setActiveTag] = useState<string | null>(null);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [newTitle, setNewTitle] = useState('');
-  const [newContent, setNewContent] = useState('');
-  const [newMood, setNewMood] = useState('iyi');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const confirm = useConfirm();
 
   const fetchEntries = useCallback(() =>
     api.get('/journals')
@@ -83,22 +87,19 @@ export default function JournalPage() {
 
   useEffect(() => { fetchEntries(); }, [fetchEntries]);
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const title = newTitle.trim();
-    const content = newContent.trim();
-    if (!title || !content) return;
-    setIsSubmitting(true);
+  const handleDelete = async (id: string) => {
+    const ok = await confirm({
+      title: 'Girişi Sil',
+      description: 'Bu günlük girişini silmek istediğinize emin misiniz? Bu işlem geri alınamaz.',
+      confirmLabel: 'Evet, Sil',
+    });
+    if (!ok) return;
     try {
-      const res = await api.post('/journals', { title, content, mood: newMood });
-      setEntries(prev => [res.data, ...prev]);
-      toast.success('Günlük girişi kaydedildi!');
-      setIsModalOpen(false);
-      setNewTitle(''); setNewContent(''); setNewMood('iyi');
+      await api.delete(`/journals/${id}`);
+      setEntries(prev => prev.filter(e => e.id !== id));
+      toast.success('Günlük girişi silindi.');
     } catch {
-      toast.error('Günlük kaydedilemedi.');
-    } finally {
-      setIsSubmitting(false);
+      toast.error('Silinemedi.');
     }
   };
 
@@ -112,10 +113,16 @@ export default function JournalPage() {
   const hasEntry = (date: Date) => entries.some(e => isSameDay(parseISO(e.createdAt), date));
   const entriesForDate = (date: Date) => entries.filter(e => isSameDay(parseISO(e.createdAt), date));
 
-  // Timeline: group by date, filtered by selectedDate or show last 30 days
-  const timelineEntries = selectedDate
-    ? entriesForDate(selectedDate)
-    : entries;
+  // All tags across entries
+  const allTags = Array.from(new Set(
+    entries.flatMap(e => e.tags ? e.tags.split(',').map(t => t.trim()).filter(Boolean) : [])
+  )).sort();
+
+  // Timeline: filter by date + tag
+  let timelineEntries = selectedDate ? entriesForDate(selectedDate) : entries;
+  if (activeTag) timelineEntries = timelineEntries.filter(e =>
+    e.tags?.split(',').map(t => t.trim()).includes(activeTag)
+  );
 
   const groupedByDate = timelineEntries.reduce<Record<string, JournalEntry[]>>((acc, entry) => {
     const key = format(parseISO(entry.createdAt), 'yyyy-MM-dd');
@@ -146,19 +153,39 @@ export default function JournalPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          {selectedDate && (
-            <Button variant="ghost" onClick={() => setSelectedDate(null)} className="h-10 px-4 rounded-xl gap-2 text-muted-foreground">
+          {(selectedDate || activeTag) && (
+            <Button variant="ghost" onClick={() => { setSelectedDate(null); setActiveTag(null); }} className="h-10 px-4 rounded-xl gap-2 text-muted-foreground">
               <X className="w-4 h-4" /> Filtreyi kaldır
             </Button>
           )}
           <Button
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => router.push('/dashboard/journal/new')}
             className="h-12 px-6 rounded-xl bg-primary hover:bg-primary-dark gap-2 shadow-lg shadow-primary/20"
           >
             <Plus className="w-5 h-5" /> Yeni Giriş
           </Button>
         </div>
       </div>
+
+      {/* Tag filter */}
+      {allTags.length > 0 && (
+        <div className="flex gap-2 flex-wrap">
+          {allTags.map(tag => (
+            <button
+              key={tag}
+              onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+              className={cn(
+                'px-3 py-1 text-xs font-medium rounded-lg border transition-all',
+                activeTag === tag
+                  ? 'bg-primary/20 border-primary text-primary'
+                  : 'border-white/10 text-muted-foreground hover:border-white/30 hover:text-foreground'
+              )}
+            >
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Calendar */}
@@ -266,7 +293,7 @@ export default function JournalPage() {
                 </div>
 
                 {groupedByDate[dateKey].map(entry => (
-                  <div key={entry.id} className="glass border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-all">
+                  <div key={entry.id} className="glass border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-all group">
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
                         <span className="text-2xl" title={getMoodLabel(entry.mood)}>
@@ -277,11 +304,45 @@ export default function JournalPage() {
                           <span className="text-xs text-muted-foreground">{getMoodLabel(entry.mood)}</span>
                         </div>
                       </div>
-                      <span className="text-xs text-muted-foreground shrink-0">
-                        {format(parseISO(entry.createdAt), 'HH:mm')}
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-xs text-muted-foreground">
+                          {format(parseISO(entry.createdAt), 'HH:mm')}
+                        </span>
+                        <button
+                          onClick={() => router.push(`/dashboard/journal/${entry.id}`)}
+                          className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all"
+                          title="Düzenle"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => handleDelete(entry.id)}
+                          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-destructive hover:bg-destructive/10 transition-all"
+                          title="Sil"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
-                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{getPreviewText(entry.content)}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap break-words mb-3">{getPreviewText(entry.content)}</p>
+                    {entry.tags && (
+                      <div className="flex gap-1.5 flex-wrap">
+                        {entry.tags.split(',').map(t => t.trim()).filter(Boolean).map(tag => (
+                          <button
+                            key={tag}
+                            onClick={() => setActiveTag(activeTag === tag ? null : tag)}
+                            className={cn(
+                              'px-2 py-0.5 text-xs rounded-md border transition-all',
+                              activeTag === tag
+                                ? 'bg-primary/20 border-primary text-primary'
+                                : 'border-white/10 text-muted-foreground hover:border-primary/40 hover:text-primary'
+                            )}
+                          >
+                            #{tag}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
               </motion.div>
@@ -289,94 +350,6 @@ export default function JournalPage() {
           )}
         </div>
       </div>
-
-      {/* Create Entry Modal */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-            onClick={e => { if (e.target === e.currentTarget) setIsModalOpen(false); }}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="glass border border-white/10 rounded-3xl p-5 sm:p-6 w-full max-w-lg mx-4 sm:mx-0 relative shadow-2xl max-h-[90vh] overflow-y-auto"
-            >
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <h2 className="text-2xl font-bold mb-1">Günlük Girişi</h2>
-              <p className="text-sm text-muted-foreground mb-6">
-                {format(new Date(), 'd MMMM yyyy, EEEE', { locale: tr })}
-              </p>
-
-              <form onSubmit={handleCreate} className="space-y-5">
-                {/* Mood selection */}
-                <div>
-                  <label className="text-sm font-medium text-muted-foreground block mb-2">Bugün nasılsın?</label>
-                  <div className="flex gap-2 flex-wrap">
-                    {MOODS.map(mood => (
-                      <button
-                        key={mood.key}
-                        type="button"
-                        onClick={() => setNewMood(mood.key)}
-                        className={cn(
-                          "flex flex-col items-center gap-1 p-3 rounded-xl border text-xs transition-all",
-                          newMood === mood.key
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-white/10 text-muted-foreground hover:border-white/30"
-                        )}
-                      >
-                        <span className="text-xl">{mood.emoji}</span>
-                        <span>{mood.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <input
-                    type="text"
-                    required
-                    autoFocus
-                    value={newTitle}
-                    onChange={e => setNewTitle(e.target.value)}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors font-medium"
-                    placeholder="Bugün ne öğrendim..."
-                  />
-                </div>
-
-                <div>
-                  <textarea
-                    required
-                    rows={6}
-                    value={newContent}
-                    onChange={e => setNewContent(e.target.value)}
-                    className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 outline-none focus:border-primary transition-colors resize-none text-sm leading-relaxed"
-                    placeholder="Bugün neler yaptım, ne öğrendim, neler düşündüm..."
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={isSubmitting || !newTitle.trim() || !newContent.trim()}
-                  className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark"
-                >
-                  {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Kaydet'}
-                </Button>
-              </form>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

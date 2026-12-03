@@ -14,5 +14,5 @@ public class CreateJournalCommandHandler : IRequestHandler<CreateJournalCommand,
     }
 
     public Task<JournalDto> Handle(CreateJournalCommand request, CancellationToken cancellationToken)
-        => _journalRepository.CreateAsync(request.Title, request.Content, request.Mood, request.UserId, cancellationToken);
+        => _journalRepository.CreateAsync(request.Title, request.Content, request.Mood, request.UserId, request.Tags, cancellationToken);
 }

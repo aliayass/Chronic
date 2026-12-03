@@ -20,6 +20,7 @@ import api from '@/lib/api';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { toast } from 'sonner';
+import { useConfirm } from '@/components/ui/confirm-dialog';
 
 type TaskStatus = 'Todo' | 'InProgress' | 'Done';
 type FilterChip = 'Tümü' | TaskStatus;
@@ -69,6 +70,8 @@ export default function ProjectsPage() {
   const [projectName, setProjectName] = useState('');
   const [projectDescription, setProjectDescription] = useState('');
   const [isSubmittingProject, setIsSubmittingProject] = useState(false);
+
+  const confirm = useConfirm();
 
   useEffect(() => {
     api.get('/projects')
@@ -129,21 +132,19 @@ export default function ProjectsPage() {
 
   const handleDeleteProject = async (projectId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    toast('Bu projeyi ve tüm görevlerini silmek istediğinize emin misiniz?', {
-      action: {
-        label: 'Evet, Sil',
-        onClick: async () => {
-          try {
-            await api.delete(`/projects/${projectId}`);
-            setProjects(prev => prev.filter(p => p.id !== projectId));
-            toast.success('Proje silindi.');
-          } catch {
-            toast.error('Proje silinemedi.');
-          }
-        },
-      },
-      cancel: { label: 'Vazgeç', onClick: () => {} },
+    const ok = await confirm({
+      title: 'Projeyi Sil',
+      description: 'Bu projeyi ve tüm görevlerini silmek istediğinize emin misiniz? Bu işlem geri alınamaz.',
+      confirmLabel: 'Evet, Sil',
     });
+    if (!ok) return;
+    try {
+      await api.delete(`/projects/${projectId}`);
+      setProjects(prev => prev.filter(p => p.id !== projectId));
+      toast.success('Proje silindi.');
+    } catch {
+      toast.error('Proje silinemedi.');
+    }
   };
 
   const openCreateProjectModal = () => {

@@ -20,27 +20,46 @@ public class JournalRepository : IJournalRepository
         return await _context.Journals
             .Where(j => j.UserId == userId && !j.IsDeleted)
             .OrderByDescending(j => j.CreatedAt)
-            .Select(j => new JournalDto(j.Id, j.Title, j.Content, j.Mood, j.CreatedAt))
+            .Select(j => new JournalDto(j.Id, j.Title, j.Content, j.Mood, j.Tags, j.CreatedAt))
             .ToListAsync(ct);
     }
 
-    public async Task<JournalDto> CreateAsync(string title, string content, string mood, string userId, CancellationToken ct = default)
+    public async Task<JournalDto?> GetByIdAsync(Guid id, string userId, CancellationToken ct = default)
+    {
+        return await _context.Journals
+            .Where(j => j.Id == id && j.UserId == userId && !j.IsDeleted)
+            .Select(j => new JournalDto(j.Id, j.Title, j.Content, j.Mood, j.Tags, j.CreatedAt))
+            .FirstOrDefaultAsync(ct);
+    }
+
+    public async Task<JournalDto> CreateAsync(string title, string content, string mood, string userId, string tags = "", CancellationToken ct = default)
     {
         var journal = new Journal
         {
             Title = title,
             Content = content,
             Mood = mood,
-            UserId = userId
+            UserId = userId,
+            Tags = tags
         };
 
         _context.Journals.Add(journal);
         await _context.SaveChangesAsync(ct);
 
-        return new JournalDto(journal.Id, journal.Title, journal.Content, journal.Mood, journal.CreatedAt);
+        return new JournalDto(journal.Id, journal.Title, journal.Content, journal.Mood, journal.Tags, journal.CreatedAt);
     }
 
-    public async Task<JournalDto> UpdateAsync(Guid id, string title, string content, string mood, string userId, CancellationToken ct = default)
+    public async Task<bool> DeleteAsync(Guid id, string userId, CancellationToken ct = default)
+    {
+        var journal = await _context.Journals
+            .FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId && !j.IsDeleted, ct);
+        if (journal is null) return false;
+        journal.IsDeleted = true;
+        await _context.SaveChangesAsync(ct);
+        return true;
+    }
+
+    public async Task<JournalDto> UpdateAsync(Guid id, string title, string content, string mood, string userId, string tags = "", CancellationToken ct = default)
     {
         var journal = await _context.Journals
             .FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId && !j.IsDeleted, ct)
@@ -49,22 +68,12 @@ public class JournalRepository : IJournalRepository
         journal.Title = title;
         journal.Content = content;
         journal.Mood = mood;
+        journal.Tags = tags;
         journal.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync(ct);
 
-        return new JournalDto(journal.Id, journal.Title, journal.Content, journal.Mood, journal.CreatedAt);
+        return new JournalDto(journal.Id, journal.Title, journal.Content, journal.Mood, journal.Tags, journal.CreatedAt);
     }
 
-    public async Task DeleteAsync(Guid id, string userId, CancellationToken ct = default)
-    {
-        var journal = await _context.Journals
-            .FirstOrDefaultAsync(j => j.Id == id && j.UserId == userId && !j.IsDeleted, ct)
-            ?? throw new KeyNotFoundException($"Günlük girişi bulunamadı: {id}");
-
-        journal.IsDeleted = true;
-        journal.UpdatedAt = DateTime.UtcNow;
-
-        await _context.SaveChangesAsync(ct);
-    }
 }

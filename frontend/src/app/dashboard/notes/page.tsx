@@ -29,6 +29,7 @@ function getPreviewText(raw: string): string {
   } catch { /* plain text */ }
   return raw;
 }
+import { useConfirm } from '@/components/ui/confirm-dialog';
 
 interface Note {
   id: string;
@@ -47,6 +48,7 @@ export default function NotesPage() {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const { searchQuery } = useSearch();
   const router = useRouter();
+  const confirm = useConfirm();
 
   const fetchNotes = useCallback(() =>
     api.get('/notes')
@@ -68,21 +70,19 @@ export default function NotesPage() {
 
   const handleDelete = async (noteId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    toast('Bu notu silmek istediğinize emin misiniz?', {
-      action: {
-        label: 'Evet, Sil',
-        onClick: async () => {
-          try {
-            await api.delete(`/notes/${noteId}`);
-            setNotes(prev => prev.filter(n => n.id !== noteId));
-            toast.success('Not silindi.');
-          } catch {
-            toast.error('Not silinemedi.');
-          }
-        },
-      },
-      cancel: { label: 'Vazgeç', onClick: () => {} },
+    const ok = await confirm({
+      title: 'Notu Sil',
+      description: 'Bu notu silmek istediğinize emin misiniz? Bu işlem geri alınamaz.',
+      confirmLabel: 'Evet, Sil',
     });
+    if (!ok) return;
+    try {
+      await api.delete(`/notes/${noteId}`);
+      setNotes(prev => prev.filter(n => n.id !== noteId));
+      toast.success('Not silindi.');
+    } catch {
+      toast.error('Not silinemedi.');
+    }
   };
 
   const allCategories = Array.from(new Set(notes.map(n => n.category).filter(Boolean)));
@@ -192,6 +192,7 @@ export default function NotesPage() {
     </div>
   );
 }
+
 
 function NoteCard({
   note,

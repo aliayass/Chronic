@@ -26,6 +26,7 @@ import api from '@/lib/api';
 import { format, isPast, isToday } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { toast } from 'sonner';
+import { useConfirm } from '@/components/ui/confirm-dialog';
 
 type TaskStatus = 'Todo' | 'InProgress' | 'Done';
 type TaskPriority = 'Low' | 'Medium' | 'High';
@@ -183,6 +184,8 @@ export default function TasksPage() {
   const [newDueDate, setNewDueDate] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const confirm = useConfirm();
+
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } })
   );
@@ -257,21 +260,19 @@ export default function TasksPage() {
   };
 
   const handleDelete = async (taskId: string) => {
-    toast('Görevi silmek istediğinize emin misiniz?', {
-      action: {
-        label: 'Evet, Sil',
-        onClick: async () => {
-          try {
-            await api.delete(`/tasks/${taskId}`);
-            setTasks(prev => prev.filter(t => t.id !== taskId));
-            toast.success('Görev silindi.');
-          } catch {
-            toast.error('Görev silinemedi.');
-          }
-        },
-      },
-      cancel: { label: 'Vazgeç', onClick: () => {} },
+    const ok = await confirm({
+      title: 'Görevi Sil',
+      description: 'Bu görevi silmek istediğinize emin misiniz? Bu işlem geri alınamaz.',
+      confirmLabel: 'Evet, Sil',
     });
+    if (!ok) return;
+    try {
+      await api.delete(`/tasks/${taskId}`);
+      setTasks(prev => prev.filter(t => t.id !== taskId));
+      toast.success('Görev silindi.');
+    } catch {
+      toast.error('Görev silinemedi.');
+    }
   };
 
   const openModal = (status: TaskStatus) => {

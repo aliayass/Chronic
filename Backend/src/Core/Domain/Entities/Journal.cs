@@ -8,4 +8,5 @@ public class Journal : BaseEntity
     public string Content { get; set; } = string.Empty;
     public string Mood { get; set; } = string.Empty;
     public string UserId { get; set; } = string.Empty;
+    public string Tags { get; set; } = string.Empty;
 }

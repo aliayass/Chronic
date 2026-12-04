@@ -30,6 +30,7 @@ import {
 } from 'recharts';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
+import { INBOX_LABEL } from '@/lib/tasks';
 import { DailyRecapCard } from '@/components/dashboard/DailyRecapCard';
 import { formatDistanceToNow, format } from 'date-fns';
 import { tr } from 'date-fns/locale';
@@ -147,7 +148,6 @@ export default function DashboardPage() {
     try {
       const response = await api.get('/projects');
       setProjects(response.data);
-      if (response.data.length > 0) setNewTaskProjectId(response.data[0].id);
     } catch {
       toast.error('Projeler yüklenemedi.');
     } finally {
@@ -208,10 +208,10 @@ export default function DashboardPage() {
   const handleCreateTask = async (e: React.FormEvent) => {
     e.preventDefault();
     const title = newTaskTitle.trim();
-    if (!title || !newTaskProjectId) return;
+    if (!title) return;
     setIsSubmitting(true);
     try {
-      await api.post('/tasks', { title, projectId: newTaskProjectId, description: '' });
+      await api.post('/tasks', { title, projectId: newTaskProjectId || null });
       toast.success('Görev eklendi!');
       setTaskModalOpen(false);
       setNewTaskTitle('');
@@ -507,25 +507,19 @@ export default function DashboardPage() {
           <Field label="Görev Başlığı" required>
             <input type="text" required maxLength={200} value={newTaskTitle} onChange={e => setNewTaskTitle(e.target.value)} className={inputCls} placeholder="Görev başlığı..." />
           </Field>
-          <Field label="Proje" required>
+          <Field label="Proje">
             {projectsLoading ? (
               <div className="flex items-center gap-2 text-[#52525b] text-sm py-2">
                 <Loader2 className="w-4 h-4 animate-spin" /> Projeler yükleniyor...
               </div>
-            ) : projects.length === 0 ? (
-              <p className="text-sm text-[#52525b] py-2">
-                Henüz proje yok.{' '}
-                <button type="button" className="text-[#7c5cff] hover:underline" onClick={() => { setTaskModalOpen(false); setProjectModalOpen(true); }}>
-                  Önce proje oluştur.
-                </button>
-              </p>
             ) : (
               <select value={newTaskProjectId} onChange={e => setNewTaskProjectId(e.target.value)} className={`${inputCls} cursor-pointer`}>
+                <option value="" className="bg-[#0d0c17]">{INBOX_LABEL} (projesiz)</option>
                 {projects.map(p => <option key={p.id} value={p.id} className="bg-[#0d0c17]">{p.name}</option>)}
               </select>
             )}
           </Field>
-          <SubmitButton loading={isSubmitting} disabled={!newTaskTitle.trim() || !newTaskProjectId || projects.length === 0} label="Ekle" />
+          <SubmitButton loading={isSubmitting} disabled={!newTaskTitle.trim()} label="Ekle" />
         </form>
       </Modal>
 

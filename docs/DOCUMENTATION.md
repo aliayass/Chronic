@@ -39,7 +39,7 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 - **Notes:** Hiyerarşik teknik notlar (Parent/Child desteği ile).
 - **Journals:** Günlük teknik ve kişisel kayıtlar.
 - **BlogPosts:** Teknik yazılar. Taslak/yayında durumu (`IsPublished`, `PublishedAt`), benzersiz `Slug`, özet, etiketler, kapak görseli ve okunma sayısı (`ViewCount`) tutar.
-- **DictionaryTerms:** Teknik terimler sözlüğü.
+- **DictionaryTerms:** Kullanıcı başına teknik terimler sözlüğü (`UserId`). `UserId` boş olan eski kayıtlar herkese salt okunur **ortak** terimdir.
 - **Tags:** Notlara veya projelere atanabilen etiketler.
 
 ---
@@ -82,7 +82,7 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |
 | `/api/Notes` | Zengin içerikli not yönetimi. |
 | `/api/Journals` | Günlük girişleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
-| `/api/Dictionary` | Ortak teknik terimler sözlüğü (listele, oluştur). |
+| `/api/Dictionary` | Kullanıcının sözlüğü: listele (kendi + ortak terimler, `isShared`), oluştur, `PUT`/`DELETE {id}` (yalnızca sahibi; ortak veya başkasının terimi → 404). |
 | `/api/AI` | OpenAI destekli özetleme (`summarize`), kod açıklama (`explain-code`), etiket önerisi (`suggest-tags`) ve günün özeti (`daily-recap`). |
 | `/api/Blog` | Blog yazıları (aşağıya bakın). |
 

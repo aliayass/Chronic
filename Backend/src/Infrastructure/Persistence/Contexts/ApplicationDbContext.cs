@@ -40,6 +40,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             b.HasIndex(p => new { p.IsPublished, p.PublishedAt });
         });
 
+        // Kullanıcı başına sözlük: liste sorgusu UserId'ye göre filtreler (null = ortak terim).
+        builder.Entity<DictionaryTerm>().HasIndex(t => t.UserId);
+
         builder.Entity<RefreshToken>(b =>
         {
             b.ToTable("RefreshTokens");

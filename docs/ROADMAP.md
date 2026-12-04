@@ -40,6 +40,7 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
   - Modal açıkken arka plan karartması kenar çubuğunu kapsamıyor (z-index)
   - Oturumsuz ziyaretlerde açılış `POST /auth/refresh` → 401 tarayıcı konsolunda hata olarak görünüyor (zararsız; istenirse oturum yokken 204 dönülebilir)
   - Sözlük: terim düzenleme arayüzü (API'de `PUT` hazır)
+  - AI uçları OpenAI hatasında `200 {"result":"...hata oluştu"}` dönüyor — `502` ProblemDetails dönmeli (mobil istemci hatayı ayırt edebilsin)
 
 ## Faz 4 — Mobil uygulama
 

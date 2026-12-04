@@ -22,7 +22,7 @@ public class AIService : IAIService
     {
         _httpClient = httpClient;
         _apiKey = configuration["AI:OpenAI:ApiKey"] ?? "";
-        _model = configuration["AI:OpenAI:Model"] ?? "gpt-3.5-turbo";
+        _model = configuration["AI:OpenAI:Model"] ?? "gpt-4o-mini";
         _chatModel = configuration["AI:OpenAI:ChatModel"] ?? "gpt-4o-mini";
         // Günlük için ayrı anahtar opsiyonel; verilmezse genel OpenAI anahtarı kullanılır.
         var journalKey = configuration["AI:Journal:ApiKey"];

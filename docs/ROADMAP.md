@@ -24,22 +24,30 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 
 ## Faz 2 — Kimlik doğrulama
 
-- [ ] **Refresh token (web + mobil)** — refresh token DB'de hash'li ve rotasyonlu (yeniden kullanımda aile iptali, 30 sn tolerans); `POST /api/auth/refresh`, `logout`, `GET /api/auth/me`. Web: httpOnly cookie, access token bellekte, `localStorage` kaldırılır, axios 401'de sessiz refresh. Mobil: `X-Client: mobile` → refresh token gövdede ([MOBILE.md](MOBILE.md)).
-- [ ] **Sözlük sahipliği** — karar: **kullanıcı başına sözlük** (`UserId` + migration). Sahipsiz mevcut terimler herkese salt okunur "ortak" terim olarak kalır.
+- [x] **Refresh token (web + mobil)** (#37, #21) — refresh token DB'de hash'li ve rotasyonlu (yeniden kullanımda aile iptali, 30 sn tolerans); `POST /api/auth/refresh`, `logout`, `GET /api/auth/me`. Web: httpOnly cookie, access token bellekte, `localStorage` kaldırılır, axios 401'de sessiz refresh. Mobil: `X-Client: mobile` → refresh token gövdede ([MOBILE.md](MOBILE.md)).
+- [x] **Sözlük sahipliği** (#39) — karar: **kullanıcı başına sözlük** (`UserId` + migration). Sahipsiz mevcut terimler herkese salt okunur "ortak" terim olarak kalır.
 
 ## Faz 3 — Ürün ve yayın
 
 - [ ] Deploy hedefi (API ve frontend barındırma) + production yapılandırması (HSTS, CORS origin'leri, ortam değişkenleri)
+- [ ] **Proxy arkasında gerçek istemci IP'si** — web istekleri Next `/api` rewrite'ı üzerinden geldiği için API herkesi proxy'nin IP'si olarak görüyor; IP başına rate limit'ler (auth 10/dk, session 60/dk) production'da fiilen global olur. `ForwardedHeaders` + `KnownProxies`/`KnownNetworks` ile `X-Forwarded-For` güvenle okunmalı.
+- [ ] **Web arayüzü yeniden tasarımı** (yakında) — yeni tasarım netleşene kadar UI cilası ertelenir; iş mantığı `src/lib`'te saf TS kalır ki tasarım değişse de korunsun.
 - [ ] Neon'da production / development branch ayrımı
 - [ ] Gerçek zamanlı bildirimler (SignalR hub hazır, sunucu tarafı gönderim ve arayüz yok)
-- [ ] Özellik backlog'u (bu dosyada toplanır)
+- [ ] Özellik backlog'u:
+  - Kayıttan sonra otomatik giriş (kayıt zaten oturum açıyor ama UI `/login`'e yönlendiriyor; açılan oturum kullanılmadan kalıyor)
+  - Görevler sayfası `/api/tasks` ve `/api/projects`'i art arda 4 kez çağırıyor — gereksiz yeniden yükleme
+  - Modal açıkken arka plan karartması kenar çubuğunu kapsamıyor (z-index)
+  - Oturumsuz ziyaretlerde açılış `POST /auth/refresh` → 401 tarayıcı konsolunda hata olarak görünüyor (zararsız; istenirse oturum yokken 204 dönülebilir)
+  - Sözlük: terim düzenleme arayüzü (API'de `PUT` hazır)
 
 ## Faz 4 — Mobil uygulama
 
 Kararlar ve gerekçeler: [MOBILE.md](MOBILE.md) (Expo + TypeScript, tek API, monorepo + `packages/shared`).
 
 API hazırlığı (mobil yazılmadan önce):
-- [ ] Tutarlı hata formatı — tüm uçlar RFC 7807 `ProblemDetails`
+- [x] Tutarlı hata formatı (#46) — tüm uçlar RFC 7807 `ProblemDetails`
+- [ ] Türkçe doğrulama mesajları (DataAnnotations varsayılanları şu an İngilizce)
 - [ ] Liste uçlarında sayfalama
 - [ ] `updatedSince` ile değişiklik tabanlı senkronizasyon (çevrimdışı mod temeli)
 - [ ] OpenAPI şemasından TS tip üretimi (CI)

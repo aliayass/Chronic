@@ -63,7 +63,7 @@ public class AuthService : IAuthService
 
         var result = await _userManager.CreateAsync(user, password);
         if (!result.Succeeded)
-            throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
+            throw new InvalidOperationException(string.Join(" ", result.Errors.Select(e => e.Description)));
 
         return await IssueSessionAsync(user, client, Guid.NewGuid(), rotateFrom: null, ct);
     }
@@ -171,11 +171,27 @@ public class AuthService : IAuthService
 
         var result = await _userManager.ResetPasswordAsync(user, token, newPassword);
         if (!result.Succeeded)
-            throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
+            throw new InvalidOperationException(string.Join(" ", result.Errors.Select(e => e.Description)));
 
         // Şifre değişti: tüm cihazlardaki oturumlar kapatılır.
         await RevokeAsync(_db.RefreshTokens.Where(t => t.UserId == user.Id),
             RefreshTokenRevokeReasons.PasswordReset, DateTime.UtcNow, ct);
+    }
+
+    public async Task<AuthResult> ChangePasswordAsync(string userId, string currentPassword, string newPassword, ClientInfo client, CancellationToken ct = default)
+    {
+        var user = await _userManager.FindByIdAsync(userId)
+            ?? throw new UnauthorizedAccessException(SessionExpiredMessage);
+
+        var result = await _userManager.ChangePasswordAsync(user, currentPassword, newPassword);
+        if (!result.Succeeded)
+            throw new InvalidOperationException(string.Join(" ", result.Errors.Select(e => e.Description)));
+
+        // Şifre değişti: diğer cihazlardaki oturumlar kapatılır, bu istemciye yeni oturum verilir.
+        await RevokeAsync(_db.RefreshTokens.Where(t => t.UserId == user.Id),
+            RefreshTokenRevokeReasons.PasswordReset, DateTime.UtcNow, ct);
+
+        return await IssueSessionAsync(user, client, Guid.NewGuid(), rotateFrom: null, ct);
     }
 
     /// <summary>

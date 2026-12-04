@@ -16,6 +16,7 @@ import {
   BookMarked,
   Zap,
   BookA,
+  Settings,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
@@ -29,6 +30,7 @@ const navItems = [
   { name: 'Günlük', href: '/dashboard/journal', icon: BookMarked },
   { name: 'Projeler', href: '/dashboard/projects', icon: Cpu },
   { name: 'Sözlük', href: '/dashboard/dictionary', icon: BookA },
+  { name: 'Ayarlar', href: '/dashboard/settings', icon: Settings },
 ];
 
 function isMobileViewport() {
@@ -248,11 +250,11 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] p-[1.5px] cursor-pointer">
+            <Link href="/dashboard/settings" title="Ayarlar" className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] p-[1.5px]">
               <div className="w-full h-full rounded-[10px] bg-[#07060d] flex items-center justify-center font-bold text-xs text-[#f5f3ff]">
                 {initials}
               </div>
-            </div>
+            </Link>
           </div>
         </header>
 

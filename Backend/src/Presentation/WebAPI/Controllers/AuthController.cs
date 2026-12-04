@@ -1,5 +1,7 @@
 ﻿using System.Security.Claims;
 using Chronic.Application.DTOs.Auth;
+using Chronic.Application.DTOs.Account;
+using Chronic.Application.Features.Auth.Commands.ChangePassword;
 using Chronic.Application.Features.Auth.Commands.ForgotPassword;
 using Chronic.Application.Features.Auth.Commands.Login;
 using Chronic.Application.Features.Auth.Commands.Logout;
@@ -148,6 +150,29 @@ public class AuthController : ControllerBase
         }
     }
 
+    /// <summary>
+    /// Şifre değiştir — mevcut şifre doğrulanır, tüm oturumlar kapatılır ve bu istemci için
+    /// yeni oturum döner (web: yeni çerez, mobil: gövdede yeni refresh token).
+    /// </summary>
+    [HttpPost("change-password")]
+    [Authorize]
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto dto)
+    {
+        var client = GetClientInfo();
+        try
+        {
+            var result = await _mediator.Send(new ChangePasswordCommand(
+                User.FindFirstValue(ClaimTypes.NameIdentifier)!, dto.CurrentPassword, dto.NewPassword, client));
+            return Ok(ToResponse(result, client));
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Problem(detail: ex.Message, statusCode: StatusCodes.Status400BadRequest, title: ProblemTitles.For(StatusCodes.Status400BadRequest));
+        }
+    }
+
     private ClientInfo GetClientInfo()
     {
         var isMobile = string.Equals(Request.Headers[ClientHeader].ToString().Trim(), ClientTypes.Mobile, StringComparison.OrdinalIgnoreCase);
@@ -180,10 +205,13 @@ public class AuthController : ControllerBase
     private void DeleteRefreshCookie()
         => Response.Cookies.Delete(RefreshCookieName, CreateCookieOptions(maxAge: null));
 
-    private CookieOptions CreateCookieOptions(TimeSpan? maxAge) => new()
+    private CookieOptions CreateCookieOptions(TimeSpan? maxAge) => CreateRefreshCookieOptions(_secureCookie, maxAge);
+
+    /// <summary>Refresh çerezi seçenekleri — başka controller'lar da (hesap silme) çerezi aynı seçeneklerle siler.</summary>
+    public static CookieOptions CreateRefreshCookieOptions(bool secure, TimeSpan? maxAge) => new()
     {
         HttpOnly = true,
-        Secure = _secureCookie,
+        Secure = secure,
         SameSite = SameSiteMode.Strict,
         Path = RefreshCookiePath,
         MaxAge = maxAge,

@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
             </Link>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="glass p-5 sm:p-8 rounded-[2rem] border-white/5 space-y-6 shadow-2xl">
+          <form method="post" onSubmit={handleSubmit} className="glass p-5 sm:p-8 rounded-[2rem] border-white/5 space-y-6 shadow-2xl">
             <div className="space-y-2">
               <label className="text-sm font-medium ml-1">E-posta</label>
               <div className="relative group">

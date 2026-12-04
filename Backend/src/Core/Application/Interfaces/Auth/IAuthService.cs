@@ -19,4 +19,10 @@ public interface IAuthService
     Task<CurrentUserDto> GetCurrentUserAsync(string userId, CancellationToken ct = default);
     Task ForgotPasswordAsync(string email, CancellationToken ct = default);
     Task ResetPasswordAsync(string email, string token, string newPassword, CancellationToken ct = default);
+
+    /// <summary>
+    /// Mevcut şifreyi doğrulayıp yenisini kaydeder; kullanıcının tüm oturumları iptal edilir ve
+    /// bu istemci için yeni bir oturum döner. Mevcut şifre yanlışsa <see cref="InvalidOperationException"/>.
+    /// </summary>
+    Task<AuthResult> ChangePasswordAsync(string userId, string currentPassword, string newPassword, ClientInfo client, CancellationToken ct = default);
 }

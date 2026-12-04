@@ -1,3 +1,4 @@
+using Chronic.Application.Common;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Chronic.WebAPI.Middleware;
@@ -28,7 +29,10 @@ public class ExceptionMiddleware
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Sunucu hatası: {Message}", ex.Message);
+            if (ex is AIServiceException)
+                _logger.LogWarning("AI servisi hatası: {Message}", ex.Message); // ayrıntı AIService'te loglandı
+            else
+                _logger.LogError(ex, "Sunucu hatası: {Message}", ex.Message);
             await HandleExceptionAsync(httpContext, ex);
         }
     }
@@ -38,6 +42,9 @@ public class ExceptionMiddleware
         var status = exception switch
         {
             KeyNotFoundException => StatusCodes.Status404NotFound,
+            // Dış AI sağlayıcısı: anahtar yoksa 503, sağlayıcı/ağ hatasında 502. Mesaj kullanıcıya uygundur.
+            AIServiceException { IsNotConfigured: true } => StatusCodes.Status503ServiceUnavailable,
+            AIServiceException => StatusCodes.Status502BadGateway,
             UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
             // Uygulama iş kuralı hataları 400; EF Core/altyapı kaynaklı InvalidOperationException'lar 500.
             InvalidOperationException when exception.Source?.StartsWith("Microsoft.") != true
@@ -75,6 +82,8 @@ public static class ProblemTitles
         StatusCodes.Status404NotFound => "Bulunamadı",
         StatusCodes.Status409Conflict => "Çakışma",
         StatusCodes.Status429TooManyRequests => "Çok fazla istek",
+        StatusCodes.Status502BadGateway => "Dış servis hatası",
+        StatusCodes.Status503ServiceUnavailable => "Servis kullanılamıyor",
         _ => "Sunucu hatası"
     };
 }

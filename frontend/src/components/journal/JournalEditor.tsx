@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { RichTextEditor, type RichTextEditorHandle } from '@/components/editor/RichTextEditor';
 import type { JSONContent } from '@tiptap/react';
 import { cn } from '@/lib/utils';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 
@@ -120,8 +120,8 @@ export function JournalEditor({ entryId, initial }: { entryId?: string; initial?
         mood,
       });
       setAiResult(res.data.result ?? '');
-    } catch {
-      toast.error('AI değerlendirmesi alınamadı.');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'AI değerlendirmesi alınamadı.'));
       setAiOpen(false);
     } finally {
       setAiLoading(false);

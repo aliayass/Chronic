@@ -1,6 +1,7 @@
 ﻿using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using Chronic.Application.Common;
 using Chronic.Application.DTOs.AI;
 using Chronic.Application.Interfaces.AI;
 using Microsoft.Extensions.Configuration;
@@ -22,7 +23,7 @@ public class AIService : IAIService
     {
         _httpClient = httpClient;
         _apiKey = configuration["AI:OpenAI:ApiKey"] ?? "";
-        _model = configuration["AI:OpenAI:Model"] ?? "gpt-3.5-turbo";
+        _model = configuration["AI:OpenAI:Model"] ?? "gpt-4o-mini";
         _chatModel = configuration["AI:OpenAI:ChatModel"] ?? "gpt-4o-mini";
         // Günlük için ayrı anahtar opsiyonel; verilmezse genel OpenAI anahtarı kullanılır.
         var journalKey = configuration["AI:Journal:ApiKey"];
@@ -77,9 +78,6 @@ public class AIService : IAIService
 
     public async Task<string> ChatWithNoteAsync(string title, string noteText, IReadOnlyList<AIChatTurnDto> history, string message, CancellationToken ct = default)
     {
-        if (string.IsNullOrEmpty(_apiKey))
-            throw new InvalidOperationException("AI API anahtarı sunucuda yapılandırılmamış (AI__OpenAI__ApiKey).");
-
         var systemPrompt = NoteChatSystemPrompt
             .Replace("{TITLE}", string.IsNullOrWhiteSpace(title) ? "(başlıksız)" : title)
             .Replace("{TEXT}", string.IsNullOrWhiteSpace(noteText) ? "(içerik henüz yazılmamış)" : noteText);
@@ -88,21 +86,7 @@ public class AIService : IAIService
         messages.AddRange(history.Select(t => (object)new { role = t.Role, content = t.Content }));
         messages.Add(new { role = "user", content = message });
 
-        var request = new HttpRequestMessage(HttpMethod.Post, "https://api.openai.com/v1/chat/completions");
-        request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", _apiKey);
-        request.Content = JsonContent.Create(new { model = _chatModel, temperature = 0.7, messages });
-
-        var response = await _httpClient.SendAsync(request, ct);
-        if (!response.IsSuccessStatusCode)
-        {
-            var body = await response.Content.ReadAsStringAsync(ct);
-            _logger.LogError("OpenAI sohbet hatası {Status}: {Body}", (int)response.StatusCode, body);
-            // Sağlayıcının ham hata gövdesi istemciye gönderilmez.
-            throw new HttpRequestException($"AI servisi yanıt veremedi ({(int)response.StatusCode}).");
-        }
-
-        var json = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: ct);
-        return json.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString() ?? "";
+        return await SendChatCompletionAsync(_apiKey, _chatModel, messages, ct);
     }
 
     private const string NoteChatSystemPrompt = """
@@ -121,39 +105,52 @@ Sen yardımcı, Türkçe konuşan bir not asistanısın. Kullanıcının üzerin
 {TEXT}
 """;
 
-    private async Task<string> CallOpenAIAsync(string apiKey, string model, string systemPrompt, string userPrompt, CancellationToken ct)
+    private Task<string> CallOpenAIAsync(string apiKey, string model, string systemPrompt, string userPrompt, CancellationToken ct)
+        => SendChatCompletionAsync(apiKey, model, new List<object>
+        {
+            new { role = "system", content = systemPrompt },
+            new { role = "user", content = userPrompt }
+        }, ct);
+
+    /// <summary>
+    /// OpenAI chat completions çağrısı. Hata durumunda <see cref="AIServiceException"/> fırlatır
+    /// (API bunu 502/503 ProblemDetails yapar); sağlayıcının ham hata gövdesi yalnızca loglanır.
+    /// İstemci isteği iptal ederse <see cref="OperationCanceledException"/> olduğu gibi yükselir.
+    /// </summary>
+    private async Task<string> SendChatCompletionAsync(string apiKey, string model, List<object> messages, CancellationToken ct)
     {
         if (string.IsNullOrEmpty(apiKey))
-            return "AI API anahtarı yapılandırılmamış.";
+            throw AIServiceException.NotConfigured();
 
         try
         {
-            var requestBody = new
-            {
-                model,
-                messages = new[]
-                {
-                    new { role = "system", content = systemPrompt },
-                    new { role = "user", content = userPrompt }
-                },
-                temperature = 0.7
-            };
-
-            var request = new HttpRequestMessage(HttpMethod.Post, "https://api.openai.com/v1/chat/completions");
+            using var request = new HttpRequestMessage(HttpMethod.Post, "https://api.openai.com/v1/chat/completions");
             request.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", apiKey);
-            request.Content = JsonContent.Create(requestBody);
+            request.Content = JsonContent.Create(new { model, temperature = 0.7, messages });
 
-            var response = await _httpClient.SendAsync(request, ct);
-            response.EnsureSuccessStatusCode();
+            using var response = await _httpClient.SendAsync(request, ct);
+            if (!response.IsSuccessStatusCode)
+            {
+                var body = await response.Content.ReadAsStringAsync(ct);
+                _logger.LogError("OpenAI hatası {Status} (model {Model}): {Body}", (int)response.StatusCode, model, body);
+                throw AIServiceException.Unavailable();
+            }
 
-            var jsonResponse = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: ct);
-            return jsonResponse.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString()
-                   ?? "AI cevap üretemedi.";
+            var json = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: ct);
+            var content = json.GetProperty("choices")[0].GetProperty("message").GetProperty("content").GetString();
+            if (string.IsNullOrWhiteSpace(content))
+                throw AIServiceException.Unavailable();
+            return content;
         }
-        catch (Exception ex)
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            _logger.LogError(ex, "OpenAI API hatası");
-            return "AI servisiyle iletişim kurulurken hata oluştu.";
+            throw;
+        }
+        catch (Exception ex) when (ex is not AIServiceException)
+        {
+            // Ağ hatası, zaman aşımı, beklenmeyen yanıt biçimi.
+            _logger.LogError(ex, "OpenAI isteği başarısız (model {Model})", model);
+            throw AIServiceException.Unavailable(ex);
         }
     }
 }

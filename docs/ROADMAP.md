@@ -47,7 +47,7 @@ Kararlar ve gerekçeler: [MOBILE.md](MOBILE.md) (Expo + TypeScript, tek API, mon
 
 API hazırlığı (mobil yazılmadan önce):
 - [x] Tutarlı hata formatı (#46) — tüm uçlar RFC 7807 `ProblemDetails`
-- [ ] Türkçe doğrulama mesajları (DataAnnotations varsayılanları şu an İngilizce)
+- [x] Türkçe doğrulama mesajları — `errors` anahtarları camelCase; AI hataları 502/503 ProblemDetails
 - [ ] Liste uçlarında sayfalama
 - [ ] `updatedSince` ile değişiklik tabanlı senkronizasyon (çevrimdışı mod temeli)
 - [ ] OpenAPI şemasından TS tip üretimi (CI)

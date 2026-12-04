@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Chronic.Application.Common;
+using System.Text;
 using Chronic.Application.DTOs.AI;
 using Chronic.Application.Interfaces.AI;
 using Chronic.Application.Interfaces.Journals;
@@ -82,8 +83,9 @@ public class GetDailyRecapQueryHandler : IRequestHandler<GetDailyRecapQuery, Dai
         {
             summary = await _aiService.SummarizeNoteAsync(prompt.ToString(), ct);
         }
-        catch (Exception ex)
+        catch (AIServiceException ex)
         {
+            // Özet olmasa da günün sayıları dönsün; mesaj kullanıcıya gösterilebilir (iç ayrıntı içermez).
             summary = $"AI özeti alınamadı: {ex.Message}";
         }
 

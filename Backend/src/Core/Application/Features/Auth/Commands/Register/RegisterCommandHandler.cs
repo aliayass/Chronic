@@ -4,7 +4,7 @@ using MediatR;
 
 namespace Chronic.Application.Features.Auth.Commands.Register;
 
-public class RegisterCommandHandler : IRequestHandler<RegisterCommand, AuthResponseDto>
+public class RegisterCommandHandler : IRequestHandler<RegisterCommand, AuthResult>
 {
     private readonly IAuthService _authService;
 
@@ -13,6 +13,6 @@ public class RegisterCommandHandler : IRequestHandler<RegisterCommand, AuthRespo
         _authService = authService;
     }
 
-    public Task<AuthResponseDto> Handle(RegisterCommand request, CancellationToken cancellationToken)
-        => _authService.RegisterAsync(request.FirstName, request.LastName, request.Email, request.Password);
+    public Task<AuthResult> Handle(RegisterCommand request, CancellationToken cancellationToken)
+        => _authService.RegisterAsync(request.FirstName, request.LastName, request.Email, request.Password, request.Client, cancellationToken);
 }

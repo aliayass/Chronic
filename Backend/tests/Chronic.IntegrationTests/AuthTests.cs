@@ -29,7 +29,8 @@ public class AuthTests
         var body = await login.Content.ReadFromJsonAsync<JsonElement>(TestHelpers.Json);
         var accessToken = body.GetProperty("accessToken").GetString();
         Assert.False(string.IsNullOrWhiteSpace(accessToken));
-        Assert.False(string.IsNullOrWhiteSpace(body.GetProperty("refreshToken").GetString()));
+        // Web istemci: refresh token gövdede değil, httpOnly çerezde (bkz. SessionTests).
+        Assert.Equal(JsonValueKind.Null, body.GetProperty("refreshToken").ValueKind);
         Assert.Equal(email, body.GetProperty("email").GetString());
 
         // Token korumalı bir uçta gerçekten çalışıyor mu?
@@ -123,5 +124,9 @@ public class AuthTests
             password = TestHelpers.ValidPassword
         });
         Assert.Equal(HttpStatusCode.TooManyRequests, register.StatusCode);
+
+        // Oturum uçları ayrı "session" politikasındadır: refresh "auth" kotasından sayılmaz.
+        var refresh = await client.PostAsync("/api/auth/refresh", null);
+        Assert.Equal(HttpStatusCode.Unauthorized, refresh.StatusCode);
     }
 }

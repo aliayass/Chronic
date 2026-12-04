@@ -33,6 +33,7 @@ Backend projesi 4 ana katmandan oluşur:
 Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablolar ve görevleri:
 
 - **Users (Identity):** Kullanıcı bilgileri ve şifreler.
+- **RefreshTokens:** Oturumlar. Ham refresh token değil yalnızca SHA-256 özeti (`TokenHash`, benzersiz), rotation zinciri (`FamilyId`), istemci tipi (`web`/`mobile`), `ExpiresAt`, iptal bilgisi (`RevokedAt`, `RevokedReason`, `ReplacedByTokenHash`) ve `UserAgent`. Kullanıcı silinince cascade silinir.
 - **Projects:** Kullanıcının yürüttüğü projeler.
 - **TaskItems:** Projelere bağlı görevler (1 Proje -> N Görev).
 - **Notes:** Hiyerarşik teknik notlar (Parent/Child desteği ile).
@@ -45,7 +46,24 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 
 ## 4. Kimlik Doğrulama ve Güvenlik
 
-- **JWT (JSON Web Token):** Kullanıcı girişi sonrası backend tarafından bir `AccessToken` üretilir.
+- **Token modeli:** Kısa ömürlü **access token** (JWT, `Jwt:ExpiresInMinutes`, varsayılan 15 dk) + uzun ömürlü, döndürülen (rotating) **refresh token** (64 rastgele bayt, base64url; `Jwt:RefreshTokenDays`, varsayılan 30 gün). API hem web (Next.js) hem mobil (Expo/React Native) istemciye hizmet eder.
+- **İstemci tipi:** `X-Client: mobile` başlığı (büyük/küçük harf duyarsız) → **mobil**; diğer her şey → **web**.
+
+  | | Web | Mobil (`X-Client: mobile`) |
+  | :--- | :--- | :--- |
+  | Refresh token nerede? | `chronic_rt` çerezi — `HttpOnly`, `SameSite=Strict`, `Path=/api/auth`, `Max-Age` = refresh ömrü, `Secure` = `Auth:RefreshCookie:Secure` (varsayılan `true`, Development'ta `false`) | JSON gövdesinde `refreshToken` (cihazda SecureStore vb. ile saklanmalı) |
+  | Yanıttaki `refreshToken` | `null` | token değeri |
+  | refresh/logout'ta token kaynağı | çerez (gövde opsiyonel) | gövde: `{ "refreshToken": "..." }` |
+
+- **Yanıt şekli** (login/register/refresh): `{ accessToken, accessTokenExpiresAt (ISO-8601 UTC, JWT exp), refreshToken | null, email, fullName }`.
+- **Uçlar** (`/api/auth/...`):
+  - `POST register` (201), `POST login` (200): oturum açar; hata davranışı aynı (genel "E-posta veya şifre hatalı." mesajı, hesap kilidi, mevcut e-postada 400).
+  - `POST refresh`: token kaynağı gövdedeki `refreshToken` doluysa o, değilse `chronic_rt` çerezi. Geçerliyse token döndürülür (eskisi iptal, aynı ailede yenisi) → 200. Eksik/bilinmeyen/süresi dolmuş/iptal edilmiş token, kilitli veya silinmiş kullanıcı → 401 `{ "error": "Oturum süresi doldu. Lütfen tekrar giriş yapın." }` (web'de çerez silinir).
+  - `POST logout` (anonim erişilebilir): aynı token kaynakları; token bulunursa iptal edilir, çerez her durumda silinir → 204.
+  - `GET me` (`[Authorize]`): `{ email, fullName }`.
+- **Rotation ve yeniden kullanım tespiti:** Her refresh'te eski token `rotated` olarak iptal edilir. Döndürülmüş bir token `Jwt:RefreshReuseGraceSeconds` (varsayılan 30 sn) içinde tekrar gelirse (mobilde kaybolan yanıt sonrası yeniden deneme, web'de yarışan sekmeler) aynı ailede yeni token verilir — aile bu arada çıkış/şifre sıfırlama/yeniden kullanım tespitiyle kapatılmadıysa. Pencere dışında ya da başka sebeple iptal edilmiş bir token gelirse ailenin tüm aktif token'ları `reuse-detected` ile iptal edilir ve 401 döner.
+- **Şifre sıfırlama** kullanıcının tüm aktif refresh token'larını (`password-reset`) iptal eder; tüm cihazlarda yeniden giriş gerekir.
+- **Rate limiting:** register/login/forgot/reset `auth` politikası (IP başına 10/dk); refresh/logout/me `session` politikası (IP başına 60/dk) — refresh `auth` kotasını tüketmez.
 - **AuthContext (Frontend):** Giriş yapan kullanıcının durumu frontend tarafında bir Context provider ile tüm uygulamaya dağıtılır.
 - **Validation:** 
   - *Frontend:* E-posta formatı, şifre uzunluğu ve zorunlu alanlar `useEffect` ve state bazlı doğrulanır.
@@ -58,7 +76,7 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 
 | Modül | Açıklama |
 | :--- | :--- |
-| `/api/Auth` | Giriş (Login), Kayıt (Register) ve Token işlemleri. |
+| `/api/Auth` | Kayıt, giriş, `refresh`, `logout`, `me`, şifre sıfırlama (bkz. bölüm 4). |
 | `/api/Dashboard` | İstatistikler ve genel bakış verileri. |
 | `/api/Projects` | Proje CRUD işlemleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |

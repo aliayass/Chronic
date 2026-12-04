@@ -18,6 +18,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Tag> Tags => Set<Tag>();
     public DbSet<DictionaryTerm> DictionaryTerms => Set<DictionaryTerm>();
     public DbSet<BlogPost> BlogPosts => Set<BlogPost>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -37,6 +38,27 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 .IsUnique()
                 .HasFilter("\"IsDeleted\" = false");
             b.HasIndex(p => new { p.IsPublished, p.PublishedAt });
+        });
+
+        builder.Entity<RefreshToken>(b =>
+        {
+            b.ToTable("RefreshTokens");
+            b.HasKey(t => t.Id);
+            b.Property(t => t.UserId).IsRequired();
+            b.Property(t => t.TokenHash).IsRequired().HasMaxLength(64);
+            b.Property(t => t.ReplacedByTokenHash).HasMaxLength(64);
+            b.Property(t => t.ClientType).IsRequired().HasMaxLength(16);
+            b.Property(t => t.RevokedReason).HasMaxLength(32);
+            b.Property(t => t.UserAgent).HasMaxLength(512);
+
+            b.HasIndex(t => t.TokenHash).IsUnique();
+            b.HasIndex(t => t.FamilyId);
+
+            // Kullanıcı silinince oturumları da silinir.
+            b.HasOne(t => t.User)
+                .WithMany()
+                .HasForeignKey(t => t.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

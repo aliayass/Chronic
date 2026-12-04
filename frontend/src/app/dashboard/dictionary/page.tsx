@@ -108,7 +108,7 @@ export default function DictionaryPage() {
   const handleDelete = async (t: DictionaryTerm) => {
     const ok = await confirm({
       title: 'Terimi Sil',
-      description: `"${t.term}" sözlüğünden silinsin mi?`,
+      description: `"${t.term}" terimi sözlükten silinsin mi?`,
       confirmLabel: 'Evet, Sil',
     });
     if (!ok) return;

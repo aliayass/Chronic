@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import type { JSONContent } from '@tiptap/react';
 import { toast } from 'sonner';
+import axios from 'axios';
 import { Loader2, Check } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
@@ -52,20 +53,15 @@ export default function NoteEditPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await api.get('/notes');
-        const found = (res.data as Note[]).find(n => n.id === id);
-        if (!found) {
-          toast.error('Not bulunamadı.');
-          router.push('/dashboard/notes');
-          return;
-        }
+        const res = await api.get<Note>(`/notes/${id}`);
+        const found = res.data;
         if (!cancelled) {
           setNote(found);
           setIsPinned(found.isPinned);
         }
-      } catch {
+      } catch (err) {
         if (!cancelled) {
-          toast.error('Not yüklenemedi.');
+          toast.error(axios.isAxiosError(err) && err.response?.status === 404 ? 'Not bulunamadı.' : 'Not yüklenemedi.');
           router.push('/dashboard/notes');
         }
       } finally {

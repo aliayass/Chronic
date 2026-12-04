@@ -2,12 +2,13 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookA, Plus, Loader2, X, Search, Tag } from 'lucide-react';
+import { BookA, Plus, Loader2, X, Search, Tag, Trash2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import api from '@/lib/api';
 import { toast } from 'sonner';
 import { useSearch } from '@/context/SearchContext';
+import { useConfirm } from '@/components/ui/confirm-dialog';
 
 interface DictionaryTerm {
   id: string;
@@ -15,6 +16,8 @@ interface DictionaryTerm {
   definition: string;
   category: string;
   createdAt: string;
+  /** Sahipsiz ortak terim: herkes görür, kimse değiştiremez/silemez. */
+  isShared: boolean;
 }
 
 const ALL = 'Tümü';
@@ -28,6 +31,7 @@ export default function DictionaryPage() {
   const [localQuery, setLocalQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>(ALL);
   const { searchQuery } = useSearch();
+  const confirm = useConfirm();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [newTerm, setNewTerm] = useState('');
@@ -98,6 +102,22 @@ export default function DictionaryPage() {
       toast.error('Terim eklenemedi.');
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleDelete = async (t: DictionaryTerm) => {
+    const ok = await confirm({
+      title: 'Terimi Sil',
+      description: `"${t.term}" sözlüğünden silinsin mi?`,
+      confirmLabel: 'Evet, Sil',
+    });
+    if (!ok) return;
+    try {
+      await api.delete(`/dictionary/${t.id}`);
+      setTerms(prev => prev.filter(x => x.id !== t.id));
+      toast.success('Terim silindi.');
+    } catch {
+      toast.error('Terim silinemedi.');
     }
   };
 
@@ -182,12 +202,31 @@ export default function DictionaryPage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {items.map(t => (
-                  <div key={t.id} className="glass border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-all">
+                  <div key={t.id} className="group glass border border-white/5 rounded-2xl p-5 hover:border-white/10 transition-all">
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <h3 className="font-bold leading-tight break-words">{t.term}</h3>
-                      <span className="flex items-center gap-1 text-[11px] text-muted-foreground bg-white/5 px-2 py-0.5 rounded-md shrink-0">
-                        <Tag className="w-3 h-3" /> {categoryOf(t)}
-                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {t.isShared && (
+                          <span
+                            title="Ortak terim: herkes görür, düzenlenemez."
+                            className="flex items-center gap-1 text-[11px] text-accent bg-accent/10 px-2 py-0.5 rounded-md"
+                          >
+                            <Users className="w-3 h-3" /> Ortak
+                          </span>
+                        )}
+                        <span className="flex items-center gap-1 text-[11px] text-muted-foreground bg-white/5 px-2 py-0.5 rounded-md">
+                          <Tag className="w-3 h-3" /> {categoryOf(t)}
+                        </span>
+                        {!t.isShared && (
+                          <button
+                            onClick={() => handleDelete(t)}
+                            aria-label={`${t.term} terimini sil`}
+                            className="p-1 rounded-md text-muted-foreground opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">{t.definition}</p>
                   </div>

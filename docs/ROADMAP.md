@@ -34,7 +34,7 @@ Karar: Chronic **kişisel bir mühendislik çalışma defteri**dir — teknik no
 - [x] **Blog kaldırıldı** — herkese açık çok yazarlı blog, kişisel defter amacından sapıyordu (moderasyon/spam/hukuki sorumluluk, not editörünün kopyası, mobil için ek yük). Mevcut yazılar yazarlarının notlarına `Blog` kategorisiyle taşındı (migration `RemoveBlogAndTags`). Paylaşım ihtiyacı aşağıdaki "notu paylaş" ile karşılanır.
 - [x] Kullanılmayan `Tags` tablosu, çalışmayan SignalR hub'ı ve sahte bildirim zili kaldırıldı; kullanılmayan paketler (`react-syntax-highlighter`, `@dnd-kit/sortable`, `@dnd-kit/utilities`) çıkarıldı.
 - [x] Ana sayfa dürüstleştirildi — sahte kullanıcı sayısı/puan, fiyatlandırma planları, olmayan özellikler ve ölü linkler kaldırıldı; gizlilik sayfası eklendi.
-- [ ] **Projesiz görevler** ("Gelen kutusu") — görev oluşturmak için proje zorunlu olmamalı.
+- [x] **Projesiz görevler** ("Gelen kutusu") — `TaskItem.UserId` ile doğrudan sahiplik, `ProjectId` opsiyonel; `PATCH /api/tasks/{id}/project` ile taşıma; Kanban'da proje filtresi.
 - [ ] **Hesap ayarları** — ad/soyad, şifre değiştirme, verilerimi indir (JSON), hesabı ve tüm verileri sil; kayıttan sonra otomatik giriş.
 - [ ] **Global arama** — notlar, görevler, günlük, projeler, sözlükte tek uçtan arama (Ctrl+K); `GET /api/notes/{id}`.
 - [ ] **Notu paylaş** — tek not için salt okunur, iptal edilebilir herkese açık link.

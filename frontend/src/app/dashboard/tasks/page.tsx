@@ -22,7 +22,8 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
+import { filterTasksByProject, INBOX_LABEL, projectFilterOptions, type TaskProjectFilter } from '@/lib/tasks';
 import { format, isPast, isToday } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { toast } from 'sonner';
@@ -38,7 +39,7 @@ interface Task {
   status: TaskStatus;
   priority: TaskPriority;
   dueDate: string | null;
-  projectId: string;
+  projectId: string | null;
   projectName: string | null;
   createdAt: string;
 }
@@ -60,7 +61,12 @@ const PRIORITY_CONFIG: Record<TaskPriority, { label: string; cls: string; dot: s
   High: { label: 'Yüksek', cls: 'text-destructive border-destructive/40', dot: 'bg-destructive' },
 };
 
-function TaskCard({ task, onDelete }: { task: Task; onDelete: (id: string) => void }) {
+function TaskCard({ task, projects, onDelete, onMove }: {
+  task: Task;
+  projects: Project[];
+  onDelete: (id: string) => void;
+  onMove: (id: string, projectId: string | null) => void;
+}) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: task.id });
   const pc = PRIORITY_CONFIG[task.priority] ?? PRIORITY_CONFIG.Medium;
   const dueDateObj = task.dueDate ? new Date(task.dueDate) : null;
@@ -94,11 +100,20 @@ function TaskCard({ task, onDelete }: { task: Task; onDelete: (id: string) => vo
           <span className={cn("w-1.5 h-1.5 rounded-full", pc.dot)} />
           {pc.label}
         </span>
-        {task.projectName && (
-          <span className="text-xs text-muted-foreground bg-white/5 px-2 py-0.5 rounded-md truncate max-w-[120px]">
-            {task.projectName}
-          </span>
-        )}
+        {/* Proje rozeti = taşıma menüsü; sürüklemeyi tetiklemesin diye pointer olayları durdurulur. */}
+        <select
+          aria-label="Görevin projesi"
+          value={task.projectId ?? ''}
+          onPointerDown={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+          onChange={(e) => onMove(task.id, e.target.value || null)}
+          className="text-xs text-muted-foreground bg-white/5 hover:bg-white/10 px-2 py-0.5 rounded-md max-w-[140px] truncate outline-none cursor-pointer border-0"
+        >
+          <option value="">{INBOX_LABEL}</option>
+          {projects.map(p => (
+            <option key={p.id} value={p.id}>{p.name}</option>
+          ))}
+        </select>
       </div>
 
       {dueDateObj && (
@@ -115,12 +130,16 @@ function TaskCard({ task, onDelete }: { task: Task; onDelete: (id: string) => vo
 function KanbanColumn({
   column,
   tasks,
+  projects,
   onDelete,
+  onMove,
   onAddTask,
 }: {
   column: typeof COLUMNS[0];
   tasks: Task[];
+  projects: Project[];
   onDelete: (id: string) => void;
+  onMove: (id: string, projectId: string | null) => void;
   onAddTask: (status: TaskStatus) => void;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: column.id });
@@ -156,7 +175,7 @@ function KanbanColumn({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
             >
-              <TaskCard task={task} onDelete={onDelete} />
+              <TaskCard task={task} projects={projects} onDelete={onDelete} onMove={onMove} />
             </motion.div>
           ))}
         </AnimatePresence>
@@ -181,6 +200,7 @@ export default function TasksPage() {
   const [newTitle, setNewTitle] = useState('');
   const [newPriority, setNewPriority] = useState<TaskPriority>('Medium');
   const [newProjectId, setNewProjectId] = useState('');
+  const [projectFilter, setProjectFilter] = useState<TaskProjectFilter>('all');
   const [newDueDate, setNewDueDate] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -231,13 +251,13 @@ export default function TasksPage() {
   const handleCreateTask = async (e: React.FormEvent) => {
     e.preventDefault();
     const title = newTitle.trim();
-    if (!title || !newProjectId) return;
+    if (!title) return;
     setIsSubmitting(true);
     try {
       const res = await api.post('/tasks', {
         title,
         description: '',
-        projectId: newProjectId,
+        projectId: newProjectId || null,
         priority: newPriority,
         dueDate: newDueDate || null,
       });
@@ -280,7 +300,21 @@ export default function TasksPage() {
     setIsModalOpen(true);
   };
 
-  const columnTasks = (status: TaskStatus) => tasks.filter(t => t.status === status);
+  const handleMove = async (taskId: string, projectId: string | null) => {
+    const previous = tasks;
+    const projectName = projects.find(p => p.id === projectId)?.name ?? null;
+    setTasks(prev => prev.map(t => t.id === taskId ? { ...t, projectId, projectName } : t));
+    try {
+      await api.patch(`/tasks/${taskId}/project`, { projectId });
+    } catch (err) {
+      setTasks(previous);
+      toast.error(getApiErrorMessage(err, 'Görev taşınamadı.'));
+    }
+  };
+
+  const visibleTasks = filterTasksByProject(tasks, projectFilter);
+  const filterOptions = projectFilterOptions(tasks, projects);
+  const columnTasks = (status: TaskStatus) => visibleTasks.filter(t => t.status === status);
 
   const done = tasks.filter(t => t.status === 'Done').length;
   const total = tasks.length;
@@ -311,6 +345,25 @@ export default function TasksPage() {
         </Button>
       </div>
 
+      {filterOptions.length > 2 && (
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Projeye göre filtrele">
+          {filterOptions.map(opt => (
+            <button
+              key={opt.value}
+              onClick={() => setProjectFilter(opt.value)}
+              className={cn(
+                "text-xs px-3 py-1.5 rounded-lg border transition-colors",
+                projectFilter === opt.value
+                  ? "bg-primary/15 border-primary/40 text-foreground"
+                  : "bg-white/5 border-white/10 text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {opt.label} ({opt.count})
+            </button>
+          ))}
+        </div>
+      )}
+
       <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
         <div className="flex flex-col sm:flex-row gap-4 sm:overflow-x-auto pb-4">
           {COLUMNS.map(col => (
@@ -318,7 +371,9 @@ export default function TasksPage() {
               key={col.id}
               column={col}
               tasks={columnTasks(col.id)}
+              projects={projects}
               onDelete={handleDelete}
+              onMove={handleMove}
               onAddTask={openModal}
             />
           ))}
@@ -400,14 +455,13 @@ export default function TasksPage() {
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium text-muted-foreground">Proje *</label>
+                  <label className="text-sm font-medium text-muted-foreground">Proje</label>
                   <select
-                    required
                     value={newProjectId}
                     onChange={e => setNewProjectId(e.target.value)}
                     className="mt-1.5 w-full bg-black/40 border border-white/10 rounded-xl px-3 py-3 outline-none focus:border-primary transition-colors text-sm"
                   >
-                    <option value="">Proje seçin...</option>
+                    <option value="">{INBOX_LABEL} (projesiz)</option>
                     {projects.map(p => (
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
@@ -416,7 +470,7 @@ export default function TasksPage() {
 
                 <Button
                   type="submit"
-                  disabled={isSubmitting || !newTitle.trim() || !newProjectId}
+                  disabled={isSubmitting || !newTitle.trim()}
                   className="w-full h-12 rounded-xl bg-primary hover:bg-primary-dark mt-2"
                 >
                   {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Görevi Ekle'}

@@ -31,18 +31,16 @@ public class DashboardRepository : IDashboardRepository
             .Select(g => new { Date = g.Key, Count = g.Count() })
             .ToListAsync(ct);
 
-        // Görevler: projeye bağlı kullanıcı görevleri, oluşturulma tarihi
+        // Görevler (Gelen kutusu dahil), oluşturulma tarihi. Silinmiş projenin görevleri sayılmaz.
         var tasksCreatedByDay = await _context.Tasks
-            .Include(t => t.Project)
-            .Where(t => t.Project.UserId == userId && !t.IsDeleted && !t.Project.IsDeleted && t.CreatedAt.Date >= startDate)
+            .Where(t => t.UserId == userId && !t.IsDeleted && (t.ProjectId == null || !t.Project!.IsDeleted) && t.CreatedAt.Date >= startDate)
             .GroupBy(t => t.CreatedAt.Date)
             .Select(g => new { Date = g.Key, Count = g.Count() })
             .ToListAsync(ct);
 
         // Tamamlanan görevler: UpdatedAt bazlı (toggle tarihi)
         var tasksCompletedByDay = await _context.Tasks
-            .Include(t => t.Project)
-            .Where(t => t.Project.UserId == userId && !t.IsDeleted && !t.Project.IsDeleted
+            .Where(t => t.UserId == userId && !t.IsDeleted && (t.ProjectId == null || !t.Project!.IsDeleted)
                         && t.Status == "Done" && t.UpdatedAt.HasValue && t.UpdatedAt.Value.Date >= startDate)
             .GroupBy(t => t.UpdatedAt!.Value.Date)
             .Select(g => new { Date = g.Key, Count = g.Count() })

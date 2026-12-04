@@ -27,7 +27,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasOne(t => t.Project)
             .WithMany(p => p.Tasks)
             .HasForeignKey(t => t.ProjectId)
+            .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<TaskItem>().HasIndex(t => t.UserId);
 
         // Kullanıcı başına sözlük: liste sorgusu UserId'ye göre filtreler (null = ortak terim).
         builder.Entity<DictionaryTerm>().HasIndex(t => t.UserId);

@@ -35,7 +35,7 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 - **Users (Identity):** Kullanıcı bilgileri ve şifreler.
 - **RefreshTokens:** Oturumlar. Ham refresh token değil yalnızca SHA-256 özeti (`TokenHash`, benzersiz), rotation zinciri (`FamilyId`), istemci tipi (`web`/`mobile`), `ExpiresAt`, iptal bilgisi (`RevokedAt`, `RevokedReason`, `ReplacedByTokenHash`) ve `UserAgent`. Kullanıcı silinince cascade silinir.
 - **Projects:** Kullanıcının yürüttüğü projeler.
-- **TaskItems:** Projelere bağlı görevler (1 Proje -> N Görev).
+- **TaskItems:** Görevler. Sahibi `UserId`; `ProjectId` opsiyonel — boşsa görev **Gelen kutusu**ndadır. Silinmiş (soft delete) projenin görevleri listelerde görünmez. Görev `PATCH /api/tasks/{id}/project` (`{ "projectId": "<guid>" | null }`) ile projeler ve Gelen kutusu arasında taşınır.
 - **Notes:** Teknik notlar (TipTap JSON içerik, kategori, virgülle ayrılmış etiketler, sabitleme). Etiketler ayrı tablo değil, not üzerinde metin alanıdır.
 - **Journals:** Günlük teknik ve kişisel kayıtlar.
 - **DictionaryTerms:** Kullanıcı başına teknik terimler sözlüğü (`UserId`). `UserId` boş olan eski kayıtlar herkese salt okunur **ortak** terimdir.

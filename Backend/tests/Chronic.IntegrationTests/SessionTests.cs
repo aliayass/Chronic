@@ -87,7 +87,7 @@ public class SessionTests
     private static async Task AssertSessionExpiredAsync(HttpResponseMessage response)
     {
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
-        Assert.Equal(SessionExpiredMessage, await TestHelpers.ReadStringAsync(response, "error"));
+        Assert.Equal(SessionExpiredMessage, await TestHelpers.ReadStringAsync(response, "detail"));
     }
 
     /// <summary>Kayıt + mobil giriş; mobil refresh token'ı döner (2 auth isteği).</summary>

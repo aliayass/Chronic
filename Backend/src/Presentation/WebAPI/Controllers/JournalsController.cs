@@ -8,6 +8,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Chronic.WebAPI.Middleware;
 
 namespace Chronic.WebAPI.Controllers;
 
@@ -63,7 +64,7 @@ public class JournalsController : ControllerBase
             var result = await _mediator.Send(new UpdateJournalCommand(id, dto.Title, dto.Content, dto.Mood, GetUserId(), dto.Tags ?? ""));
             return Ok(result);
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 
     /// <summary>Günlük girdisini sil</summary>

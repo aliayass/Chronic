@@ -17,7 +17,7 @@ export function httpError(status: number, config?: InternalAxiosRequestConfig) {
   const response = {
     status,
     statusText: String(status),
-    data: { error: 'Oturum süresi doldu. Lütfen tekrar giriş yapın.' },
+    data: { status, title: 'Yetkisiz', detail: 'Oturum süresi doldu. Lütfen tekrar giriş yapın.', traceId: 't' },
     headers: {},
     config: config ?? { headers: new AxiosHeaders() },
   } as AxiosResponse;

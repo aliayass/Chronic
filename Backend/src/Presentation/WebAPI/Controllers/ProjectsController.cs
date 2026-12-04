@@ -6,6 +6,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Chronic.WebAPI.Middleware;
 
 namespace Chronic.WebAPI.Controllers;
 
@@ -37,7 +38,7 @@ public class ProjectsController : ControllerBase
             var result = await _mediator.Send(new UpdateProjectCommand(id, dto.Name, dto.Description, GetUserId()));
             return Ok(result);
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 
     [HttpDelete("{id:guid}")]
@@ -48,6 +49,6 @@ public class ProjectsController : ControllerBase
             await _mediator.Send(new Chronic.Application.Features.Projects.Commands.Delete.DeleteProjectCommand(id, GetUserId()));
             return NoContent();
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 }

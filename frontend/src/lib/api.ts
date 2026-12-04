@@ -7,6 +7,7 @@ import {
   isAccessTokenExpiring,
   refreshSession,
 } from './session';
+import { problemMessage } from './problem';
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
@@ -71,8 +72,8 @@ export default api;
 
 /** Extracts the backend's error message (`message` or `error`) from a failed request. */
 export function getApiErrorMessage(err: unknown, fallback: string): string {
-  if (axios.isAxiosError<{ message?: string; error?: string }>(err)) {
-    return err.response?.data?.message || err.response?.data?.error || fallback;
+  if (axios.isAxiosError(err)) {
+    return problemMessage(err.response?.data) ?? fallback;
   }
   return fallback;
 }

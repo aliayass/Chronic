@@ -1,6 +1,7 @@
 import axios from 'axios';
 import type { JSONContent } from '@tiptap/react';
 import api from './api';
+import { problemMessage } from './problem';
 
 export type ProposalAction = 'replace' | 'insert';
 
@@ -93,7 +94,7 @@ export async function chatWithNoteContext({
       throw new DOMException('İstek iptal edildi', 'AbortError');
     }
     if (axios.isAxiosError(err)) {
-      const serverMsg = (err.response?.data as { message?: string } | undefined)?.message;
+      const serverMsg = problemMessage(err.response?.data);
       throw new Error(serverMsg || `AI isteği başarısız (${err.response?.status ?? 'ağ hatası'})`);
     }
     throw err;

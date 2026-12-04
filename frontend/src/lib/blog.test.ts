@@ -169,9 +169,10 @@ describe('tagList', () => {
 });
 
 describe('apiErrorMessage', () => {
-  it('prefers response.data.message, then title, then the fallback', () => {
-    expect(apiErrorMessage({ response: { data: { message: 'm', title: 't' } } }, 'f')).toBe('m');
-    expect(apiErrorMessage({ response: { data: { title: 't' } } }, 'f')).toBe('t');
+  it('reads ProblemDetails detail, ignores the generic title, then falls back', () => {
+    expect(apiErrorMessage({ response: { data: { title: 'Bulunamadı', detail: 'Yazı yok.' } } }, 'f')).toBe('Yazı yok.');
+    expect(apiErrorMessage({ response: { data: { title: 'Bulunamadı' } } }, 'f')).toBe('f');
+    expect(apiErrorMessage({ response: { data: { message: 'm' } } }, 'f')).toBe('m');
     expect(apiErrorMessage({ response: { data: {} } }, 'f')).toBe('f');
   });
 

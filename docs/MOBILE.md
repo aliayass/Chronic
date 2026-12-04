@@ -26,7 +26,7 @@ Chronic yalnızca web değil, ileride iOS/Android uygulaması olarak da sunulaca
 
 ROADMAP Faz 4'te takip edilir; kısaca:
 
-1. **Tutarlı hata formatı** — Şu an üç farklı biçim var: controller'larda `{ error }`, `ExceptionMiddleware`'de `{ statusCode, message, detail }`, model doğrulamasında ASP.NET `ProblemDetails`. Hepsi RFC 7807 `ProblemDetails`'e (`title`, `status`, `detail`, `errors`) birleştirilecek; web istemcisindeki `getApiErrorMessage` buna göre güncellenecek.
+1. ~~**Tutarlı hata formatı**~~ — tamamlandı: tüm uçlar RFC 7807 `ProblemDetails` döner (bkz. DOCUMENTATION.md "Hata yanıtları"); web `lib/problem.ts` ile okur.
 2. **Sayfalama** — Liste uçları (notlar, görevler, günlükler, blog) tüm kayıtları döndürüyor. Mobil veri tüketimi için `?page=&pageSize=` (veya cursor) + toplam sayı.
 3. **Değişiklik tabanlı senkronizasyon** — `?updatedSince=<ISO>` ile yalnızca değişenleri çekme; silmeler için soft-delete ya da tombstone. Çevrimdışı mod bunun üzerine kurulur.
 4. **OpenAPI'den tip üretimi** — CI'da `swagger.json` üretilip `openapi-typescript` ile `packages/shared`'a tip çıkarılır.

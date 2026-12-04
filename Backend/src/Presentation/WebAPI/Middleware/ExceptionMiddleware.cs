@@ -1,8 +1,12 @@
-using System.Net;
-using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Chronic.WebAPI.Middleware;
 
+/// <summary>
+/// Yakalanmamış istisnaları RFC 7807 <see cref="ProblemDetails"/> (<c>application/problem+json</c>)
+/// olarak döner. Web ve mobil istemciler tüm hatalarda aynı biçime güvenir:
+/// <c>{ type, title, status, detail, instance, traceId }</c>.
+/// </summary>
 public class ExceptionMiddleware
 {
     private readonly RequestDelegate _next;
@@ -31,33 +35,46 @@ public class ExceptionMiddleware
 
     private Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        context.Response.ContentType = "application/json";
-
-        var statusCode = exception switch
+        var status = exception switch
         {
-            KeyNotFoundException => (int)HttpStatusCode.NotFound,
-            UnauthorizedAccessException => (int)HttpStatusCode.Unauthorized,
+            KeyNotFoundException => StatusCodes.Status404NotFound,
+            UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
             // Uygulama iş kuralı hataları 400; EF Core/altyapı kaynaklı InvalidOperationException'lar 500.
             InvalidOperationException when exception.Source?.StartsWith("Microsoft.") != true
-                && exception.Source?.StartsWith("Npgsql") != true => (int)HttpStatusCode.BadRequest,
-            _ => (int)HttpStatusCode.InternalServerError
+                && exception.Source?.StartsWith("Npgsql") != true => StatusCodes.Status400BadRequest,
+            _ => StatusCodes.Status500InternalServerError
         };
-
-        context.Response.StatusCode = statusCode;
 
         // 500 hatalarında iç ayrıntılar (DB, stack, bağlantı bilgisi) istemciye sızmasın.
         // Ayrıntılar yalnızca loglarda ve Development ortamında görünür.
-        var isServerError = statusCode == (int)HttpStatusCode.InternalServerError;
-        var response = new
+        var isServerError = status == StatusCodes.Status500InternalServerError;
+        var problem = new ProblemDetails
         {
-            statusCode,
-            message = isServerError && !_env.IsDevelopment()
-                ? "Beklenmeyen bir hata oluştu."
-                : exception.Message,
-            detail = _env.IsDevelopment() ? exception.InnerException?.Message : null
+            Status = status,
+            Title = ProblemTitles.For(status),
+            Detail = isServerError && !_env.IsDevelopment() ? "Beklenmeyen bir hata oluştu." : exception.Message,
+            Instance = context.Request.Path
         };
+        problem.Extensions["traceId"] = context.TraceIdentifier;
+        if (_env.IsDevelopment() && exception.InnerException is not null)
+            problem.Extensions["innerError"] = exception.InnerException.Message;
 
-        var options = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
-        return context.Response.WriteAsync(JsonSerializer.Serialize(response, options));
+        context.Response.StatusCode = status;
+        return context.Response.WriteAsJsonAsync(problem, options: null, contentType: "application/problem+json");
     }
+}
+
+/// <summary>Hata başlıkları: istemciler <c>detail</c>'i gösterir, <c>title</c> genel sınıftır.</summary>
+public static class ProblemTitles
+{
+    public static string For(int status) => status switch
+    {
+        StatusCodes.Status400BadRequest => "Geçersiz istek",
+        StatusCodes.Status401Unauthorized => "Yetkisiz",
+        StatusCodes.Status403Forbidden => "Erişim engellendi",
+        StatusCodes.Status404NotFound => "Bulunamadı",
+        StatusCodes.Status409Conflict => "Çakışma",
+        StatusCodes.Status429TooManyRequests => "Çok fazla istek",
+        _ => "Sunucu hatası"
+    };
 }

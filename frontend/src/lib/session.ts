@@ -95,6 +95,13 @@ export function setSession(dto: AuthResponse): void {
   notify();
 }
 
+/** Updates the signed-in user's display data (e.g. after a profile change) without touching the token. */
+export function updateSessionUser(user: SessionUser): void {
+  if (snapshot.status !== 'authenticated') return;
+  snapshot = { status: 'authenticated', user };
+  notify();
+}
+
 export function clearSession(): void {
   epoch += 1;
   accessToken = null;

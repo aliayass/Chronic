@@ -70,7 +70,7 @@ export default function LoginPage() {
           <p className="text-muted-foreground">Chronic&apos;e geri dön.</p>
         </div>
 
-        <form onSubmit={handleLogin} className="glass p-5 sm:p-8 rounded-[2rem] border-white/5 space-y-6 shadow-2xl">
+        <form method="post" onSubmit={handleLogin} className="glass p-5 sm:p-8 rounded-[2rem] border-white/5 space-y-6 shadow-2xl">
           {error && (
             <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl text-destructive text-sm text-center">
               {error}

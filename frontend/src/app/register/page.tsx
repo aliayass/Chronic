@@ -6,7 +6,9 @@ import { motion } from 'framer-motion';
 import { Lock, Mail, User, ArrowRight, Loader2, Cpu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import api, { getApiErrorMessage } from '@/lib/api';
-import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
+import { passwordProblems, validateName } from '@/lib/account';
+import type { AuthResponse } from '@/lib/session';
 
 export default function RegisterPage() {
   const [formData, setFormData] = useState({
@@ -17,15 +19,12 @@ export default function RegisterPage() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const router = useRouter();
+  const { login } = useAuth();
 
   const validateForm = () => {
-    if (formData.firstName.trim().length < 2) {
-      setError('Adınız en az 2 karakter olmalıdır.');
-      return false;
-    }
-    if (formData.lastName.trim().length < 2) {
-      setError('Soyadınız en az 2 karakter olmalıdır.');
+    const nameError = validateName(formData.firstName, 'Ad') ?? validateName(formData.lastName, 'Soyad');
+    if (nameError) {
+      setError(nameError);
       return false;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -33,8 +32,9 @@ export default function RegisterPage() {
       setError('Lütfen geçerli bir e-posta adresi giriniz.');
       return false;
     }
-    if (formData.password.length < 6) {
-      setError('Şifreniz en az 6 karakter olmalıdır.');
+    const problems = passwordProblems(formData.password);
+    if (problems.length > 0) {
+      setError(`Şifre: ${problems.join(' ')}`);
       return false;
     }
     return true;
@@ -51,8 +51,13 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      await api.post('/auth/register', formData);
-      router.push('/login?registered=true');
+      // Kayıt oturum da açar: doğrudan panele geçilir.
+      const response = await api.post<AuthResponse>('/auth/register', {
+        ...formData,
+        firstName: formData.firstName.trim(),
+        lastName: formData.lastName.trim(),
+      });
+      login(response.data);
     } catch (err) {
       setError(getApiErrorMessage(err, 'Kayıt işlemi başarısız oldu.'));
     } finally {
@@ -85,7 +90,7 @@ export default function RegisterPage() {
           <p className="text-muted-foreground">Chronic serüvenine bugün katıl.</p>
         </div>
 
-        <form onSubmit={handleRegister} className="glass p-5 sm:p-10 rounded-[2.5rem] border-white/5 space-y-6 shadow-2xl">
+        <form method="post" onSubmit={handleRegister} className="glass p-5 sm:p-10 rounded-[2.5rem] border-white/5 space-y-6 shadow-2xl">
           {error && (
             <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-xl text-destructive text-sm text-center">
               {error}
@@ -155,6 +160,7 @@ export default function RegisterPage() {
                 required
               />
             </div>
+            <p className="text-xs text-muted-foreground ml-1">En az 8 karakter; küçük harf, büyük harf ve rakam içermeli.</p>
           </div>
 
           <Button 

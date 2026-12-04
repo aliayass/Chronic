@@ -1,5 +1,6 @@
 import type { JSONContent } from '@tiptap/react';
 import { jsonToText } from '@/lib/ai';
+import { problemMessage } from '@/lib/problem';
 
 export interface BlogPostListItem {
   id: string;
@@ -102,8 +103,8 @@ export function tagList(tags: string | null | undefined): string[] {
   return (tags ?? '').split(',').map(t => t.trim()).filter(Boolean);
 }
 
-/** Axios hatasından sunucu mesajını çıkarır (ExceptionMiddleware { message } döner). */
+/** Axios hatasından sunucu mesajını çıkarır (API hataları ProblemDetails; bkz. `lib/problem.ts`). */
 export function apiErrorMessage(err: unknown, fallback: string): string {
-  const data = (err as { response?: { data?: { message?: string; title?: string } } })?.response?.data;
-  return data?.message || data?.title || fallback;
+  const data = (err as { response?: { data?: unknown } } | null | undefined)?.response?.data;
+  return problemMessage(data) ?? fallback;
 }

@@ -8,6 +8,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Chronic.WebAPI.Middleware;
 
 namespace Chronic.WebAPI.Controllers;
 
@@ -50,7 +51,7 @@ public class TasksController : ControllerBase
             var result = await _mediator.Send(new UpdateTaskStatusCommand(id, dto.Status, GetUserId()));
             return Ok(result);
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 
     [HttpPatch("{id:guid}/toggle")]
@@ -68,6 +69,6 @@ public class TasksController : ControllerBase
             await _mediator.Send(new DeleteTaskCommand(id, GetUserId()));
             return NoContent();
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 }

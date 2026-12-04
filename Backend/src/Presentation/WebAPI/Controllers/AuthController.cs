@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.RateLimiting;
+using Chronic.WebAPI.Middleware;
 
 namespace Chronic.WebAPI.Controllers;
 
@@ -54,7 +55,7 @@ public class AuthController : ControllerBase
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { error = ex.Message });
+            return Problem(detail: ex.Message, statusCode: StatusCodes.Status400BadRequest, title: ProblemTitles.For(StatusCodes.Status400BadRequest));
         }
     }
 
@@ -72,7 +73,7 @@ public class AuthController : ControllerBase
         }
         catch (UnauthorizedAccessException ex)
         {
-            return Unauthorized(new { error = ex.Message });
+            return Problem(detail: ex.Message, statusCode: StatusCodes.Status401Unauthorized, title: ProblemTitles.For(StatusCodes.Status401Unauthorized));
         }
     }
 
@@ -96,7 +97,7 @@ public class AuthController : ControllerBase
         {
             if (client.ClientType == ClientTypes.Web)
                 DeleteRefreshCookie();
-            return Unauthorized(new { error = ex.Message });
+            return Problem(detail: ex.Message, statusCode: StatusCodes.Status401Unauthorized, title: ProblemTitles.For(StatusCodes.Status401Unauthorized));
         }
     }
 
@@ -143,7 +144,7 @@ public class AuthController : ControllerBase
         }
         catch (InvalidOperationException ex)
         {
-            return BadRequest(new { error = ex.Message });
+            return Problem(detail: ex.Message, statusCode: StatusCodes.Status400BadRequest, title: ProblemTitles.For(StatusCodes.Status400BadRequest));
         }
     }
 

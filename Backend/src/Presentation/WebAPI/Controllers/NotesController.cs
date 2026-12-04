@@ -8,6 +8,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Chronic.WebAPI.Middleware;
 
 namespace Chronic.WebAPI.Controllers;
 
@@ -39,7 +40,7 @@ public class NotesController : ControllerBase
             var result = await _mediator.Send(new UpdateNoteCommand(id, dto.Title, dto.Content, GetUserId(), dto.Tags, dto.Category));
             return Ok(result);
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 
     [HttpPatch("{id:guid}/pin")]
@@ -50,7 +51,7 @@ public class NotesController : ControllerBase
             var result = await _mediator.Send(new TogglePinNoteCommand(id, GetUserId()));
             return Ok(result);
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 
     [HttpDelete("{id:guid}")]
@@ -61,6 +62,6 @@ public class NotesController : ControllerBase
             await _mediator.Send(new DeleteNoteCommand(id, GetUserId()));
             return NoContent();
         }
-        catch (KeyNotFoundException ex) { return NotFound(new { error = ex.Message }); }
+        catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
 }

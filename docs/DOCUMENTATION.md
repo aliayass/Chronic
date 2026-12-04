@@ -86,6 +86,19 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | `/api/AI` | OpenAI destekli özetleme (`summarize`), kod açıklama (`explain-code`), etiket önerisi (`suggest-tags`) ve günün özeti (`daily-recap`). |
 | `/api/Blog` | Blog yazıları (aşağıya bakın). |
 
+### Hata yanıtları (web + mobil sözleşmesi)
+
+Tüm hata yanıtları RFC 7807 **`ProblemDetails`** biçimindedir (`Content-Type: application/problem+json`):
+
+```json
+{ "type": "...", "title": "Bulunamadı", "status": 404, "detail": "Kullanıcıya gösterilecek mesaj", "instance": "/api/...", "traceId": "..." }
+```
+
+- `title` genel sınıftır (Geçersiz istek, Yetkisiz, Bulunamadı, Çok fazla istek, Sunucu hatası, Doğrulama hatası); kullanıcıya **`detail`** gösterilir.
+- Doğrulama hatalarında (`400`, `title: "Doğrulama hatası"`) alan bazlı mesajlar `errors` içindedir: `{ "errors": { "Email": ["..."] } }`.
+- `429` (rate limit) ve `500` dahil her durumda aynı biçim; production'da 500 `detail`'i genel mesajdır, ayrıntı yalnızca loglarda. `traceId` log eşleştirmesi içindir.
+- Web istemcisi mesajı `src/lib/problem.ts` → `problemMessage()` ile okur (mobil ile paylaşılacak).
+
 ### Blog uçları
 
 | Metot | Yol | Yetki | Açıklama |

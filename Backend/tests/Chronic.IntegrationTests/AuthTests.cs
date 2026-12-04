@@ -69,11 +69,11 @@ public class AuthTests
 
         var wrongPassword = await TestHelpers.LoginAsync(client, email, "WrongPass999");
         Assert.Equal(HttpStatusCode.Unauthorized, wrongPassword.StatusCode);
-        Assert.Equal(InvalidCredentialsMessage, await TestHelpers.ReadStringAsync(wrongPassword, "error"));
+        Assert.Equal(InvalidCredentialsMessage, await TestHelpers.ReadStringAsync(wrongPassword, "detail"));
 
         var unknownEmail = await TestHelpers.LoginAsync(client, TestHelpers.UniqueEmail("nobody"), TestHelpers.ValidPassword);
         Assert.Equal(HttpStatusCode.Unauthorized, unknownEmail.StatusCode);
-        Assert.Equal(InvalidCredentialsMessage, await TestHelpers.ReadStringAsync(unknownEmail, "error"));
+        Assert.Equal(InvalidCredentialsMessage, await TestHelpers.ReadStringAsync(unknownEmail, "detail"));
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class AuthTests
         Assert.Equal(HttpStatusCode.Unauthorized, locked.StatusCode);
         var body = await locked.Content.ReadFromJsonAsync<JsonElement>(TestHelpers.Json);
         Assert.False(body.TryGetProperty("accessToken", out _));
-        Assert.NotEqual(InvalidCredentialsMessage, body.GetProperty("error").GetString());
+        Assert.NotEqual(InvalidCredentialsMessage, body.GetProperty("detail").GetString());
     }
 
     [Fact]

@@ -18,6 +18,17 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddPersistenceServices(builder.Configuration);
 
 builder.Services.AddControllers();
+
+// Tüm hata yanıtları RFC 7807 ProblemDetails (web + mobil tek biçim): Türkçe başlık + traceId.
+builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = ctx =>
+{
+    var problem = ctx.ProblemDetails;
+    problem.Title = problem is Microsoft.AspNetCore.Mvc.ValidationProblemDetails or HttpValidationProblemDetails
+        ? "Doğrulama hatası"
+        : ProblemTitles.For(problem.Status ?? StatusCodes.Status500InternalServerError);
+    problem.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier;
+});
+
 builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -65,6 +76,19 @@ builder.Services.AddCors(options =>
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = (ctx, ct) =>
+    {
+        var problemDetails = ctx.HttpContext.RequestServices.GetRequiredService<IProblemDetailsService>();
+        return problemDetails.WriteAsync(new ProblemDetailsContext
+        {
+            HttpContext = ctx.HttpContext,
+            ProblemDetails =
+            {
+                Status = StatusCodes.Status429TooManyRequests,
+                Detail = "Çok fazla istek gönderildi. Lütfen biraz sonra tekrar deneyin."
+            }
+        });
+    };
 
     // Giriş/kayıt/şifre sıfırlama: IP başına dakikada 10 istek
     options.AddPolicy(RateLimitPolicies.Auth, ctx =>

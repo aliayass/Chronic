@@ -60,8 +60,8 @@ public class ProblemDetailsTests
 
         var body = await AssertProblemAsync(response, HttpStatusCode.BadRequest, "Doğrulama hatası");
         var errors = body.GetProperty("errors");
-        Assert.True(errors.TryGetProperty("Email", out _));
-        Assert.True(errors.TryGetProperty("Password", out _));
+        Assert.True(errors.TryGetProperty("email", out _));
+        Assert.True(errors.TryGetProperty("password", out _));
     }
 
     [Fact]

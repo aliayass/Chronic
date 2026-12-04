@@ -6,6 +6,7 @@ using Chronic.Persistence;
 using Chronic.Persistence.Contexts;
 using Chronic.WebAPI.Hubs;
 using Chronic.WebAPI.Middleware;
+using Chronic.WebAPI.Validation;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
@@ -17,7 +18,9 @@ builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddPersistenceServices(builder.Configuration);
 
-builder.Services.AddControllers();
+// Doğrulama mesajları Türkçe, errors anahtarları camelCase (bkz. Validation/TurkishValidation.cs).
+builder.Services.AddControllers(TurkishValidation.Configure)
+    .ConfigureApiBehaviorOptions(o => o.InvalidModelStateResponseFactory = TurkishValidation.InvalidModelStateResponse);
 
 // Tüm hata yanıtları RFC 7807 ProblemDetails (web + mobil tek biçim): Türkçe başlık + traceId.
 builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = ctx =>

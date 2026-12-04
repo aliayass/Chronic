@@ -1,6 +1,7 @@
 ﻿using Chronic.Application.DTOs.Notes;
 using Chronic.Application.Features.Notes.Commands.Create;
 using Chronic.Application.Features.Notes.Commands.Delete;
+using Chronic.Application.Features.Notes.Commands.Share;
 using Chronic.Application.Features.Notes.Commands.TogglePin;
 using Chronic.Application.Features.Notes.Commands.Update;
 using Chronic.Application.Features.Notes.Queries.GetAll;
@@ -61,6 +62,20 @@ public class NotesController : ControllerBase
         }
         catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
+
+    /// <summary>Herkese açık salt okunur bağlantıyı aç (varsa mevcut anahtar döner) — <c>shareToken</c> dolu not</summary>
+    [HttpPost("{id:guid}/share")]
+    [ProducesResponseType(typeof(NoteDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Share(Guid id)
+        => Ok(await _mediator.Send(new SetNoteSharingCommand(id, GetUserId(), Shared: true)));
+
+    /// <summary>Paylaşımı kapat — eski bağlantı hemen 404 olur</summary>
+    [HttpDelete("{id:guid}/share")]
+    [ProducesResponseType(typeof(NoteDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Unshare(Guid id)
+        => Ok(await _mediator.Send(new SetNoteSharingCommand(id, GetUserId(), Shared: false)));
 
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)

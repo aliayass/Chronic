@@ -24,6 +24,13 @@ const sections: { title: string; items: string[] }[] = [
     ],
   },
   {
+    title: 'Paylaşılan notlar',
+    items: [
+      'Bir notu paylaştığında, bağlantıyı bilen herkes o notun başlığını, kategorisini ve içeriğini giriş yapmadan görebilir. Adın ve e-postan gösterilmez.',
+      'Paylaşımı istediğin an notun sayfasından kapatabilirsin; kapatınca bağlantı çalışmaz. Paylaşılan sayfalar arama motorlarına kapalıdır.',
+    ],
+  },
+  {
     title: 'E-posta',
     items: ['Şifre sıfırlama e-postaları Resend üzerinden gönderilir; bunun için yalnızca e-posta adresin kullanılır.'],
   },

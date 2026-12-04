@@ -14,27 +14,12 @@ info: Microsoft.Hosting.Lifetime[0]
 warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
       Failed to determine the https port for redirect.
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (21ms) [Parameters=[@normalizedEmail='?'], CommandType='Text', CommandTimeout='30']
-      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
-      FROM "AspNetUsers" AS a
-      WHERE a."NormalizedEmail" = @normalizedEmail
+      Executed DbCommand (17ms) [Parameters=[@hash='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId", a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "RefreshTokens" AS r
+      INNER JOIN "AspNetUsers" AS a ON r."UserId" = a."Id"
+      WHERE r."TokenHash" = @hash
       LIMIT 2
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@normalizedUserName='?'], CommandType='Text', CommandTimeout='30']
-      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
-      FROM "AspNetUsers" AS a
-      WHERE a."NormalizedUserName" = @normalizedUserName
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@normalizedEmail='?'], CommandType='Text', CommandTimeout='30']
-      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
-      FROM "AspNetUsers" AS a
-      WHERE a."NormalizedEmail" = @normalizedEmail
-      LIMIT 2
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (9ms) [Parameters=[@p0='?', @p1='?' (DbType = Int32), @p2='?', @p3='?', @p4='?' (DbType = Boolean), @p5='?', @p6='?', @p7='?' (DbType = Boolean), @p8='?' (DbType = DateTime), @p9='?', @p10='?', @p11='?', @p12='?', @p13='?' (DbType = Boolean), @p14='?', @p15='?', @p16='?' (DbType = Boolean), @p17='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "AspNetUsers" ("Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FirstName", "LastName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "ProfilePictureUrl", "SecurityStamp", "TwoFactorEnabled", "UserName")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17);
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
       Executed DbCommand (3ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
       SELECT a0."Name"
@@ -42,315 +27,76 @@ info: Microsoft.EntityFrameworkCore.Database.Command[20101]
       INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
       WHERE a."UserId" = @userId
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (4ms) [Parameters=[@user_Id='?', @cutoff='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (3ms) [Parameters=[@user_Id='?', @cutoff='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
       SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId"
       FROM "RefreshTokens" AS r
       WHERE r."UserId" = @user_Id AND r."ExpiresAt" < @cutoff
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = DateTime), @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?', @p8='?', @p9='?', @p10='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "RefreshTokens" ("Id", "ClientType", "CreatedAt", "ExpiresAt", "FamilyId", "ReplacedByTokenHash", "RevokedAt", "RevokedReason", "TokenHash", "UserAgent", "UserId")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?', @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Guid), @p7='?', @p8='?', @p9='?' (DbType = DateTime), @p10='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "Notes" ("Id", "Category", "Content", "CreatedAt", "IsDeleted", "IsPinned", "ParentId", "Tags", "Title", "UpdatedAt", "UserId")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime), @p2='?', @p3='?' (DbType = DateTime), @p4='?' (DbType = Boolean), @p5='?', @p6='?' (DbType = Guid), @p7='?', @p8='?', @p9='?' (DbType = DateTime), @p10='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "Tasks" ("Id", "CreatedAt", "Description", "DueDate", "IsDeleted", "Priority", "ProjectId", "Status", "Title", "UpdatedAt", "UserId")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?', @p4='?' (DbType = Boolean), @p5='?', @p6='?' (DbType = DateTime), @p7='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "DictionaryTerms" ("Id", "Category", "CreatedAt", "Definition", "IsDeleted", "Term", "UpdatedAt", "UserId")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = Boolean), @p4='?', @p5='?', @p6='?', @p7='?' (DbType = DateTime), @p8='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "Journals" ("Id", "Content", "CreatedAt", "IsDeleted", "Mood", "Tags", "Title", "UpdatedAt", "UserId")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8);
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@normalizedEmail='?'], CommandType='Text', CommandTimeout='30']
-      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
-      FROM "AspNetUsers" AS a
-      WHERE a."NormalizedEmail" = @normalizedEmail
-      LIMIT 2
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT a0."Name"
-      FROM "AspNetUserRoles" AS a
-      INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
-      WHERE a."UserId" = @userId
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@user_Id='?', @cutoff='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId"
-      FROM "RefreshTokens" AS r
-      WHERE r."UserId" = @user_Id AND r."ExpiresAt" < @cutoff
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = DateTime), @p3='?' (DbType = DateTime), @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?', @p8='?', @p9='?', @p10='?'], CommandType='Text', CommandTimeout='30']
-      INSERT INTO "RefreshTokens" ("Id", "ClientType", "CreatedAt", "ExpiresAt", "FamilyId", "ReplacedByTokenHash", "RevokedAt", "RevokedReason", "TokenHash", "UserAgent", "UserId")
-      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10);
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Title", n."Content", n."ParentId", n."CreatedAt", n."UpdatedAt", n."IsPinned", n."Tags", n."Category"
-      FROM "Notes" AS n
-      WHERE n."UserId" = @userId AND NOT (n."IsDeleted")
-      ORDER BY n."IsPinned" DESC, n."CreatedAt" DESC
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT p."Id", p."Name", p."Description", p."CreatedAt"
-      FROM "Projects" AS p
-      WHERE p."UserId" = @userId AND NOT (p."IsDeleted")
-      ORDER BY p."CreatedAt" DESC
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @startDate='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT n0."Key" AS "Date", count(*)::int AS "Count"
-      FROM (
-          SELECT date_trunc('day', n."CreatedAt", 'UTC') AS "Key"
-          FROM "Notes" AS n
-          WHERE n."UserId" = @userId AND NOT (n."IsDeleted") AND date_trunc('day', n."CreatedAt", 'UTC') >= @startDate
-      ) AS n0
-      GROUP BY n0."Key"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT t."Id", t."CreatedAt", t."Description", t."DueDate", t."IsDeleted", t."Priority", t."ProjectId", t."Status", t."Title", t."UpdatedAt", t."UserId", p."Id", p."CreatedAt", p."Description", p."IsDeleted", p."Name", p."UpdatedAt", p."UserId"
-      FROM "Tasks" AS t
-      LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-      WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted"))
-      ORDER BY t."CreatedAt" DESC
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Title", n."Content", n."ParentId", n."CreatedAt", n."UpdatedAt", n."IsPinned", n."Tags", n."Category"
-      FROM "Notes" AS n
-      WHERE n."UserId" = @userId AND NOT (n."IsDeleted")
-      ORDER BY n."IsPinned" DESC, n."CreatedAt" DESC
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT p."Id", p."Name", p."Description", p."CreatedAt"
-      FROM "Projects" AS p
-      WHERE p."UserId" = @userId AND NOT (p."IsDeleted")
-      ORDER BY p."CreatedAt" DESC
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT t."Id", t."CreatedAt", t."Description", t."DueDate", t."IsDeleted", t."Priority", t."ProjectId", t."Status", t."Title", t."UpdatedAt", t."UserId", p."Id", p."CreatedAt", p."Description", p."IsDeleted", p."Name", p."UpdatedAt", p."UserId"
-      FROM "Tasks" AS t
-      LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-      WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted"))
-      ORDER BY t."CreatedAt" DESC
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (7ms) [Parameters=[@userId='?', @startDate='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT s."Key" AS "Date", count(*)::int AS "Count"
-      FROM (
-          SELECT date_trunc('day', t."CreatedAt", 'UTC') AS "Key"
-          FROM "Tasks" AS t
-          LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-          WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND date_trunc('day', t."CreatedAt", 'UTC') >= @startDate
-      ) AS s
-      GROUP BY s."Key"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @startDate='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT s."Key" AS "Date", count(*)::int AS "Count"
-      FROM (
-          SELECT date_trunc('day', t."UpdatedAt", 'UTC') AS "Key"
-          FROM "Tasks" AS t
-          LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-          WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND t."Status" = 'Done' AND t."UpdatedAt" IS NOT NULL AND date_trunc('day', t."UpdatedAt", 'UTC') >= @startDate
-      ) AS s
-      GROUP BY s."Key"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @startDate='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT n0."Key" AS "Date", count(*)::int AS "Count"
-      FROM (
-          SELECT date_trunc('day', n."CreatedAt", 'UTC') AS "Key"
-          FROM "Notes" AS n
-          WHERE n."UserId" = @userId AND NOT (n."IsDeleted") AND date_trunc('day', n."CreatedAt", 'UTC') >= @startDate
-      ) AS n0
-      GROUP BY n0."Key"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @startDate='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT s."Key" AS "Date", count(*)::int AS "Count"
-      FROM (
-          SELECT date_trunc('day', t."CreatedAt", 'UTC') AS "Key"
-          FROM "Tasks" AS t
-          LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-          WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND date_trunc('day', t."CreatedAt", 'UTC') >= @startDate
-      ) AS s
-      GROUP BY s."Key"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @startDate='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      SELECT s."Key" AS "Date", count(*)::int AS "Count"
-      FROM (
-          SELECT date_trunc('day', t."UpdatedAt", 'UTC') AS "Key"
-          FROM "Tasks" AS t
-          LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-          WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND t."Status" = 'Done' AND t."UpdatedAt" IS NOT NULL AND date_trunc('day', t."UpdatedAt", 'UTC') >= @startDate
-      ) AS s
-      GROUP BY s."Key"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Title", n."Content", n."Tags", COALESCE(n."UpdatedAt", n."CreatedAt") AS "Updated"
-      FROM "Notes" AS n
-      WHERE n."UserId" = @userId AND NOT (n."IsDeleted") AND (lower(n."Title") LIKE @q_contains OR lower(n."Content") LIKE @q_contains OR lower(n."Tags") LIKE @q_contains)
-      ORDER BY COALESCE(n."UpdatedAt", n."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT t."Id", t."Title", t."Description", t."ProjectId", COALESCE(t."UpdatedAt", t."CreatedAt") AS "Updated"
-      FROM "Tasks" AS t
-      LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-      WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND (lower(t."Title") LIKE @q_contains OR lower(t."Description") LIKE @q_contains)
-      ORDER BY COALESCE(t."UpdatedAt", t."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT j."Id", j."Title", j."Content", j."Tags", COALESCE(j."UpdatedAt", j."CreatedAt") AS "Updated"
-      FROM "Journals" AS j
-      WHERE j."UserId" = @userId AND NOT (j."IsDeleted") AND (lower(j."Title") LIKE @q_contains OR lower(j."Content") LIKE @q_contains OR lower(j."Tags") LIKE @q_contains)
-      ORDER BY COALESCE(j."UpdatedAt", j."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT p."Id", p."Name", p."Description", COALESCE(p."UpdatedAt", p."CreatedAt") AS "Updated"
-      FROM "Projects" AS p
-      WHERE p."UserId" = @userId AND NOT (p."IsDeleted") AND (lower(p."Name") LIKE @q_contains OR lower(p."Description") LIKE @q_contains)
-      ORDER BY COALESCE(p."UpdatedAt", p."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", COALESCE(d."UpdatedAt", d."CreatedAt") AS "Updated"
-      FROM "DictionaryTerms" AS d
-      WHERE (d."UserId" = @userId OR d."UserId" IS NULL) AND NOT (d."IsDeleted") AND (lower(d."Term") LIKE @q_contains OR lower(d."Definition") LIKE @q_contains)
-      ORDER BY d."Term"
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
-      FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
-      FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
-      FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
-      FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
-      FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?', @p2='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      UPDATE "Notes" SET "Category" = @p0, "Content" = @p1, "UpdatedAt" = @p2
+      Executed DbCommand (4ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?', @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?' (DbType = DateTime), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "ReplacedByTokenHash" = @p0, "RevokedAt" = @p1, "RevokedReason" = @p2
       WHERE "Id" = @p3;
+      INSERT INTO "RefreshTokens" ("Id", "ClientType", "CreatedAt", "ExpiresAt", "FamilyId", "ReplacedByTokenHash", "RevokedAt", "RevokedReason", "TokenHash", "UserAgent", "UserId")
+      VALUES (@p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Title", n."Content", n."Tags", COALESCE(n."UpdatedAt", n."CreatedAt") AS "Updated"
+      Executed DbCommand (3ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."ShareToken", n."SharedAt", n."Tags", n."Title", n."UpdatedAt", n."UserId"
       FROM "Notes" AS n
-      WHERE n."UserId" = @userId AND NOT (n."IsDeleted") AND (lower(n."Title") LIKE @q_contains OR lower(n."Content") LIKE @q_contains OR lower(n."Tags") LIKE @q_contains)
-      ORDER BY COALESCE(n."UpdatedAt", n."CreatedAt") DESC
-      LIMIT @p
+      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
+      LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT t."Id", t."Title", t."Description", t."ProjectId", COALESCE(t."UpdatedAt", t."CreatedAt") AS "Updated"
-      FROM "Tasks" AS t
-      LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-      WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND (lower(t."Title") LIKE @q_contains OR lower(t."Description") LIKE @q_contains)
-      ORDER BY COALESCE(t."UpdatedAt", t."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT j."Id", j."Title", j."Content", j."Tags", COALESCE(j."UpdatedAt", j."CreatedAt") AS "Updated"
-      FROM "Journals" AS j
-      WHERE j."UserId" = @userId AND NOT (j."IsDeleted") AND (lower(j."Title") LIKE @q_contains OR lower(j."Content") LIKE @q_contains OR lower(j."Tags") LIKE @q_contains)
-      ORDER BY COALESCE(j."UpdatedAt", j."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT p."Id", p."Name", p."Description", COALESCE(p."UpdatedAt", p."CreatedAt") AS "Updated"
-      FROM "Projects" AS p
-      WHERE p."UserId" = @userId AND NOT (p."IsDeleted") AND (lower(p."Name") LIKE @q_contains OR lower(p."Description") LIKE @q_contains)
-      ORDER BY COALESCE(p."UpdatedAt", p."CreatedAt") DESC
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", COALESCE(d."UpdatedAt", d."CreatedAt") AS "Updated"
-      FROM "DictionaryTerms" AS d
-      WHERE (d."UserId" = @userId OR d."UserId" IS NULL) AND NOT (d."IsDeleted") AND (lower(d."Term") LIKE @q_contains OR lower(d."Definition") LIKE @q_contains)
-      ORDER BY d."Term"
-      LIMIT @p
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", d."Category", d."CreatedAt", d."UserId" IS NULL
-      FROM "DictionaryTerms" AS d
-      WHERE NOT (d."IsDeleted") AND (d."UserId" = @userId OR d."UserId" IS NULL)
-      ORDER BY d."Term"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", d."Category", d."CreatedAt", d."UserId" IS NULL
-      FROM "DictionaryTerms" AS d
-      WHERE NOT (d."IsDeleted") AND (d."UserId" = @userId OR d."UserId" IS NULL)
-      ORDER BY d."Term"
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Title", n."Content", n."Tags", COALESCE(n."UpdatedAt", n."CreatedAt") AS "Updated"
+      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."ShareToken", n."SharedAt", n."Tags", n."Title", n."UpdatedAt", n."UserId"
       FROM "Notes" AS n
-      WHERE n."UserId" = @userId AND NOT (n."IsDeleted") AND (lower(n."Title") LIKE @q_contains OR lower(n."Content") LIKE @q_contains OR lower(n."Tags") LIKE @q_contains)
-      ORDER BY COALESCE(n."UpdatedAt", n."CreatedAt") DESC
-      LIMIT @p
+      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
+      LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT t."Id", t."Title", t."Description", t."ProjectId", COALESCE(t."UpdatedAt", t."CreatedAt") AS "Updated"
-      FROM "Tasks" AS t
-      LEFT JOIN "Projects" AS p ON t."ProjectId" = p."Id"
-      WHERE t."UserId" = @userId AND NOT (t."IsDeleted") AND (t."ProjectId" IS NULL OR NOT (p."IsDeleted")) AND (lower(t."Title") LIKE @q_contains OR lower(t."Description") LIKE @q_contains)
-      ORDER BY COALESCE(t."UpdatedAt", t."CreatedAt") DESC
-      LIMIT @p
+      Executed DbCommand (3ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."ShareToken", n."SharedAt", n."Tags", n."Title", n."UpdatedAt", n."UserId"
+      FROM "Notes" AS n
+      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
+      LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT j."Id", j."Title", j."Content", j."Tags", COALESCE(j."UpdatedAt", j."CreatedAt") AS "Updated"
-      FROM "Journals" AS j
-      WHERE j."UserId" = @userId AND NOT (j."IsDeleted") AND (lower(j."Title") LIKE @q_contains OR lower(j."Content") LIKE @q_contains OR lower(j."Tags") LIKE @q_contains)
-      ORDER BY COALESCE(j."UpdatedAt", j."CreatedAt") DESC
-      LIMIT @p
+      Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Notes" SET "ShareToken" = @p0, "SharedAt" = @p1
+      WHERE "Id" = @p2;
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT p."Id", p."Name", p."Description", COALESCE(p."UpdatedAt", p."CreatedAt") AS "Updated"
-      FROM "Projects" AS p
-      WHERE p."UserId" = @userId AND NOT (p."IsDeleted") AND (lower(p."Name") LIKE @q_contains OR lower(p."Description") LIKE @q_contains)
-      ORDER BY COALESCE(p."UpdatedAt", p."CreatedAt") DESC
-      LIMIT @p
+      Executed DbCommand (3ms) [Parameters=[@hash='?'], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId", a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "RefreshTokens" AS r
+      INNER JOIN "AspNetUsers" AS a ON r."UserId" = a."Id"
+      WHERE r."TokenHash" = @hash
+      LIMIT 2
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?', @q_contains='?', @p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", COALESCE(d."UpdatedAt", d."CreatedAt") AS "Updated"
-      FROM "DictionaryTerms" AS d
-      WHERE (d."UserId" = @userId OR d."UserId" IS NULL) AND NOT (d."IsDeleted") AND (lower(d."Term") LIKE @q_contains OR lower(d."Definition") LIKE @q_contains)
-      ORDER BY d."Term"
-      LIMIT @p
+      Executed DbCommand (3ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a0."Name"
+      FROM "AspNetUserRoles" AS a
+      INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
+      WHERE a."UserId" = @userId
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", d."Category", d."CreatedAt", d."UserId" IS NULL
-      FROM "DictionaryTerms" AS d
-      WHERE NOT (d."IsDeleted") AND (d."UserId" = @userId OR d."UserId" IS NULL)
-      ORDER BY d."Term"
+      Executed DbCommand (2ms) [Parameters=[@user_Id='?', @cutoff='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId"
+      FROM "RefreshTokens" AS r
+      WHERE r."UserId" = @user_Id AND r."ExpiresAt" < @cutoff
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT d."Id", d."Term", d."Definition", d."Category", d."CreatedAt", d."UserId" IS NULL
-      FROM "DictionaryTerms" AS d
-      WHERE NOT (d."IsDeleted") AND (d."UserId" = @userId OR d."UserId" IS NULL)
-      ORDER BY d."Term"
+      Executed DbCommand (1ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?', @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?' (DbType = DateTime), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "RefreshTokens" SET "ReplacedByTokenHash" = @p0, "RevokedAt" = @p1, "RevokedReason" = @p2
+      WHERE "Id" = @p3;
+      INSERT INTO "RefreshTokens" ("Id", "ClientType", "CreatedAt", "ExpiresAt", "FamilyId", "ReplacedByTokenHash", "RevokedAt", "RevokedReason", "TokenHash", "UserAgent", "UserId")
+      VALUES (@p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (6ms) [Parameters=[@hash='?'], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (2ms) [Parameters=[@token='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Title", n."Content", n."Category", COALESCE(n."UpdatedAt", n."CreatedAt")
+      FROM "Notes" AS n
+      WHERE n."ShareToken" = @token AND NOT (n."IsDeleted")
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@token='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Title", n."Content", n."Category", COALESCE(n."UpdatedAt", n."CreatedAt")
+      FROM "Notes" AS n
+      WHERE n."ShareToken" = @token AND NOT (n."IsDeleted")
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@hash='?'], CommandType='Text', CommandTimeout='30']
       SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId", a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
       FROM "RefreshTokens" AS r
       INNER JOIN "AspNetUsers" AS a ON r."UserId" = a."Id"
@@ -368,76 +114,66 @@ info: Microsoft.EntityFrameworkCore.Database.Command[20101]
       FROM "RefreshTokens" AS r
       WHERE r."UserId" = @user_Id AND r."ExpiresAt" < @cutoff
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?', @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?' (DbType = DateTime), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?'], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (1ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?', @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?' (DbType = DateTime), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?'], CommandType='Text', CommandTimeout='30']
       UPDATE "RefreshTokens" SET "ReplacedByTokenHash" = @p0, "RevokedAt" = @p1, "RevokedReason" = @p2
       WHERE "Id" = @p3;
       INSERT INTO "RefreshTokens" ("Id", "ClientType", "CreatedAt", "ExpiresAt", "FamilyId", "ReplacedByTokenHash", "RevokedAt", "RevokedReason", "TokenHash", "UserAgent", "UserId")
       VALUES (@p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
       Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
+      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."ShareToken", n."SharedAt", n."Tags", n."Title", n."UpdatedAt", n."UserId"
       FROM "Notes" AS n
       WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
       LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
+      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."ShareToken", n."SharedAt", n."Tags", n."Title", n."UpdatedAt", n."UserId"
       FROM "Notes" AS n
       WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
       LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
+      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."ShareToken", n."SharedAt", n."Tags", n."Title", n."UpdatedAt", n."UserId"
       FROM "Notes" AS n
       WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
       LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      UPDATE "Notes" SET "UpdatedAt" = @p0
-      WHERE "Id" = @p1;
+      Executed DbCommand (3ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "Notes" SET "ShareToken" = @p0, "SharedAt" = @p1
+      WHERE "Id" = @p2;
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (3ms) [Parameters=[@hash='?'], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (2ms) [Parameters=[@hash='?'], CommandType='Text', CommandTimeout='30']
       SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId", a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."FirstName", a."LastName", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."ProfilePictureUrl", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
       FROM "RefreshTokens" AS r
       INNER JOIN "AspNetUsers" AS a ON r."UserId" = a."Id"
       WHERE r."TokenHash" = @hash
       LIMIT 2
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (1ms) [Parameters=[@userId='?'], CommandType='Text', CommandTimeout='30']
       SELECT a0."Name"
       FROM "AspNetUserRoles" AS a
       INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
       WHERE a."UserId" = @userId
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@user_Id='?', @cutoff='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (2ms) [Parameters=[@user_Id='?', @cutoff='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
       SELECT r."Id", r."ClientType", r."CreatedAt", r."ExpiresAt", r."FamilyId", r."ReplacedByTokenHash", r."RevokedAt", r."RevokedReason", r."TokenHash", r."UserAgent", r."UserId"
       FROM "RefreshTokens" AS r
       WHERE r."UserId" = @user_Id AND r."ExpiresAt" < @cutoff
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?', @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?' (DbType = DateTime), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?'], CommandType='Text', CommandTimeout='30']
+      Executed DbCommand (3ms) [Parameters=[@p3='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime), @p2='?', @p4='?' (DbType = Guid), @p5='?', @p6='?' (DbType = DateTime), @p7='?' (DbType = DateTime), @p8='?' (DbType = Guid), @p9='?', @p10='?' (DbType = DateTime), @p11='?', @p12='?', @p13='?', @p14='?'], CommandType='Text', CommandTimeout='30']
       UPDATE "RefreshTokens" SET "ReplacedByTokenHash" = @p0, "RevokedAt" = @p1, "RevokedReason" = @p2
       WHERE "Id" = @p3;
       INSERT INTO "RefreshTokens" ("Id", "ClientType", "CreatedAt", "ExpiresAt", "FamilyId", "ReplacedByTokenHash", "RevokedAt", "RevokedReason", "TokenHash", "UserAgent", "UserId")
       VALUES (@p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
+      Executed DbCommand (1ms) [Parameters=[@token='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Title", n."Content", n."Category", COALESCE(n."UpdatedAt", n."CreatedAt")
       FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
+      WHERE n."ShareToken" = @token AND NOT (n."IsDeleted")
       LIMIT 1
 info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (1ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
+      Executed DbCommand (1ms) [Parameters=[@token='?'], CommandType='Text', CommandTimeout='30']
+      SELECT n."Title", n."Content", n."Category", COALESCE(n."UpdatedAt", n."CreatedAt")
       FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
+      WHERE n."ShareToken" = @token AND NOT (n."IsDeleted")
       LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (2ms) [Parameters=[@id='?' (DbType = Guid), @userId='?'], CommandType='Text', CommandTimeout='30']
-      SELECT n."Id", n."Category", n."Content", n."CreatedAt", n."IsDeleted", n."IsPinned", n."ParentId", n."Tags", n."Title", n."UpdatedAt", n."UserId"
-      FROM "Notes" AS n
-      WHERE n."Id" = @id AND n."UserId" = @userId AND NOT (n."IsDeleted")
-      LIMIT 1
-info: Microsoft.EntityFrameworkCore.Database.Command[20101]
-      Executed DbCommand (8ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?', @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
-      UPDATE "Notes" SET "Tags" = @p0, "UpdatedAt" = @p1
-      WHERE "Id" = @p2;

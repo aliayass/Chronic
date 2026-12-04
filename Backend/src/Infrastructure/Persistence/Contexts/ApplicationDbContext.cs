@@ -31,6 +31,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .OnDelete(DeleteBehavior.Cascade);
         builder.Entity<TaskItem>().HasIndex(t => t.UserId);
 
+        // Paylaşım anahtarı: benzersiz, herkese açık okumada bununla aranır (NULL'lar çakışmaz).
+        builder.Entity<Note>().Property(n => n.ShareToken).HasMaxLength(64);
+        builder.Entity<Note>().HasIndex(n => n.ShareToken).IsUnique();
+
         // Kullanıcı başına sözlük: liste sorgusu UserId'ye göre filtreler (null = ortak terim).
         builder.Entity<DictionaryTerm>().HasIndex(t => t.UserId);
 

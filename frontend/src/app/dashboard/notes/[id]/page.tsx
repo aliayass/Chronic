@@ -10,6 +10,8 @@ import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { EditorCanvas, type EditorCanvasSaveData } from '@/components/editor/EditorCanvas';
 import api, { getApiErrorMessage } from '@/lib/api';
+import { parseNoteContent } from '@/lib/notes';
+import { ShareNoteButton } from '@/components/notes/ShareNoteButton';
 
 interface Note {
   id: string;
@@ -20,20 +22,9 @@ interface Note {
   isPinned: boolean;
   createdAt: string;
   updatedAt: string | null;
+  shareToken: string | null;
 }
 
-/** Backend'den gelen string content'i TipTap JSON'a çevirir (legacy markdown desteği ile). */
-function parseContent(raw: string): JSONContent | null {
-  if (!raw?.trim()) return null;
-  try {
-    const parsed = JSON.parse(raw);
-    if (parsed?.type === 'doc') return parsed as JSONContent;
-  } catch { /* JSON değil — legacy plain/markdown */ }
-  return {
-    type: 'doc',
-    content: [{ type: 'paragraph', content: [{ type: 'text', text: raw }] }],
-  };
-}
 
 export default function NoteEditPage() {
   const { id } = useParams<{ id: string }>();
@@ -152,7 +143,7 @@ export default function NoteEditPage() {
     <EditorCanvas
       noteId={id}
       initialTitle={note.title}
-      initialContent={parseContent(note.content)}
+      initialContent={parseNoteContent(note.content) as JSONContent | null}
       initialCategory={note.category || 'Genel'}
       initialTags={note.tags || ''}
       createdAt={note.createdAt}
@@ -165,6 +156,13 @@ export default function NoteEditPage() {
       onChange={handleChange}
       onTogglePin={handleTogglePin}
       onSuggestTags={handleSuggestTags}
+      actionsSlot={
+        <ShareNoteButton
+          noteId={id}
+          shareToken={note.shareToken}
+          onChange={(shareToken) => setNote((n) => (n ? { ...n, shareToken } : n))}
+        />
+      }
     />
   );
 }

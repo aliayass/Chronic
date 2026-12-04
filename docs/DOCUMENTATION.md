@@ -81,7 +81,8 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | `/api/Dashboard` | İstatistikler ve genel bakış verileri. |
 | `/api/Projects` | Proje CRUD işlemleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |
-| `/api/Notes` | Zengin içerikli not yönetimi; `GET {id}` tek not (yalnızca sahibi, yoksa 404). |
+| `/api/Notes` | Zengin içerikli not yönetimi; `GET {id}` tek not (yalnızca sahibi, yoksa 404). `POST {id}/share` herkese açık bağlantı açar (idempotent; nota `shareToken` yazılır), `DELETE {id}/share` kapatır (anahtar silinir, yeniden paylaşımda yeni anahtar). |
+| `/api/Shared` | **Anonim**: `GET {token}` paylaşılan notun `{ title, content, category, updatedAt }` görünümü — yazar/ID içermez, `Cache-Control: no-store`, `session` rate limit'i; paylaşım kapalı/not silinmiş/anahtar yanlış → 404. Web sayfası: `/s/{token}` (`noindex`, `no-referrer`). |
 | `/api/Search` | Global arama: `GET ?q=` (2–100 karakter) `&limit=` (tür başına 1–20, varsayılan 5). Notlar, görevler, günlük, projeler ve sözlükte (ortak terimler dahil) büyük/küçük harf duyarsız arar → `[{ type: note|task|journal|project|term, id, title, snippet, updatedAt, projectId? }]`. TipTap JSON içerik düz metne çevrilerek eşleştirilir (JSON anahtarları eşleşmez); `snippet` eşleşmenin çevresidir. |
 | `/api/Journals` | Günlük girişleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Dictionary` | Kullanıcının sözlüğü: listele (kendi + ortak terimler, `isShared`), oluştur, `PUT`/`DELETE {id}` (yalnızca sahibi; ortak veya başkasının terimi → 404). |

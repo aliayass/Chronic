@@ -94,8 +94,9 @@ Tüm hata yanıtları RFC 7807 **`ProblemDetails`** biçimindedir (`Content-Type
 { "type": "...", "title": "Bulunamadı", "status": 404, "detail": "Kullanıcıya gösterilecek mesaj", "instance": "/api/...", "traceId": "..." }
 ```
 
-- `title` genel sınıftır (Geçersiz istek, Yetkisiz, Bulunamadı, Çok fazla istek, Sunucu hatası, Doğrulama hatası); kullanıcıya **`detail`** gösterilir.
-- Doğrulama hatalarında (`400`, `title: "Doğrulama hatası"`) alan bazlı mesajlar `errors` içindedir: `{ "errors": { "Email": ["..."] } }`.
+- `title` genel sınıftır (Geçersiz istek, Yetkisiz, Bulunamadı, Çok fazla istek, Dış servis hatası, Servis kullanılamıyor, Sunucu hatası, Doğrulama hatası); kullanıcıya **`detail`** gösterilir.
+- Doğrulama hatalarında (`400`, `title: "Doğrulama hatası"`) alan bazlı **Türkçe** mesajlar `errors` içindedir; anahtarlar JSON gövdesiyle aynı **camelCase**: `{ "errors": { "email": ["Geçerli bir e-posta adresi girin."] } }`. Bozuk JSON'da yalnızca ilgili alan (`term`) ya da `body` anahtarı döner; iç tip adları sızmaz. Mesaj şablonları ve alan adlarının Türkçe karşılıkları: `WebAPI/Validation/TurkishValidation.cs` (yeni DTO alanı eklerken sözlüğe ekleyin).
+- AI uçları: sağlayıcı/ağ hatasında `502` ("AI servisine şu an ulaşılamıyor..."), sunucuda API anahtarı yoksa `503` ("AI özelliği sunucuda yapılandırılmamış."). Başarılı yanıt her zaman `200 { "result": "..." }`; hata metni artık `result` içinde dönmez. `GET /api/ai/daily-recap` AI başarısız olsa da sayıları `200` ile döner, `summary` alanında mesaj olur.
 - `429` (rate limit) ve `500` dahil her durumda aynı biçim; production'da 500 `detail`'i genel mesajdır, ayrıntı yalnızca loglarda. `traceId` log eşleştirmesi içindir.
 - Web istemcisi mesajı `src/lib/problem.ts` → `problemMessage()` ile okur (mobil ile paylaşılacak).
 

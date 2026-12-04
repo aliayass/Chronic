@@ -13,7 +13,7 @@ import {
   chatWithNoteContext, jsonToText, parseProposal,
   type ChatTurn, type ProposalAction,
 } from '@/lib/ai';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 
 /** Nottaki kod bloklarını (dil bilgisiyle) toplar. */
 function extractCodeBlocks(json: JSONContent | null): { code: string; language: string }[] {
@@ -214,8 +214,8 @@ export function AIChatSidebar({
       }
       if (blocks.length > 3) results.push(`_İlk 3 kod bloğu açıklandı (toplam ${blocks.length})._`);
       setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: results.join('\n\n') }]);
-    } catch {
-      setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: '⚠️ Hata: Kod açıklaması alınamadı.' }]);
+    } catch (err) {
+      setMessages(prev => [...prev, { id: crypto.randomUUID(), role: 'assistant', content: `⚠️ Hata: ${getApiErrorMessage(err, 'Kod açıklaması alınamadı.')}` }]);
     } finally {
       setLoading(false);
     }

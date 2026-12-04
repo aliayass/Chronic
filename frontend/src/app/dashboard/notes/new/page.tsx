@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { EditorCanvas, type EditorCanvasSaveData } from '@/components/editor/EditorCanvas';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 
 export default function NewNotePage() {
   const router = useRouter();
@@ -34,8 +34,8 @@ export default function NewNotePage() {
     try {
       const res = await api.post('/ai/suggest-tags', { content: text });
       return res.data.result ?? '';
-    } catch {
-      toast.error('AI etiketleri alınamadı.');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'AI etiketleri alınamadı.'));
       return '';
     }
   };

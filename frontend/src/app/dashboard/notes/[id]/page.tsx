@@ -8,7 +8,7 @@ import { Loader2, Check } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { EditorCanvas, type EditorCanvasSaveData } from '@/components/editor/EditorCanvas';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 
 interface Note {
   id: string;
@@ -127,8 +127,8 @@ export default function NoteEditPage() {
     try {
       const res = await api.post('/ai/suggest-tags', { content: text });
       return res.data.result ?? '';
-    } catch {
-      toast.error('AI etiketleri alınamadı.');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'AI etiketleri alınamadı.'));
       return '';
     }
   };

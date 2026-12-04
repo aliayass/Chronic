@@ -6,7 +6,7 @@ import { Sparkles, Loader2, RefreshCw, BookMarked, FileText, CheckCircle2 } from
 import { format, subDays } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { toast } from 'sonner';
-import api from '@/lib/api';
+import api, { getApiErrorMessage } from '@/lib/api';
 import { cn } from '@/lib/utils';
 
 interface DailyRecapItem {
@@ -48,8 +48,8 @@ export function DailyRecapCard() {
       const date = format(subDays(new Date(), dayOffset), 'yyyy-MM-dd');
       const res = await api.get('/ai/daily-recap', { params: { date } });
       setRecap(res.data);
-    } catch {
-      toast.error('Günün özeti alınamadı.');
+    } catch (err) {
+      toast.error(getApiErrorMessage(err, 'Günün özeti alınamadı.'));
     } finally {
       setLoading(false);
     }

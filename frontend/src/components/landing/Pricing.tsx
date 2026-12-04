@@ -5,40 +5,10 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Check, Zap } from 'lucide-react';
 import { staggerContainer, staggerItem } from '@/lib/animations';
+import { formatUsd, getDisplayPrice, plans, yearlySavingPercent } from '@/lib/pricing';
 
-const plans = [
-  {
-    name: 'Başlangıç',
-    desc: 'Kişisel kullanım için ideal',
-    monthlyPrice: 0,
-    yearlyPrice: 0,
-    color: '#00d4a8',
-    features: ['100 not limiti', '3 aktif proje', 'Temel Markdown editör', 'Blog yayınlama', 'Topluluk desteği'],
-    cta: 'Ücretsiz Başla',
-    href: '/register',
-  },
-  {
-    name: 'Pro',
-    desc: 'Profesyoneller için',
-    monthlyPrice: 9.99,
-    yearlyPrice: 7.99,
-    color: '#7c5cff',
-    popular: true,
-    features: ['Sınırsız not', 'Sınırsız proje', 'AI asistan (500 istek/ay)', 'Gelişmiş analitik', 'Öncelikli destek', 'Özel domain'],
-    cta: 'Pro\'ya Geç',
-    href: '/register?plan=pro',
-  },
-  {
-    name: 'Takım',
-    desc: 'Ekipler için',
-    monthlyPrice: 24.99,
-    yearlyPrice: 19.99,
-    color: '#a78bfa',
-    features: ['Pro\'nun her şeyi', '10 takım üyesi', 'Gerçek zamanlı işbirliği', 'Admin paneli', 'SSO / SAML', '7/24 destek'],
-    cta: 'Ekiple Başla',
-    href: '/register?plan=team',
-  },
-];
+const proPlan = plans.find((p) => p.id === 'pro');
+const yearlySaving = proPlan ? yearlySavingPercent(proPlan) : 0;
 
 export function Pricing() {
   const [isYearly, setIsYearly] = useState(false);
@@ -79,7 +49,7 @@ export function Pricing() {
             </button>
             <span className={`text-sm font-medium transition-colors flex items-center gap-2 ${isYearly ? 'text-[#f5f3ff]' : 'text-[#52525b]'}`}>
               Yıllık
-              <span className="text-[10px] px-2 py-0.5 bg-[#00d4a8]/15 text-[#00d4a8] rounded-full border border-[#00d4a8]/20">%20 tasarruf</span>
+              <span className="text-[10px] px-2 py-0.5 bg-[#00d4a8]/15 text-[#00d4a8] rounded-full border border-[#00d4a8]/20">%{yearlySaving} tasarruf</span>
             </span>
           </motion.div>
         </motion.div>
@@ -92,7 +62,9 @@ export function Pricing() {
           viewport={{ once: true, margin: '-80px' }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {plans.map((plan) => (
+          {plans.map((plan) => {
+            const price = getDisplayPrice(plan, isYearly);
+            return (
             <motion.div
               key={plan.name}
               variants={staggerItem}
@@ -105,6 +77,14 @@ export function Pricing() {
                 boxShadow: '0 0 40px rgba(124,92,255,0.15), inset 0 0 40px rgba(124,92,255,0.03)',
               } : {}}
             >
+              {!plan.popular && plan.badge && (
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                  <div className="px-3 py-1 rounded-full bg-[#a78bfa]/15 border border-[#a78bfa]/30 text-[#a78bfa] text-xs font-bold">
+                    {plan.badge}
+                  </div>
+                </div>
+              )}
+
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7c5cff] text-white text-xs font-bold shadow-lg shadow-[#7c5cff]/40">
@@ -122,19 +102,20 @@ export function Pricing() {
                 <p className="text-sm text-[#52525b]">{plan.desc}</p>
               </div>
 
-              <div className="flex items-end gap-1">
-                <motion.span
-                  key={`${plan.name}-${isYearly}`}
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-4xl font-black text-[#f5f3ff]"
-                >
-                  {(isYearly ? plan.yearlyPrice : plan.monthlyPrice) === 0
-                    ? 'Ücretsiz'
-                    : `$${isYearly ? plan.yearlyPrice : plan.monthlyPrice}`}
-                </motion.span>
-                {(isYearly ? plan.yearlyPrice : plan.monthlyPrice) > 0 && (
-                  <span className="text-sm text-[#52525b] mb-1">/ay</span>
+              <div>
+                <div className="flex items-end gap-1">
+                  <motion.span
+                    key={`${plan.name}-${isYearly}`}
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-4xl font-black text-[#f5f3ff]"
+                  >
+                    {price.perMonth === 0 ? 'Ücretsiz' : formatUsd(price.perMonth)}
+                  </motion.span>
+                  {price.perMonth > 0 && <span className="text-sm text-[#52525b] mb-1">/ay</span>}
+                </div>
+                {price.billedYearly !== null && price.billedYearly > 0 && (
+                  <p className="text-xs text-[#52525b] mt-1">Yıllık {formatUsd(price.billedYearly)} olarak faturalandırılır</p>
                 )}
               </div>
 
@@ -159,7 +140,8 @@ export function Pricing() {
                 </button>
               </Link>
             </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
 
         <motion.p
@@ -168,7 +150,9 @@ export function Pricing() {
           viewport={{ once: true }}
           className="text-center text-sm text-[#52525b] mt-8"
         >
-          Ücretsiz plan için kredi kartı gerekmez. İstediğin zaman iptal et.
+          Ücretsiz plan için kredi kartı gerekmez. İstediğin zaman iptal et. Mevcut aboneler zamlardan etkilenmez.
+          <br />
+          Takım planı yakında.
         </motion.p>
       </div>
     </section>

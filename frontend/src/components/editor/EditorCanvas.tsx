@@ -74,15 +74,21 @@ export function EditorCanvas({
   const [suggestingTags, setSuggestingTags] = useState(false);
 
   const editorRef = useRef<RichTextEditorHandle>(null);
-  const isInitial = useRef(true);
+  // Son bildirilen durum: yalnızca gerçekten değişince onChange çağrılır. (Bir "ilk render'ı atla"
+  // bayrağı StrictMode'da efekt iki kez çalışınca bozuluyordu: not açılır açılmaz otomatik kaydediliyordu.)
+  const lastEmitted = useRef<string | null>(null);
 
   // onChange — yalnızca kullanıcı değişikliklerinde
   useEffect(() => {
-    if (isInitial.current) {
-      isInitial.current = false;
+    const data = { title, content: content ?? EMPTY_DOC, category, tags };
+    const serialized = JSON.stringify(data);
+    if (lastEmitted.current === null) {
+      lastEmitted.current = serialized; // ilk durum (sunucudan gelen) — kayıt gerektirmez
       return;
     }
-    onChange?.({ title, content: content ?? EMPTY_DOC, category, tags });
+    if (serialized === lastEmitted.current) return;
+    lastEmitted.current = serialized;
+    onChange?.(data);
   }, [title, content, category, tags, onChange]);
 
   const applyProposal = useCallback((action: ProposalAction, markdown: string) => {

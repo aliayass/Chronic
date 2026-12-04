@@ -1,17 +1,17 @@
 # Graph Report - problem  (2026-12-04)
 
 ## Corpus Check
-- 265 files · ~68,754 words
+- 276 files · ~71,400 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 9 file(s) not represented in the graph (top: (none) 4, .example 1, .toml 1)
 
 ## Summary
-- 2114 nodes · 5519 edges · 103 communities (79 shown, 24 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 434 edges (avg confidence: 0.85)
+- 2206 nodes · 5741 edges · 103 communities (85 shown, 18 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 443 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `92fa651e`
+- Built from commit: `78d0e004`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,8 +19,8 @@
 - package.json
 - AccountService.ExportAsync
 - CI Workflow Pipeline
-- Dashboard UI & React Libs
-- utils.ts
+- SearchService.SearchAsync
+- JournalEditor.tsx
 - Guid
 - Chronic.Application.DTOs.AI
 - .NET Solution Projects
@@ -28,7 +28,7 @@
 - Projects/Tasks Controllers
 - ProjectDto
 - Landing Redesign Prompt
-- DependencyInjection.AddPersistenceServices
+- CancellationToken
 - JournalDto
 - Task
 - AI Chat Sidebar
@@ -38,23 +38,23 @@
 - Neon Postgres Skill
 - AuthController.cs
 - JournalsController.cs
-- HttpGet
+- DictionaryController.Update
 - Dashboard Page Actions
 - react
 - AuthResult
 - ApplicationDbContext
-- getApiErrorMessage
+- DictionaryController.cs
 - GetDashboardSummaryQuery.cs
 - AIResponseDto
 - Auth Commands & Handlers
-- IRequestHandler
+- IRequest
 - Chronic - Teknik Dökümantasyon 📚
 - TypeScript Config
 - IActionResult
 - TaskRepository
 - TaskItem
 - DateTime
-- notes/page.tsx
+- GlobalSearch.tsx
 - Journal
 - Launch Settings
 - tasks/page.tsx
@@ -81,12 +81,12 @@
 - Chronic.Application.DTOs.Notes
 - updates
 - Güvenlik
-- app/layout.tsx
+- journal/page.tsx
 - Security Policy
 - Next.js Starter Icons
 - npm Scripts
 - Hero Image Concept
-- AuthController.ForgotPassword
+- Program.cs
 - Frontend README
 - Project Rules & Standards (BMG)
 - Validation Rules
@@ -96,21 +96,21 @@
 - Veritabanı Migration Runbook'u
 - Mobil Uygulama Stratejisi
 - NoteChatCommandHandler.Handle
-- ProjectDtos.cs
+- TurkishValidation.cs
 - DictionaryTerm
-- next.config.ts
-- IAuthService
-- AIController
+- GetNoteByIdQuery
+- ForgotPasswordCommand
+- IActionResult
 - ProducesResponseType
 - Chronic — Yol Haritası
 - LogoutCommand
-- AIServiceException
+- PlainText
 - GetDashboardSummaryQueryHandler
 - NotesController
 - SessionTests.cs
-- AuthController.ResetPassword
+- ResetPasswordCommand
 - DependencyInjection.AddInfrastructureServices
-- DeleteNoteCommand
+- SuggestTagsCommand
 - ExceptionMiddleware
 - TurkishMetadataProvider
 - GetCurrentUserQuery
@@ -121,13 +121,13 @@
 1. `ChronicApiFactory` - 41 edges
 2. `TaskDto` - 41 edges
 3. `cn()` - 40 edges
-4. `react` - 34 edges
-5. `SessionTests` - 31 edges
-6. `lucide-react` - 31 edges
+4. `react` - 35 edges
+5. `lucide-react` - 32 edges
+6. `SessionTests` - 31 edges
 7. `ApplicationDbContext` - 29 edges
 8. `NoteDto` - 28 edges
 9. `Chronic.Application.DTOs.Projects` - 28 edges
-10. `AuthService` - 26 edges
+10. `getApiErrorMessage()` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Faz 1 — Teknik temel` --references--> `parseJournalContent()`  [INFERRED]
@@ -149,11 +149,11 @@
 - **Clean Architecture Backend Layers** — agents_clean_architecture, docs_documentation_core_layer, docs_documentation_infrastructure_layer, docs_documentation_presentation_layer [EXTRACTED 1.00]
 - **Secret Handling Across Envs and CI** — agents_never_hardcode_secrets, security_secret_management, readme_environment_variables, security_gitleaks_ci_scan, security_leaked_secret_response [INFERRED 0.85]
 
-## Communities (103 total, 24 thin omitted)
+## Communities (103 total, 18 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.04
-Nodes (74): eslintConfig, dependencies, axios@^1.20.0, class-variance-authority@^0.7.1, clsx@^2.1.1, framer-motion@^14.14.0, lucide-react@^1.14.0, marked@^18.0.3 (+66 more)
+Cohesion: 0.03
+Nodes (80): eslintConfig, dependencies, axios@^1.20.0, class-variance-authority@^0.7.1, date-fns@^4.1.0, framer-motion@^14.14.0, geist@^1.9.2, lucide-react@^1.14.0 (+72 more)
 
 ### Community 1 - "AccountService.ExportAsync"
 Cohesion: 0.07
@@ -163,57 +163,57 @@ Nodes (23): AccountExportDto, AccountProfileDto, ChangePasswordDto, DeleteAccoun
 Cohesion: 0.05
 Nodes (48): defaults, env, name, runs-on, steps, concurrency, cancel-in-progress, group (+40 more)
 
-### Community 3 - "Dashboard UI & React Libs"
-Cohesion: 0.20
-Nodes (15): CTASection(), Home(), HowItWorks(), features, Features(), Footer(), Hero(), Navbar() (+7 more)
+### Community 3 - "SearchService.SearchAsync"
+Cohesion: 0.16
+Nodes (8): SearchResultDto, SearchResultTypes, SearchQuery, SearchQueryHandler, ISearchService, SearchService, Chronic.Application.DTOs.Search, Chronic.Application.Interfaces.Search
 
-### Community 4 - "utils.ts"
-Cohesion: 0.12
-Nodes (16): react-dom@19.3.1, @tiptap/suggestion@^3.35.1, DragHandleMenu(), MenuItem(), ITEMS, SlashCommand, Divider(), MenuBtn() (+8 more)
+### Community 4 - "JournalEditor.tsx"
+Cohesion: 0.08
+Nodes (27): clsx@^2.1.1, EditJournalPage(), JournalEntry, NewJournalPage(), DragHandleMenu(), MenuItem(), ITEMS, SlashCommand (+19 more)
 
 ### Community 5 - "Guid"
-Cohesion: 0.12
-Nodes (16): TaskDto, CreateTaskCommand, CreateTaskCommandHandler, DeleteTaskCommand, DeleteTaskCommandHandler, MoveTaskCommand, MoveTaskCommandHandler, ToggleTaskCommand (+8 more)
+Cohesion: 0.11
+Nodes (17): TaskDto, CreateTaskCommand, CreateTaskCommandHandler, MoveTaskCommand, MoveTaskCommandHandler, ToggleTaskCommand, ToggleTaskCommandHandler, UpdateTaskCommand (+9 more)
 
 ### Community 6 - "Chronic.Application.DTOs.AI"
-Cohesion: 0.15
-Nodes (9): Chronic.Application.Features.AI.Queries.DailyRecap, Chronic.Application.DTOs.AI, Chronic.Application.Features.AI.Commands.NoteChat, Chronic.Application.Features.AI.Commands.ExplainCode, Chronic.Application.Features.AI.Commands.SuggestTags, Chronic.Application.Features.AI.Commands.EvaluateJournal, Chronic.Application.Interfaces.AI, Chronic.Application.Features.AI.Commands.ExtractJournalTags (+1 more)
+Cohesion: 0.17
+Nodes (7): Chronic.Application.Features.AI.Queries.DailyRecap, Chronic.Application.DTOs.AI, Chronic.Application.Features.AI.Commands.NoteChat, Chronic.Application.Features.AI.Commands.ExplainCode, Chronic.Application.Features.AI.Commands.EvaluateJournal, Chronic.Application.Features.AI.Commands.ExtractJournalTags, Chronic.Application.Features.AI.Commands.Summarize
 
 ### Community 7 - ".NET Solution Projects"
 Cohesion: 0.06
 Nodes (34): net10.0, Microsoft.NET.Sdk, net10.0, Microsoft.NET.Sdk, net10.0, Microsoft.AspNetCore.Authentication.JwtBearer (10.0.15), Microsoft.NET.Sdk, net10.0 (+26 more)
 
 ### Community 8 - "NoteDto"
-Cohesion: 0.15
-Nodes (10): NoteDto, CreateNoteCommand, CreateNoteCommandHandler, TogglePinNoteCommand, TogglePinNoteCommandHandler, UpdateNoteCommand, UpdateNoteCommandHandler, INoteRepository (+2 more)
+Cohesion: 0.13
+Nodes (12): NoteDto, CreateNoteCommand, CreateNoteCommandHandler, DeleteNoteCommand, DeleteNoteCommandHandler, TogglePinNoteCommand, TogglePinNoteCommandHandler, UpdateNoteCommand (+4 more)
 
 ### Community 9 - "Projects/Tasks Controllers"
-Cohesion: 0.09
-Nodes (15): Chronic.Application.Features.Tasks.Commands.Move, Chronic.Application.Features.Auth.Commands.ResetPassword, Chronic.Application.Features.Tasks.Queries.GetAllByUser, Chronic.Application.Features.Tasks.Queries.GetByProject, Chronic.Application.Features.Auth.Commands.ForgotPassword, Chronic.Application.DTOs.Projects, Chronic.Application.Features.Projects.Commands.Update, Chronic.Application.Features.Tasks.Commands.UpdateStatus (+7 more)
+Cohesion: 0.11
+Nodes (10): Chronic.Application.Features.Tasks.Queries.GetAllByUser, Chronic.Application.Features.Tasks.Queries.GetByProject, Chronic.Application.DTOs.Projects, Chronic.Application.Features.Projects.Commands.Update, Chronic.Application.Features.Tasks.Commands.UpdateStatus, Chronic.Application.Interfaces.Projects, Chronic.Application.Features.Tasks.Commands.Create, Chronic.Application.Features.Tasks.Commands.Update (+2 more)
 
 ### Community 10 - "ProjectDto"
-Cohesion: 0.15
-Nodes (9): ProjectDto, CreateProjectCommand, CreateProjectCommandHandler, UpdateProjectCommand, UpdateProjectCommandHandler, GetAllProjectsQuery, GetAllProjectsQueryHandler, IProjectRepository (+1 more)
+Cohesion: 0.14
+Nodes (11): ProjectDto, CreateProjectCommand, CreateProjectCommandHandler, DeleteProjectCommand, DeleteProjectCommandHandler, UpdateProjectCommand, UpdateProjectCommandHandler, GetAllProjectsQuery (+3 more)
 
 ### Community 11 - "Landing Redesign Prompt"
 Cohesion: 0.06
 Nodes (32): 1. Navigasyon (Sticky, Floating), 2. Hero Section — Asıl Etkileyici Kısım, 3. Hero Görseli — UYGULAMA MOCK-UP, 4. "Features" Bölümü — Bento Grid, 5. "How It Works" — Scroll Storytelling, 6. Sosyal Kanıt — Testimonials, 7. Pricing — 3 plan, 8. CTA Section (+24 more)
 
-### Community 12 - "DependencyInjection.AddPersistenceServices"
-Cohesion: 0.08
-Nodes (19): CreateDictionaryTermDto, DictionaryTermDto, UpdateDictionaryTermDto, CreateDictionaryTermCommand, CreateDictionaryTermCommandHandler, DeleteDictionaryTermCommand, DeleteDictionaryTermCommandHandler, UpdateDictionaryTermCommand (+11 more)
+### Community 12 - "CancellationToken"
+Cohesion: 0.18
+Nodes (9): DictionaryTermDto, CreateDictionaryTermCommand, CreateDictionaryTermCommandHandler, UpdateDictionaryTermCommand, UpdateDictionaryTermCommandHandler, GetAllDictionaryTermsQuery, GetAllDictionaryTermsQueryHandler, IDictionaryRepository (+1 more)
 
 ### Community 13 - "JournalDto"
-Cohesion: 0.14
-Nodes (12): JournalDto, CreateJournalCommand, CreateJournalCommandHandler, DeleteJournalCommand, DeleteJournalCommandHandler, UpdateJournalCommand, UpdateJournalCommandHandler, GetJournalByIdQuery (+4 more)
+Cohesion: 0.13
+Nodes (12): JournalDto, CreateJournalCommand, CreateJournalCommandHandler, UpdateJournalCommand, UpdateJournalCommandHandler, GetAllJournalsQuery, GetAllJournalsQueryHandler, GetJournalByIdQuery (+4 more)
 
 ### Community 14 - "Task"
-Cohesion: 0.07
-Nodes (23): AccountTests, AuthTests, ChronicApiFactory, RefreshReuseGraceSeconds, DictionaryTests, A, B, InboxTaskTests (+15 more)
+Cohesion: 0.06
+Nodes (26): AccountTests, AuthTests, ChronicApiFactory, RefreshReuseGraceSeconds, DictionaryTests, A, B, InboxTaskTests (+18 more)
 
 ### Community 15 - "AI Chat Sidebar"
-Cohesion: 0.07
-Nodes (44): @tiptap/react@^3.35.1, Note, NoteEditPage(), handleSuggestTags(), parseContent(), getPreviewText(), NoteCard(), NotesPage() (+36 more)
+Cohesion: 0.06
+Nodes (51): RFC-7807, Note, NoteEditPage(), handleSuggestTags(), parseContent(), NewNotePage(), handleSuggestTags(), getPreviewText() (+43 more)
 
 ### Community 16 - "api"
 Cohesion: 0.20
@@ -224,7 +224,7 @@ Cohesion: 0.10
 Nodes (21): MVP Future Plans (AI code analysis, PDF export, SignalR), Dashboard Premium Refresh, 1. Ortam değişkenleri, 2. Backend'i Docker ile çalıştırma (önerilen), 3. Frontend'i çalıştırma, Backend, Chronic, Dashboard Module (Recharts activity charts) (+13 more)
 
 ### Community 18 - "AIDtos.cs"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (9): AIEvaluateJournalRequestDto, AIExplainCodeRequestDto, AIExtractJournalTagsRequestDto, AISuggestTagsRequestDto, AISummarizeRequestDto, DailyRecapDto, DailyRecapItem, GetDailyRecapQuery (+1 more)
 
 ### Community 19 - "Neon Postgres Skill"
@@ -232,48 +232,48 @@ Cohesion: 0.08
 Nodes (24): Neon Autoscaling, Neon JS SDK (@neondatabase/neon-js), Autoscaling, Branching, Connection Methods & Drivers, Connection Pooling, Developer Tools, Fetching Docs as Markdown (+16 more)
 
 ### Community 20 - "AuthController.cs"
-Cohesion: 0.07
-Nodes (10): ProblemTitles, SecurityHeadersMiddleware, RateLimitPolicies, Chronic.Application, Chronic.WebAPI.Controllers, Chronic.Persistence, Chronic.Application.Features.Auth.Commands.ChangePassword, Chronic.WebAPI.Validation (+2 more)
+Cohesion: 0.09
+Nodes (6): ProblemTitles, Chronic.Application.Features.Account.Commands, Chronic.WebAPI.Controllers, Chronic.Application.Features.Auth.Commands.ChangePassword, Chronic.Application.Features.Search, Chronic.WebAPI.Middleware
 
 ### Community 21 - "JournalsController.cs"
-Cohesion: 0.18
-Nodes (7): Chronic.Application.Features.Journals.Queries.GetAll, Chronic.Application.Features.Journals.Commands.Delete, Chronic.Application.DTOs.Journals, Chronic.Application.Features.Journals.Commands.Update, Chronic.Application.Interfaces.Journals, Chronic.Application.Features.Journals.Queries.GetById, Chronic.Application.Features.Journals.Commands.Create
+Cohesion: 0.13
+Nodes (10): Chronic.Application.Features.Journals.Queries.GetAll, Chronic.Application.Features.Notes.Commands.Delete, Chronic.Application.Features.Journals.Commands.Delete, Chronic.Application.DTOs.Journals, Chronic.Application.Features.Journals.Commands.Update, Chronic.Application.Interfaces.Journals, Chronic.Application.Features.Journals.Queries.GetById, Chronic.Application.Features.Journals.Commands.Create (+2 more)
 
 ### Community 23 - "Dashboard Page Actions"
-Cohesion: 0.10
-Nodes (21): CHART_DAYS, ChartPoint, ChartsData, DashboardData, DashboardPage(), fetchProjects(), openTaskModal(), Field() (+13 more)
+Cohesion: 0.08
+Nodes (25): CHART_DAYS, ChartPoint, ChartsData, DashboardData, DashboardPage(), fetchProjects(), openTaskModal(), Field() (+17 more)
 
 ### Community 24 - "react"
 Cohesion: 0.06
-Nodes (52): date-fns@^4.1.0, DictionaryTerm, EditJournalPage(), JournalEntry, NewJournalPage(), getMoodEmoji(), getMoodLabel(), getPreviewText() (+44 more)
+Nodes (57): nextConfig, securityHeaders, DashboardInner(), DashboardLayout(), isMobileViewport(), navItems, Section(), SettingsPage() (+49 more)
 
 ### Community 25 - "AuthResult"
-Cohesion: 0.11
+Cohesion: 0.13
 Nodes (12): AuthResult, ClientInfo, LoginCommand, LoginCommandHandler, RefreshTokenCommand, RefreshTokenCommandHandler, RegisterCommand, RegisterCommandHandler (+4 more)
 
 ### Community 26 - "ApplicationDbContext"
 Cohesion: 0.18
 Nodes (7): ApplicationDbContext, DictionaryTerms, Journals, Notes, Projects, RefreshTokens, Tasks
 
-### Community 27 - "getApiErrorMessage"
-Cohesion: 0.11
-Nodes (24): NewNotePage(), handleSuggestTags(), Section(), SettingsPage(), handleDelete(), handleExport(), handlePassword(), handleProfile() (+16 more)
+### Community 27 - "DictionaryController.cs"
+Cohesion: 0.21
+Nodes (6): Chronic.Application.Features.Dictionary.Queries.GetAll, Chronic.Application.Features.Dictionary.Commands.Update, Chronic.Application.Features.Dictionary.Commands.Create, Chronic.Application.Interfaces.Dictionary, Chronic.Application.DTOs.Dictionary, Chronic.Application.Features.Dictionary.Commands.Delete
 
 ### Community 28 - "GetDashboardSummaryQuery.cs"
-Cohesion: 0.12
-Nodes (10): DashboardChartPointDto, DashboardChartsDto, GetDashboardChartsQuery, GetDashboardChartsQueryHandler, IDashboardRepository, DashboardRepository, DashboardController, Chronic.Application.Features.Dashboard.Queries (+2 more)
+Cohesion: 0.15
+Nodes (8): DashboardChartPointDto, DashboardChartsDto, GetDashboardChartsQuery, GetDashboardChartsQueryHandler, IDashboardRepository, DashboardRepository, Chronic.Application.DTOs.Dashboard, Chronic.Application.Interfaces.Dashboard
 
 ### Community 29 - "AIResponseDto"
-Cohesion: 0.15
-Nodes (12): AIResponseDto, EvaluateJournalCommand, EvaluateJournalCommandHandler, ExplainCodeCommand, ExplainCodeCommandHandler, ExtractJournalTagsCommand, ExtractJournalTagsCommandHandler, SuggestTagsCommand (+4 more)
+Cohesion: 0.13
+Nodes (10): AIResponseDto, EvaluateJournalCommand, EvaluateJournalCommandHandler, ExplainCodeCommand, ExplainCodeCommandHandler, ExtractJournalTagsCommand, ExtractJournalTagsCommandHandler, SummarizeCommand (+2 more)
 
 ### Community 30 - "Auth Commands & Handlers"
 Cohesion: 0.21
 Nodes (5): Chronic.Application.Features.Auth.Commands.RefreshToken, Chronic.Application.Features.Auth.Commands.Register, Chronic.Application.Features.Auth.Commands.Login, Chronic.Application.Interfaces.Auth, Chronic.Application.DTOs.Auth
 
-### Community 31 - "IRequestHandler"
-Cohesion: 0.21
-Nodes (7): GetAllJournalsQuery, GetAllJournalsQueryHandler, GetAllNotesQuery, GetAllNotesQueryHandler, DeleteProjectCommandHandler, GetAllTasksByUserQuery, GetAllTasksByUserQueryHandler
+### Community 31 - "IRequest"
+Cohesion: 0.18
+Nodes (6): DeleteDictionaryTermCommand, DeleteDictionaryTermCommandHandler, DeleteJournalCommand, DeleteJournalCommandHandler, DeleteTaskCommand, DeleteTaskCommandHandler
 
 ### Community 32 - "Chronic - Teknik Dökümantasyon 📚"
 Cohesion: 0.25
@@ -283,6 +283,10 @@ Nodes (8): 1. Proje Genel Bakış, 3. Veritabanı Yapısı ve İlişkiler, 4. Ki
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
+### Community 34 - "IActionResult"
+Cohesion: 0.09
+Nodes (6): CreateProjectDto, CreateTaskDto, MoveTaskDto, UpdateTaskDto, UpdateTaskStatusDto, TasksController
+
 ### Community 36 - "TaskItem"
 Cohesion: 0.17
 Nodes (9): TaskItem, Description, DueDate, Priority, Project, ProjectId, Status, Title (+1 more)
@@ -291,9 +295,9 @@ Nodes (9): TaskItem, Description, DueDate, Priority, Project, ProjectId, Status,
 Cohesion: 0.07
 Nodes (15): InitialCreate, AddPriorityDueDateAndNoteMeta, AddJournalTags, AddBlogPublishingAndSlug, AddRefreshTokens, AddDictionaryTermOwner, RemoveBlogAndTags, TaskOwnerAndInbox (+7 more)
 
-### Community 38 - "notes/page.tsx"
-Cohesion: 0.16
-Nodes (16): categoryOf(), DictionaryPage(), closeModal(), handleCreate(), DashboardInner(), DashboardLayout(), isMobileViewport(), navItems (+8 more)
+### Community 38 - "GlobalSearch.tsx"
+Cohesion: 0.11
+Nodes (23): categoryOf(), DictionaryPage(), closeModal(), handleCreate(), DictionaryTerm, NotesPage(), GlobalSearch(), onKeyDown() (+15 more)
 
 ### Community 39 - "Journal"
 Cohesion: 0.33
@@ -311,9 +315,13 @@ Nodes (18): @dnd-kit/core@^6.3.1, COLUMNS, KanbanColumn(), PRIORITY_CONFIG, Proj
 Cohesion: 0.33
 Nodes (5): Project, Description, Name, Tasks, UserId
 
+### Community 43 - "AIService"
+Cohesion: 0.19
+Nodes (3): AIServiceException, IsNotConfigured, AIService
+
 ### Community 44 - "session.ts"
-Cohesion: 0.09
-Nodes (43): RFC-7807, AuthContext, AuthMessage, AuthProvider(), endLocalSession(), openAuthChannel(), Probe(), renderAuth() (+35 more)
+Cohesion: 0.10
+Nodes (42): AuthContext, AuthContextType, AuthMessage, AuthProvider(), endLocalSession(), openAuthChannel(), Probe(), renderAuth() (+34 more)
 
 ### Community 45 - "Neon Serverless Postgres Skill"
 Cohesion: 0.15
@@ -324,12 +332,16 @@ Cohesion: 0.22
 Nodes (7): POST /api/AI/chat, AI Features (OpenAI), Frontend /api Proxy to BACKEND_URL, Docker Compose Setup (API + Redis), Environment Variables (.env), CORS Allowlist, Docker Hardening (localhost ports, non-root)
 
 ### Community 47 - "Infrastructure/DependencyInjection.cs"
-Cohesion: 0.20
-Nodes (4): DependencyInjection, Chronic.Infrastructure, Chronic.Infrastructure.Services, Chronic.Application.Interfaces.Email
+Cohesion: 0.18
+Nodes (5): Chronic.Application.Common, Chronic.Infrastructure, Chronic.Application.Interfaces.AI, Chronic.Infrastructure.Services, Chronic.Application.Interfaces.Email
 
 ### Community 48 - "BaseEntity"
 Cohesion: 0.40
 Nodes (5): BaseEntity, CreatedAt, Id, IsDeleted, UpdatedAt
+
+### Community 49 - "ProjectsController.Update"
+Cohesion: 0.16
+Nodes (3): UpdateProjectDto, ProjectsController, SearchController
 
 ### Community 50 - "RefreshToken"
 Cohesion: 0.10
@@ -344,15 +356,15 @@ Cohesion: 0.22
 Nodes (4): AuthContext (Frontend), Frontend App Router Structure, JWT Auth, JWT Auth + Password Reset (Resend)
 
 ### Community 54 - "Persistence/DependencyInjection.cs"
-Cohesion: 0.16
+Cohesion: 0.13
 Nodes (3): DependencyInjection, Chronic.Persistence.Identity, Chronic.Persistence.Services
 
 ### Community 56 - "AuthService"
-Cohesion: 0.17
-Nodes (3): ChangePasswordCommand, ChangePasswordCommandHandler, AuthService
+Cohesion: 0.15
+Nodes (4): ChangePasswordCommand, ChangePasswordCommandHandler, IAuthService, AuthService
 
 ### Community 57 - "DependencyInjection.AddInfrastructureServices"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (4): AccessTokenResult, IJwtService, JwtService, JwtServiceTests
 
 ### Community 58 - "Projects Page Logic"
@@ -368,8 +380,8 @@ Cohesion: 0.25
 Nodes (7): 🏗️ Architecture Standards, 💎 Coding Style, graphify, graphify, Project Rules & Standards (BMG) 🤖⚖️, 🛠️ Tech Stack Specifics, 🔄 Workflow
 
 ### Community 63 - "Chronic.Application.DTOs.Notes"
-Cohesion: 0.18
-Nodes (7): Chronic.Application.Features.Notes.Commands.Create, Chronic.Application.Features.Notes.Queries.GetAll, Chronic.Application.Features.Notes.Commands.Delete, Chronic.Application.Features.Notes.Commands.TogglePin, Chronic.Application.Interfaces.Notes, Chronic.Application.Features.Notes.Commands.Update, Chronic.Application.DTOs.Notes
+Cohesion: 0.13
+Nodes (9): CreateNoteDto, UpdateNoteDto, Chronic.Application.Features.Notes.Commands.Create, Chronic.Application.Features.Dashboard.Queries, Chronic.Application.Features.Notes.Queries.GetAll, Chronic.Application.Features.Notes.Commands.TogglePin, Chronic.Application.Interfaces.Notes, Chronic.Application.Features.Notes.Commands.Update (+1 more)
 
 ### Community 65 - "updates"
 Cohesion: 0.08
@@ -379,9 +391,9 @@ Nodes (25): patterns, patterns, update-types, actions, dotnet-platform, nextjs, 
 Cohesion: 0.22
 Nodes (6): API güvenlik önlemleri, Açık bildirimi, Bir sır sızarsa, Güvenlik, Otomatik korumalar, Sır (secret) yönetimi
 
-### Community 67 - "app/layout.tsx"
-Cohesion: 0.25
-Nodes (5): geist@^1.9.2, metadata, RootLayout(), ConfirmProvider(), geist
+### Community 67 - "journal/page.tsx"
+Cohesion: 0.08
+Nodes (21): getMoodEmoji(), getMoodLabel(), getPreviewText(), JournalEntry, JournalPage(), MOODS, FILTER_CHIPS, FILTER_LABELS (+13 more)
 
 ### Community 68 - "Security Policy"
 Cohesion: 0.25
@@ -398,6 +410,10 @@ Nodes (8): scripts, build, dev, lint, start, test, test:coverage, test:watch
 ### Community 71 - "Hero Image Concept"
 Cohesion: 0.70
 Nodes (5): Hero Image (hero.png), Aether-7 Drone Project - Fuselage Assembly (depicted), Dark Neon Blue-Violet Color Palette, Holographic Translucent UI Panels, System Diagnostics Dashboard Panels (depicted)
+
+### Community 72 - "Program.cs"
+Cohesion: 0.18
+Nodes (4): DependencyInjection, RateLimitPolicies, Chronic.Application, Chronic.Persistence
 
 ### Community 73 - "Frontend README"
 Cohesion: 0.50
@@ -419,44 +435,52 @@ Nodes (8): 1. Kararlar, 2. Backend'in şimdiden uyduğu kurallar, 3. Mobil önce
 Cohesion: 0.24
 Nodes (4): AIChatTurnDto, AINoteChatRequestDto, NoteChatCommand, NoteChatCommandHandler
 
-### Community 83 - "ProjectDtos.cs"
-Cohesion: 0.15
-Nodes (6): CreateProjectDto, CreateTaskDto, MoveTaskDto, UpdateProjectDto, UpdateTaskDto, UpdateTaskStatusDto
+### Community 83 - "TurkishValidation.cs"
+Cohesion: 0.18
+Nodes (3): CreateDictionaryTermDto, UpdateDictionaryTermDto, Chronic.WebAPI.Validation
 
 ### Community 84 - "DictionaryTerm"
 Cohesion: 0.33
 Nodes (5): DictionaryTerm, Category, Definition, Term, UserId
 
-### Community 86 - "IAuthService"
-Cohesion: 0.24
-Nodes (3): ForgotPasswordCommandHandler, ResetPasswordCommandHandler, IAuthService
+### Community 85 - "GetNoteByIdQuery"
+Cohesion: 0.25
+Nodes (3): GetNoteByIdQuery, GetNoteByIdQueryHandler, Chronic.Application.Features.Notes.Queries.GetById
+
+### Community 86 - "ForgotPasswordCommand"
+Cohesion: 0.20
+Nodes (3): ForgotPasswordCommand, ForgotPasswordCommandHandler, Chronic.Application.Features.Auth.Commands.ForgotPassword
+
+### Community 88 - "ProducesResponseType"
+Cohesion: 0.16
+Nodes (4): CreateJournalDto, AccountController, DashboardController, JournalsController
 
 ### Community 89 - "Chronic — Yol Haritası"
 Cohesion: 0.25
 Nodes (6): Chronic — Yol Haritası, Faz 0 — Düzen, Faz 1 — Teknik temel, Faz 2.5 — Ürün odağı (web'i tamamlama), Faz 2 — Kimlik doğrulama, Faz 3 — Ürün ve yayın
 
 ### Community 90 - "LogoutCommand"
-Cohesion: 0.28
+Cohesion: 0.32
 Nodes (3): LogoutCommand, LogoutCommandHandler, Chronic.Application.Features.Auth.Commands.Logout
 
-### Community 91 - "AIServiceException"
-Cohesion: 0.29
-Nodes (3): AIServiceException, IsNotConfigured, Chronic.Application.Common
-
 ### Community 92 - "GetDashboardSummaryQueryHandler"
-Cohesion: 0.43
-Nodes (3): DashboardSummaryDto, GetDashboardSummaryQuery, GetDashboardSummaryQueryHandler
+Cohesion: 0.27
+Nodes (5): DashboardSummaryDto, GetDashboardSummaryQuery, GetDashboardSummaryQueryHandler, GetAllNotesQuery, GetAllNotesQueryHandler
 
-### Community 93 - "NotesController"
-Cohesion: 0.15
-Nodes (3): CreateNoteDto, UpdateNoteDto, NotesController
+### Community 95 - "ResetPasswordCommand"
+Cohesion: 0.32
+Nodes (3): ResetPasswordCommand, ResetPasswordCommandHandler, Chronic.Application.Features.Auth.Commands.ResetPassword
 
 ### Community 96 - "DependencyInjection.AddInfrastructureServices"
+Cohesion: 0.33
+Nodes (3): IEmailService, DependencyInjection, EmailService
+
+### Community 97 - "SuggestTagsCommand"
 Cohesion: 0.28
-Nodes (3): DependencyInjection, IEmailService, EmailService
+Nodes (3): SuggestTagsCommand, SuggestTagsCommandHandler, Chronic.Application.Features.AI.Commands.SuggestTags
 
 ### Community 102 - "GetCurrentUserQuery"
-Cohesion: 0.27
+Cohesion: 0.22
 Nodes (4): CurrentUserDto, GetCurrentUserQuery, GetCurrentUserQueryHandler, Chronic.Application.Features.Auth.Queries.GetCurrentUser
 
 ### Community 103 - "AuthDtos.cs"
@@ -474,23 +498,23 @@ Nodes (4): Next.js Agent Rules (breaking changes), frontend CLAUDE.md (@AGENTS.m
   docs/prompts/chronic-redesign-prompt.md · relation: references
 
 ## Knowledge Gaps
-- **122 isolated node(s):** `RefreshReuseGraceSeconds`, `A`, `B`, `A`, `B` (+117 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 623 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **124 isolated node(s):** `A`, `B`, `RefreshReuseGraceSeconds`, `A`, `B` (+119 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 647 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **18 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Mobil Uygulama Stratejisi` connect `Mobil Uygulama Stratejisi` to `Chronic — Yol Haritası`?**
-  _High betweenness centrality (0.328) - this node is a cross-community bridge._
-- **What connects `RefreshReuseGraceSeconds`, `A`, `B` to the rest of the system?**
-  _122 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.305) - this node is a cross-community bridge._
+- **What connects `A`, `B`, `RefreshReuseGraceSeconds` to the rest of the system?**
+  _124 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.03537812398571892 - nodes in this community are weakly interconnected._
-- **Why does `BaseEntity` connect `BaseEntity` to `Guid`, `DateTime`, `Journal`, `Project`, `Mobil Uygulama Stratejisi`, `DictionaryTerm`, `Chronic.Domain.Common`, `AuthResult`, `Note`?**
-  _High betweenness centrality (0.326) - this node is a cross-community bridge._
+  _Cohesion score 0.03277310924369748 - nodes in this community are weakly interconnected._
+- **Why does `BaseEntity` connect `BaseEntity` to `TaskRepository`, `DateTime`, `Journal`, `Project`, `Mobil Uygulama Stratejisi`, `DictionaryTerm`, `Chronic.Domain.Common`, `AuthResult`, `Note`?**
+  _High betweenness centrality (0.303) - this node is a cross-community bridge._
 - **Should `AccountService.ExportAsync` be split into smaller, more focused modules?**
-  _Cohesion score 0.07199032062915911 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06610259122157588 - nodes in this community are weakly interconnected._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

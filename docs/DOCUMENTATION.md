@@ -81,7 +81,8 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | `/api/Dashboard` | İstatistikler ve genel bakış verileri. |
 | `/api/Projects` | Proje CRUD işlemleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |
-| `/api/Notes` | Zengin içerikli not yönetimi. |
+| `/api/Notes` | Zengin içerikli not yönetimi; `GET {id}` tek not (yalnızca sahibi, yoksa 404). |
+| `/api/Search` | Global arama: `GET ?q=` (2–100 karakter) `&limit=` (tür başına 1–20, varsayılan 5). Notlar, görevler, günlük, projeler ve sözlükte (ortak terimler dahil) büyük/küçük harf duyarsız arar → `[{ type: note|task|journal|project|term, id, title, snippet, updatedAt, projectId? }]`. TipTap JSON içerik düz metne çevrilerek eşleştirilir (JSON anahtarları eşleşmez); `snippet` eşleşmenin çevresidir. |
 | `/api/Journals` | Günlük girişleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Dictionary` | Kullanıcının sözlüğü: listele (kendi + ortak terimler, `isShared`), oluştur, `PUT`/`DELETE {id}` (yalnızca sahibi; ortak veya başkasının terimi → 404). |
 | `/api/AI` | OpenAI destekli özetleme (`summarize`), kod açıklama (`explain-code`), etiket önerisi (`suggest-tags`) ve günün özeti (`daily-recap`). |
@@ -108,6 +109,7 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 
 - **src/app/(auth):** Giriş ve Kayıt sayfaları.
 - **src/app/dashboard:** Ana uygulama arayüzü ve modüller (notlar, görevler, projeler, günlük, sözlük).
+- **src/components/search/GlobalSearch.tsx:** Üst çubuktaki arama — sayfayı filtreler ve `/api/search` sonuçlarını gruplu listeler (Ctrl/Cmd+K, ok tuşları, Enter, Esc). Saf mantık `src/lib/search.ts`.
 - **src/app/dashboard/settings:** Hesap ayarları (profil, şifre, verileri indir, hesabı sil).
 - **src/app/privacy:** Gizlilik sayfası (hangi veri saklanır, AI'a ne gider).
 - **src/components/ui:** Shadcn/ui tabanlı tekrar kullanılabilir bileşenler.

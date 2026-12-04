@@ -13,7 +13,7 @@ services:
       - Jwt__SecretKey=${JWT_SECRET_KEY:?JWT_SECRET_KEY .env içinde tanımlı olmalı}
       - Jwt__Issuer=${JWT_ISSUER:-Chronic.API}
       - Jwt__Audience=${JWT_AUDIENCE:-Chronic.Client}
-      - Jwt__ExpiresInMinutes=60
+      - Jwt__ExpiresInMinutes=${JWT_EXPIRES_MINUTES:-15}
       - AI__OpenAI__ApiKey=${OPENAI_API_KEY:-}
       - Resend__ApiKey=${RESEND_API_KEY:-}
       - Resend__FromAddress=${RESEND_FROM_ADDRESS:-onboarding@resend.dev}

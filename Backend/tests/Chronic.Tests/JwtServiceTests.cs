@@ -1,3 +1,4 @@
+using System.Buffers.Text;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Chronic.Infrastructure.Services;
@@ -24,7 +25,7 @@ public class JwtServiceTests
     public void GenerateToken_ContainsUserClaimsIssuerAndAudience()
     {
         var token = new JwtSecurityTokenHandler().ReadJwtToken(
-            CreateService().GenerateToken("user-1", "ali@example.com", "User"));
+            CreateService().GenerateToken("user-1", "ali@example.com", "User").Token);
 
         Assert.Equal("user-1", token.Subject);
         Assert.Equal("ali@example.com", token.Claims.Single(c => c.Type == JwtRegisteredClaimNames.Email).Value);
@@ -38,19 +39,29 @@ public class JwtServiceTests
     {
         var before = DateTime.UtcNow;
         var token = new JwtSecurityTokenHandler().ReadJwtToken(
-            CreateService("30").GenerateToken("user-1", "ali@example.com", "User"));
+            CreateService("30").GenerateToken("user-1", "ali@example.com", "User").Token);
 
         Assert.InRange(token.ValidTo, before.AddMinutes(29), before.AddMinutes(31));
     }
 
     [Fact]
-    public void GenerateToken_DefaultsToSixtyMinutesWhenExpiryMissing()
+    public void GenerateToken_DefaultsToFifteenMinutesWhenExpiryMissing()
     {
         var before = DateTime.UtcNow;
         var token = new JwtSecurityTokenHandler().ReadJwtToken(
-            CreateService(null).GenerateToken("user-1", "ali@example.com", "User"));
+            CreateService(null).GenerateToken("user-1", "ali@example.com", "User").Token);
 
-        Assert.InRange(token.ValidTo, before.AddMinutes(59), before.AddMinutes(61));
+        Assert.InRange(token.ValidTo, before.AddMinutes(14), before.AddMinutes(16));
+    }
+
+    [Fact]
+    public void GenerateToken_ExpiresAtMatchesJwtExpClaim()
+    {
+        var result = CreateService("30").GenerateToken("user-1", "ali@example.com", "User");
+        var token = new JwtSecurityTokenHandler().ReadJwtToken(result.Token);
+
+        Assert.Equal(DateTimeKind.Utc, result.ExpiresAt.Kind);
+        Assert.Equal(token.ValidTo, result.ExpiresAt);
     }
 
     [Fact]
@@ -59,8 +70,8 @@ public class JwtServiceTests
         var service = CreateService();
         var handler = new JwtSecurityTokenHandler();
 
-        var a = handler.ReadJwtToken(service.GenerateToken("u", "e@x.com", "User")).Id;
-        var b = handler.ReadJwtToken(service.GenerateToken("u", "e@x.com", "User")).Id;
+        var a = handler.ReadJwtToken(service.GenerateToken("u", "e@x.com", "User").Token).Id;
+        var b = handler.ReadJwtToken(service.GenerateToken("u", "e@x.com", "User").Token).Id;
 
         Assert.NotEqual(a, b);
     }
@@ -73,7 +84,8 @@ public class JwtServiceTests
         var first = service.GenerateRefreshToken();
         var second = service.GenerateRefreshToken();
 
-        Assert.Equal(64, Convert.FromBase64String(first).Length);
+        Assert.Equal(64, Base64Url.DecodeFromChars(first).Length);
+        Assert.DoesNotMatch("[+/=]", first); // base64url: çerez/URL güvenli
         Assert.NotEqual(first, second);
     }
 }

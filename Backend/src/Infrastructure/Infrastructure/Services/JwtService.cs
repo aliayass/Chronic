@@ -1,4 +1,5 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+﻿using System.Buffers.Text;
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -17,7 +18,7 @@ public class JwtService : IJwtService
         _configuration = configuration;
     }
 
-    public string GenerateToken(string userId, string email, string role)
+    public AccessTokenResult GenerateToken(string userId, string email, string role)
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:SecretKey"]!));
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
@@ -31,7 +32,7 @@ public class JwtService : IJwtService
         };
 
         var expires = DateTime.UtcNow.AddMinutes(
-            double.Parse(_configuration["Jwt:ExpiresInMinutes"] ?? "60"));
+            double.Parse(_configuration["Jwt:ExpiresInMinutes"] ?? "15"));
 
         var token = new JwtSecurityToken(
             issuer: _configuration["Jwt:Issuer"],
@@ -41,12 +42,13 @@ public class JwtService : IJwtService
             signingCredentials: creds
         );
 
-        return new JwtSecurityTokenHandler().WriteToken(token);
+        // ExpiresAt = JWT'nin exp claim'i (saniye hassasiyetinde, UTC).
+        return new AccessTokenResult(new JwtSecurityTokenHandler().WriteToken(token), token.ValidTo);
     }
 
     public string GenerateRefreshToken()
     {
         var bytes = RandomNumberGenerator.GetBytes(64);
-        return Convert.ToBase64String(bytes);
+        return Base64Url.EncodeToString(bytes);
     }
 }

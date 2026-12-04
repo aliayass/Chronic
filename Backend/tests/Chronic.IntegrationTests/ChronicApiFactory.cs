@@ -22,6 +22,9 @@ public class ChronicApiFactory : WebApplicationFactory<Program>
 
     private readonly string _databaseName = $"chronic-int-{Guid.NewGuid()}";
 
+    /// <summary>Refresh token yeniden kullanım toleransı (saniye); null ise uygulama varsayılanı (30).</summary>
+    public int? RefreshReuseGraceSeconds { get; init; }
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         // "Development" değil: user-secrets yüklenmez, Swagger kapalı kalır.
@@ -36,6 +39,9 @@ public class ChronicApiFactory : WebApplicationFactory<Program>
         builder.UseSetting("AI:OpenAI:ApiKey", "");
         builder.UseSetting("AI:Journal:ApiKey", "");
         builder.UseSetting("Resend:ApiKey", "");
+
+        if (RefreshReuseGraceSeconds is { } grace)
+            builder.UseSetting("Jwt:RefreshReuseGraceSeconds", grace.ToString());
 
         builder.ConfigureServices(services =>
         {

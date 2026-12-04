@@ -72,6 +72,14 @@ builder.Services.AddRateLimiter(options =>
             ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
             _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 
+    // Oturum uçları (refresh/logout/me): IP başına dakikada 60 istek.
+    // Aksiyon seviyesindeki [EnableRateLimiting] controller seviyesindeki "auth" politikasını ezer;
+    // böylece sık yenilenen access token'lar giriş/kayıt kotasını tüketmez.
+    options.AddPolicy(RateLimitPolicies.Session, ctx =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+
     // AI uçları: kullanıcı başına dakikada 20 istek
     options.AddPolicy(RateLimitPolicies.AI, ctx =>
         RateLimitPartition.GetFixedWindowLimiter(
@@ -123,5 +131,6 @@ app.Run();
 public static class RateLimitPolicies
 {
     public const string Auth = "auth";
+    public const string Session = "session";
     public const string AI = "ai";
 }

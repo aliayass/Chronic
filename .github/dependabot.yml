@@ -5,14 +5,49 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # EF Core / ASP.NET / Npgsql paketleri birlikte sürümlenir; tek PR'da güncellenir.
+      dotnet-platform:
+        patterns: ["Microsoft.*", "System.*", "Npgsql*"]
+        update-types: ["minor", "patch"]
+      test-tooling:
+        patterns: ["xunit*", "Microsoft.NET.Test.Sdk", "coverlet*"]
+    ignore:
+      # Proje .NET 10 LTS'te. .NET 11 (STS) paketleri alınmaz; bir sonraki LTS'e geçiş elle yapılır.
+      - dependency-name: "Microsoft.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "System.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Npgsql*"
+        update-types: ["version-update:semver-major"]
+      # MediatR 13+ ticari lisanslı; 12.x'te kalınıyor.
+      - dependency-name: "MediatR"
+        versions: [">=13"]
 
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      # Birbirine sıkı bağlı aileler: ayrı ayrı güncellenince CI kırılıyor.
+      nextjs:
+        patterns: ["next", "eslint-config-next", "@next/*"]
+      tiptap:
+        patterns: ["@tiptap/*", "prosemirror-*"]
+      test-tooling:
+        patterns: ["vitest", "@vitest/*", "@testing-library/*", "jsdom", "@vitejs/*", "@types/node"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+    ignore:
+      # @types/node CI'daki Node sürümüyle (22) eşleşmeli; Node yükseltmesi elle yapılır.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

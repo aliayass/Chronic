@@ -162,7 +162,7 @@ Hedef: **Her rakibin altında**, ama "ucuz = kalitesiz" algısı yaratmayacak ve
 
 | Plan | Aylık | Yıllık | İçerik |
 | :--- | :--- | :--- | :--- |
-| **Ücretsiz** | 0 | 0 | Sınırsız not ve görev, 5 aktif proje, günlük + ruh hali, temel Kanban, **ayda 20 AI isteği** (ilk "aha" anını yaşatmak için), blog |
+| **Ücretsiz** | 0 | 0 | Sınırsız not ve görev, 5 aktif proje, günlük + ruh hali, temel Kanban, **ayda 20 AI isteği** (ilk "aha" anını yaşatmak için) |
 | **Pro** | **3,99 $** | **29,99 $** (~2,50 $/ay, %37 indirim) | Sınırsız proje, AI (ayda 300 istek), AI haftalık değerlendirme ve ruh hali × verimlilik içgörüleri, takvim + zaman bloklama, gelişmiş istatistik, otomatik yedek + sürüm geçmişi, özel hatırlatıcılar, tam dışa aktarım |
 | **Kurucu üye (sınırlı)** | — | **19,99 $/yıl, ömür boyu kilitli** | Pro'nun tamamı; ilk 1.000 kullanıcıya. Erken topluluk + ağızdan ağıza pazarlama |
 | **Takım** | — | — | Ürün hazır olana kadar "Yakında" (bekleme listesi) |

@@ -3,14 +3,13 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
-import { BookOpen, Cpu, PenTool, LayoutDashboard, LogOut, Menu, X, Zap } from 'lucide-react';
+import { Sparkles, Route, LayoutDashboard, LogOut, Menu, X, Zap } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { label: 'Notlar', href: '/notes', icon: BookOpen },
-  { label: 'Projeler', href: '/projects', icon: Cpu },
-  { label: 'Blog', href: '/blog', icon: PenTool },
+  { label: 'Özellikler', href: '/#features', icon: Sparkles },
+  { label: 'Nasıl Çalışır?', href: '/#how-it-works', icon: Route },
 ];
 
 const Navbar = () => {

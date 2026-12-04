@@ -1,4 +1,5 @@
 // Pricing plans and price math. Pure TS (no DOM/Next) so the mobile app can reuse it.
+// Not rendered yet: the landing pricing section was removed in Faz 2.5 until paid features exist.
 
 export type Plan = {
   id: 'free' | 'pro' | 'founder';
@@ -26,7 +27,7 @@ export const plans: Plan[] = [
     monthlyPrice: 0,
     yearlyPrice: 0,
     color: '#00d4a8',
-    features: ['Sınırsız not ve görev', '5 aktif proje', 'Günlük ve ruh hali takibi', 'Ayda 20 AI isteği', 'Blog yayınlama'],
+    features: ['Sınırsız not ve görev', '5 aktif proje', 'Günlük ve ruh hali takibi', 'Ayda 20 AI isteği'],
     cta: 'Ücretsiz Başla',
     href: '/register',
   },

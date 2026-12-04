@@ -1,6 +1,6 @@
 # Chronic
 
-Düzenli çalışmak isteyen herkes için notlar, projeler, görevler ve günlük rutinleri tek platformda toplayan modern bir üretkenlik uygulaması.
+Mühendisler için kişisel çalışma defteri: teknik notlar, görevler, projeler ve günlük tek yerde; AI ile özetleme, kod açıklama, etiketleme ve günlük değerlendirmesi.
 
 > [!WARNING]
 > **Proje Durumu:** Aktif geliştirme aşamasında (Work in Progress). Bazı modüller henüz tamamlanmadı, ayrıntılar için [Yol Haritası](#-yol-haritası)'na bakın.
@@ -11,7 +11,8 @@ Düzenli çalışmak isteyen herkes için notlar, projeler, görevler ve günlü
 - **Notlar:** TipTap tabanlı zengin metin editörü, kategori, etiket ve sabitleme (pin).
 - **Görevler:** Sürükle bırak Kanban panosu (dnd-kit), öncelik ve son tarih.
 - **Projeler:** Proje oluşturma ve projeye bağlı görev listeleri.
-- **Günlük:** Ruh hali ile günlük kayıtları.
+- **Günlük:** Ruh hali ile günlük kayıtları; AI değerlendirmesi ve otomatik etiketler.
+- **Sözlük:** Kişisel teknik terimler sözlüğü.
 - **Yapay Zekâ:** Kod açıklama, özetleme, etiket önerisi ve günlük özet (OpenAI).
 - **Kimlik Doğrulama:** JWT ile giriş/kayıt, e-posta ile şifre sıfırlama (Resend).
 
@@ -21,7 +22,7 @@ Düzenli çalışmak isteyen herkes için notlar, projeler, görevler ve günlü
 - **Framework:** .NET 10 LTS (ASP.NET Core Web API)
 - **Mimari:** Clean Architecture (Domain, Application, Infrastructure, Persistence, WebAPI)
 - **CQRS:** MediatR
-- **Veritabanı:** PostgreSQL (Neon) + Entity Framework Core 8 + ASP.NET Core Identity
+- **Veritabanı:** PostgreSQL (Neon) + Entity Framework Core 10 + ASP.NET Core Identity
 - **E-posta:** Resend
 - **Test:** xUnit + EF Core InMemory
 

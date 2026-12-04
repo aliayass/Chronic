@@ -44,7 +44,6 @@ interface DashboardData {
   totalNotes: number;
   completedTasks: number;
   activeProjects: number;
-  blogReadCount: number;
   recentNotes: Array<{ id: string; title: string; createdAt: string }>;
   pendingTasks: Array<{ id: string; title: string; status: string }>;
   tasksPending: number;

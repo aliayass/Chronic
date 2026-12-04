@@ -8,7 +8,7 @@ import { ConfirmProvider } from "@/components/ui/confirm-dialog";
 
 export const metadata: Metadata = {
   title: "Chronic — Yeni Nesil Çalışma Defteri",
-  description: "Notlar, proje yönetimi, AI destekli içerik analizi ve profesyonel blog — tek platformda.",
+  description: "Teknik notlar, görevler, projeler ve günlük — AI destekli kişisel çalışma defteri.",
 };
 
 export default function RootLayout({

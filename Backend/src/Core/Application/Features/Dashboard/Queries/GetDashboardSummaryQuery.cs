@@ -1,7 +1,6 @@
 ﻿using Chronic.Application.DTOs.Dashboard;
 using Chronic.Application.DTOs.Notes;
 using Chronic.Application.DTOs.Projects;
-using Chronic.Application.Interfaces.Blog;
 using Chronic.Application.Interfaces.Notes;
 using Chronic.Application.Interfaces.Projects;
 using MediatR;
@@ -15,18 +14,15 @@ public class GetDashboardSummaryQueryHandler : IRequestHandler<GetDashboardSumma
     private readonly INoteRepository _noteRepository;
     private readonly IProjectRepository _projectRepository;
     private readonly ITaskRepository _taskRepository;
-    private readonly IBlogRepository _blogRepository;
 
     public GetDashboardSummaryQueryHandler(
         INoteRepository noteRepository,
         IProjectRepository projectRepository,
-        ITaskRepository taskRepository,
-        IBlogRepository blogRepository)
+        ITaskRepository taskRepository)
     {
         _noteRepository = noteRepository;
         _projectRepository = projectRepository;
         _taskRepository = taskRepository;
-        _blogRepository = blogRepository;
     }
 
     public async Task<DashboardSummaryDto> Handle(GetDashboardSummaryQuery request, CancellationToken cancellationToken)
@@ -34,7 +30,6 @@ public class GetDashboardSummaryQueryHandler : IRequestHandler<GetDashboardSumma
         var allNotes = await _noteRepository.GetAllByUserAsync(request.UserId, cancellationToken);
         var allProjects = await _projectRepository.GetAllByUserAsync(request.UserId, cancellationToken);
         var allTasks = await _taskRepository.GetAllByUserAsync(request.UserId, cancellationToken);
-        var blogReadCount = await _blogRepository.GetTotalViewsByUserAsync(request.UserId, cancellationToken);
 
         var todayUtc = DateTime.UtcNow.Date;
         var weekAgoUtc = todayUtc.AddDays(-7);
@@ -71,7 +66,6 @@ public class GetDashboardSummaryQueryHandler : IRequestHandler<GetDashboardSumma
             totalNotes,
             completedTasks,
             activeProjects,
-            BlogReadCount: blogReadCount,
             recentNotes,
             pendingTasks,
             tasksPending,

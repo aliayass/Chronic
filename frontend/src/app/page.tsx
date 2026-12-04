@@ -6,9 +6,8 @@ import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import { Hero } from '@/components/landing/Hero';
 import { Features } from '@/components/landing/Features';
-import { Pricing } from '@/components/landing/Pricing';
 import { Footer } from '@/components/landing/Footer';
-import { ArrowRight, FileText, Zap, Book } from 'lucide-react';
+import { ArrowRight, FileText, Zap, BookHeart } from 'lucide-react';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
 function HowItWorks() {
@@ -16,22 +15,22 @@ function HowItWorks() {
     {
       num: '01',
       title: 'Not Oluştur',
-      desc: 'Markdown ile hızlıca teknik notlar, fikirler veya günlükler yaz. Hiyerarşik yapı ile düzenle.',
+      desc: 'Zengin metin editörüyle teknik notlar, kod parçaları ve fikirler yaz; kategori ve etiketle düzenle.',
       icon: FileText,
       color: '#7c5cff',
     },
     {
       num: '02',
       title: 'AI Analiz',
-      desc: 'Notunuzu AI ile özetle, eksikleri bul, benzer içeriklerle karşılaştır ve akıllı öneriler al.',
+      desc: 'Notunu özetlet, kodunu açıklat, etiket önerisi al ya da notun üzerinde AI ile sohbet et.',
       icon: Zap,
       color: '#00d4a8',
     },
     {
       num: '03',
-      title: 'Blog\'a Dönüştür',
-      desc: 'Tek tıkla notunu profesyonel bir blog yazısına dönüştür ve dünyayla paylaş.',
-      icon: Book,
+      title: 'Günü Kapat',
+      desc: 'Günlüğünü yaz, AI değerlendirmesini oku; günün özetinde not, görev ve günlüğünü bir arada gör.',
+      icon: BookHeart,
       color: '#a78bfa',
     },
   ];
@@ -122,7 +121,7 @@ function CTASection() {
         </h2>
 
         <p className="text-lg text-[#a1a1aa] mb-10 max-w-xl mx-auto">
-          12.000+ kullanıcıya katıl. Kredi kartı gerekmez.
+          Ücretsiz hesap aç, ilk notunu yaz.
         </p>
 
         <Link href="/register">
@@ -149,7 +148,6 @@ export default function Home() {
       <Hero />
       <Features />
       <HowItWorks />
-      <Pricing />
       <CTASection />
       <Footer />
     </main>

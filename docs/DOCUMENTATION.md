@@ -36,11 +36,9 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 - **RefreshTokens:** Oturumlar. Ham refresh token değil yalnızca SHA-256 özeti (`TokenHash`, benzersiz), rotation zinciri (`FamilyId`), istemci tipi (`web`/`mobile`), `ExpiresAt`, iptal bilgisi (`RevokedAt`, `RevokedReason`, `ReplacedByTokenHash`) ve `UserAgent`. Kullanıcı silinince cascade silinir.
 - **Projects:** Kullanıcının yürüttüğü projeler.
 - **TaskItems:** Projelere bağlı görevler (1 Proje -> N Görev).
-- **Notes:** Hiyerarşik teknik notlar (Parent/Child desteği ile).
+- **Notes:** Teknik notlar (TipTap JSON içerik, kategori, virgülle ayrılmış etiketler, sabitleme). Etiketler ayrı tablo değil, not üzerinde metin alanıdır.
 - **Journals:** Günlük teknik ve kişisel kayıtlar.
-- **BlogPosts:** Teknik yazılar. Taslak/yayında durumu (`IsPublished`, `PublishedAt`), benzersiz `Slug`, özet, etiketler, kapak görseli ve okunma sayısı (`ViewCount`) tutar.
 - **DictionaryTerms:** Kullanıcı başına teknik terimler sözlüğü (`UserId`). `UserId` boş olan eski kayıtlar herkese salt okunur **ortak** terimdir.
-- **Tags:** Notlara veya projelere atanabilen etiketler.
 
 ---
 
@@ -84,7 +82,6 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | `/api/Journals` | Günlük girişleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Dictionary` | Kullanıcının sözlüğü: listele (kendi + ortak terimler, `isShared`), oluştur, `PUT`/`DELETE {id}` (yalnızca sahibi; ortak veya başkasının terimi → 404). |
 | `/api/AI` | OpenAI destekli özetleme (`summarize`), kod açıklama (`explain-code`), etiket önerisi (`suggest-tags`) ve günün özeti (`daily-recap`). |
-| `/api/Blog` | Blog yazıları (aşağıya bakın). |
 
 ### Hata yanıtları (web + mobil sözleşmesi)
 
@@ -100,21 +97,6 @@ Tüm hata yanıtları RFC 7807 **`ProblemDetails`** biçimindedir (`Content-Type
 - `429` (rate limit) ve `500` dahil her durumda aynı biçim; production'da 500 `detail`'i genel mesajdır, ayrıntı yalnızca loglarda. `traceId` log eşleştirmesi içindir.
 - Web istemcisi mesajı `src/lib/problem.ts` → `problemMessage()` ile okur (mobil ile paylaşılacak).
 
-### Blog uçları
-
-| Metot | Yol | Yetki | Açıklama |
-| :--- | :--- | :--- | :--- |
-| GET | `/api/blog` | Herkese açık | Yayınlanmış yazılar (içerik gövdesi olmadan). |
-| GET | `/api/blog/slug/{slug}` | Herkese açık | Yayınlanmış yazı; her çağrı okunma sayısını 1 artırır. Yoksa 404. |
-| GET | `/api/blog/mine` | Oturum | Kullanıcının tüm yazıları (taslaklar dahil). |
-| GET | `/api/blog/mine/{id}` | Sahibi | Editör için tek yazı. |
-| POST | `/api/blog` | Oturum | Yeni yazı. `slug` boşsa başlıktan üretilir; çakışırsa `-2`, `-3` eklenir. |
-| PUT | `/api/blog/{id}` | Sahibi | Başlık/içerik/özet/etiket/kapak/slug günceller. Slug yalnızca açıkça değiştirilirse değişir. |
-| PATCH | `/api/blog/{id}/publish` | Sahibi | `{ "isPublished": true/false }` — yayınla / taslağa al. İlk yayın tarihi korunur. |
-| DELETE | `/api/blog/{id}` | Sahibi | Soft delete (yayından da kalkar). |
-
-Doğrulama hataları 400 (`{ message }`), başkasına ait veya olmayan yazı 404 döner.
-
 ---
 
 ## 6. Frontend Yapısı
@@ -122,8 +104,8 @@ Doğrulama hataları 400 (`{ message }`), başkasına ait veya olmayan yazı 404
 Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 
 - **src/app/(auth):** Giriş ve Kayıt sayfaları.
-- **src/app/dashboard:** Ana uygulama arayüzü ve modüller (`dashboard/blog`: yazı listesi, `new` ve `[id]` editörleri).
-- **src/app/blog:** Herkese açık blog listesi ve `blog/[slug]` okuma sayfası.
+- **src/app/dashboard:** Ana uygulama arayüzü ve modüller (notlar, görevler, projeler, günlük, sözlük).
+- **src/app/privacy:** Gizlilik sayfası (hangi veri saklanır, AI'a ne gider).
 - **src/components/ui:** Shadcn/ui tabanlı tekrar kullanılabilir bileşenler.
 - **src/context:** Global durum yönetimi (AuthContext).
 - **src/lib:** Axios instance ve yardımcı araçlar (`api.ts`, `utils.ts`).
@@ -164,7 +146,6 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 Proje şu an **MVP (Minimum Viable Product)** aşamasındadır. Gelecekte eklenecek özellikler:
 - AI destekli kod analizi.
 - PDF formatında teknik dökümantasyon çıktısı alma.
-- Gerçek zamanlı bildirimler (SignalR).
 
 ---
 *Son Güncelleme: 3 Aralık 2026*

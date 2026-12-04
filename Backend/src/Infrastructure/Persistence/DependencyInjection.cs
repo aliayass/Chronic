@@ -1,5 +1,4 @@
 ﻿using Chronic.Application.Interfaces.Auth;
-using Chronic.Application.Interfaces.Blog;
 using Chronic.Application.Interfaces.Dashboard;
 using Chronic.Application.Interfaces.Dictionary;
 using Chronic.Application.Interfaces.Journals;
@@ -48,7 +47,6 @@ public static class DependencyInjection
         services.AddScoped<IProjectRepository, ProjectRepository>();
         services.AddScoped<ITaskRepository, TaskRepository>();
         services.AddScoped<IDictionaryRepository, DictionaryRepository>();
-        services.AddScoped<IBlogRepository, BlogRepository>();
         services.AddScoped<IDashboardRepository, DashboardRepository>();
 
         return services;

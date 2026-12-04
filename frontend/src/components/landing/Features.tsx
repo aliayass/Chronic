@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Brain, FileText, ListTodo, PenTool, FolderOpen, BarChart2 } from 'lucide-react';
+import { Brain, FileText, ListTodo, BookHeart, FolderOpen, BarChart2 } from 'lucide-react';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
 const features = [
@@ -10,7 +10,7 @@ const features = [
     id: 'ai',
     icon: Brain,
     title: 'AI Asistan',
-    desc: 'Notlarını özetle, analiz et ve akıllı önerileri anında al. GPT destekli içerik analizi.',
+    desc: 'Notlarını özetle, kod bloklarını açıklat, etiket önerisi al ya da not üzerinde sohbet et.',
     color: '#7c5cff',
     size: 'col-span-2 row-span-1',
     animation: (
@@ -30,16 +30,16 @@ const features = [
   {
     id: 'notes',
     icon: FileText,
-    title: 'Hızlı Notlar',
-    desc: 'Markdown destekli, hiyerarşik not sistemi.',
+    title: 'Teknik Notlar',
+    desc: 'Zengin metin editörü, kod blokları, kategori, etiket ve sabitleme.',
     color: '#00d4a8',
     size: 'col-span-1 row-span-1',
   },
   {
-    id: 'blog',
-    icon: PenTool,
-    title: 'Blog Editörü',
-    desc: 'Notlarını tek tıkla profesyonel blog yazısına dönüştür.',
+    id: 'journal',
+    icon: BookHeart,
+    title: 'Günlük',
+    desc: 'Günü ruh halinle kaydet; AI günlüğünü değerlendirsin, öne çıkan terimleri etiketlesin.',
     color: '#a78bfa',
     size: 'col-span-2 row-span-1',
   },
@@ -47,7 +47,7 @@ const features = [
     id: 'tasks',
     icon: ListTodo,
     title: 'Görev Yönetimi',
-    desc: 'Projelerini düzenle, önceliklendir.',
+    desc: 'Kanban panosu, öncelik ve son tarih.',
     color: '#f59e0b',
     size: 'col-span-1 row-span-1',
   },
@@ -55,15 +55,15 @@ const features = [
     id: 'projects',
     icon: FolderOpen,
     title: 'Proje Takibi',
-    desc: 'Aktif projeleri izle.',
+    desc: 'Görevleri projelere ayır, ilerlemeyi izle.',
     color: '#00d4a8',
     size: 'col-span-1 row-span-1',
   },
   {
     id: 'analytics',
     icon: BarChart2,
-    title: 'Analitik',
-    desc: 'Üretkenlik grafiklerini takip et ve gelişimini ölç.',
+    title: 'Genel Bakış',
+    desc: 'Son 7/14/30 günün not ve görev grafikleri, günün AI özeti.',
     color: '#7c5cff',
     size: 'col-span-1 row-span-2',
     animation: (

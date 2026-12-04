@@ -1,17 +1,17 @@
 # Graph Report - problem  (2026-12-04)
 
 ## Corpus Check
-- 277 files · ~70,353 words
+- 247 files · ~63,324 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .example 1, .toml 1)
 
 ## Summary
-- 2111 nodes · 5620 edges · 98 communities (79 shown, 19 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 447 edges (avg confidence: 0.85)
+- 1889 nodes · 4935 edges · 94 communities (75 shown, 19 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 415 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b7e04677`
+- Built from commit: `5bda215c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,15 +20,15 @@
 - IRequest
 - CI Workflow Pipeline
 - Dashboard UI & React Libs
-- BlogController.Create
+- utils.ts
 - Guid
-- api
+- Chronic.Application.DTOs.Dictionary
 - .NET Solution Projects
 - NoteDto
 - Projects/Tasks Controllers
 - ProjectDto
 - Landing Redesign Prompt
-- IRequestHandler
+- DependencyInjection.AddPersistenceServices
 - JournalDto
 - Task
 - AI Chat Sidebar
@@ -36,14 +36,14 @@
 - README Setup Guide
 - AIDtos.cs
 - Neon Postgres Skill
-- Program.cs
+- AuthController.cs
 - JournalsController.cs
-- api.ts
+- DictionaryController.Update
 - Dashboard Page Actions
-- cn
+- Button
 - AuthResult
-- GetDailyRecapQueryHandler.cs
-- Persistence/DependencyInjection.cs
+- ApplicationDbContext
+- Chronic.Application.Interfaces.Auth
 - Dashboard Charts Query
 - AI Note Commands
 - Auth Commands & Handlers
@@ -51,90 +51,85 @@
 - Chronic - Teknik Dökümantasyon 📚
 - TypeScript Config
 - TasksController
-- Repositories & DbContext
-- ApplicationDbContext
-- EF Core Migrations Code
-- Button
-- BlogPost
+- TaskRepository
+- TaskItem
+- Guid
+- notes/page.tsx
+- Journal
 - Launch Settings
 - tasks/page.tsx
-- GetDailyRecapQueryHandler.Handle
+- Project
 - AIService
 - session.ts
 - Neon Serverless Postgres Skill
 - Architecture Docs & API Modules
-- BlogController.Delete
-- CancellationToken
+- ResetPasswordCommand
+- BaseEntity
 - ProjectsController.Update
 - Neon Branching
 - Glassmorphism Design System
 - Security Policy
 - 🛠️ Kurulum
-- EF Migration Files
-- BlogController.GetBySlug
+- Chronic.Persistence.Contexts
+- Chronic.Domain.Common
 - AuthService
 - DependencyInjection.AddInfrastructureServices
 - Projects Page Logic
-- BlogController.cs
-- BaseEntity
+- Note
 - AGENTS.md Sections
 - AuthController
-- ProjectsController.cs
-- Editor Block Types
+- Chronic.Application.DTOs.Notes
 - updates
 - NoteChatCommandHandler.Handle
-- projects/page.tsx
-- BlogDtos.cs
+- journal/page.tsx
 - Next.js Starter Icons
 - npm Scripts
 - Hero Image Concept
 - ForgotPasswordCommand
 - Frontend README
-- IAIService
+- ExtractJournalTagsCommand
 - Validation Rules
 - Frontend Agent Notes
 - PostCSS Config
 - Password & Lockout Policy
-- DeleteTaskCommand
+- IRequest
 - AIServiceException
 - SuggestTagsCommand
-- BlogController
-- IAuthService
+- LogoutCommand
 - IActionResult
 - ProducesResponseType
 - Mobil Uygulama Stratejisi
 - RefreshToken
 - NotesController
-- SessionTests.cs
-- Infrastructure/DependencyInjection.cs
+- Persistence/DependencyInjection.cs
+- DependencyInjection.AddInfrastructureServices
 - ExceptionMiddleware
 - TurkishMetadataProvider
 - CurrentUserDto
 - AuthDtos.cs
-- Application/DependencyInjection.cs
 - Frontend Stack (Next.js 16, React 19, Tailwind 4)
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 47 edges
-2. `ChronicApiFactory` - 41 edges
-3. `react` - 40 edges
-4. `ApplicationDbContext` - 36 edges
-5. `TaskDto` - 36 edges
-6. `lucide-react` - 36 edges
-7. `BlogPostDto` - 35 edges
-8. `SessionTests` - 31 edges
-9. `Button` - 29 edges
-10. `NoteDto` - 28 edges
+1. `ChronicApiFactory` - 41 edges
+2. `cn()` - 39 edges
+3. `TaskDto` - 36 edges
+4. `react` - 33 edges
+5. `ApplicationDbContext` - 31 edges
+6. `SessionTests` - 31 edges
+7. `lucide-react` - 30 edges
+8. `NoteDto` - 28 edges
+9. `Chronic.Application.DTOs.Projects` - 27 edges
+10. `AuthService` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `2. Backend'in şimdiden uyduğu kurallar` --references--> `BaseEntity`  [INFERRED]
+  docs/MOBILE.md → Backend/src/Core/Domain/Common/BaseEntity.cs
+- `2. Yeni migration oluşturma` --references--> `ApplicationDbContext`  [INFERRED]
+  docs/MIGRATIONS.md → Backend/src/Infrastructure/Persistence/Contexts/ApplicationDbContext.cs
 - `1. Kararlar` --references--> `parseJournalContent()`  [INFERRED]
   docs/MOBILE.md → frontend/src/components/journal/JournalEditor.tsx
 - `Faz 1 — Teknik temel` --references--> `parseJournalContent()`  [INFERRED]
   docs/ROADMAP.md → frontend/src/components/journal/JournalEditor.tsx
-- `2. Yeni migration oluşturma` --references--> `ApplicationDbContext`  [INFERRED]
-  docs/MIGRATIONS.md → Backend/src/Infrastructure/Persistence/Contexts/ApplicationDbContext.cs
-- `2. Backend'in şimdiden uyduğu kurallar` --references--> `BaseEntity`  [INFERRED]
-  docs/MOBILE.md → Backend/src/Core/Domain/Common/BaseEntity.cs
 - `A. Core (Çekirdek)` --references--> `BaseEntity`  [INFERRED]
   docs/DOCUMENTATION.md → Backend/src/Core/Domain/Common/BaseEntity.cs
 
@@ -146,71 +141,71 @@
 - **Clean Architecture Backend Layers** — agents_clean_architecture, docs_documentation_core_layer, docs_documentation_infrastructure_layer, docs_documentation_presentation_layer [EXTRACTED 1.00]
 - **Secret Handling Across Envs and CI** — agents_never_hardcode_secrets, security_secret_management, readme_environment_variables, security_gitleaks_ci_scan, security_leaked_secret_response [INFERRED 0.85]
 
-## Communities (98 total, 19 thin omitted)
+## Communities (94 total, 19 thin omitted)
 
 ### Community 0 - "package.json"
 Cohesion: 0.03
-Nodes (92): eslintConfig, dependencies, axios@^1.20.0, class-variance-authority@^0.7.1, clsx@^2.1.1, date-fns@^4.1.0, @dnd-kit/core@^6.3.1, @dnd-kit/sortable@^10.0.0 (+84 more)
+Nodes (78): eslintConfig, dependencies, axios@^1.20.0, class-variance-authority@^0.7.1, framer-motion@^14.14.0, geist@^1.9.2, lucide-react@^1.14.0, marked@^18.0.3 (+70 more)
 
 ### Community 1 - "IRequest"
-Cohesion: 0.16
-Nodes (9): AIResponseDto, EvaluateJournalCommand, EvaluateJournalCommandHandler, ExplainCodeCommand, ExplainCodeCommandHandler, ExtractJournalTagsCommand, ExtractJournalTagsCommandHandler, SummarizeCommand (+1 more)
+Cohesion: 0.21
+Nodes (7): AIResponseDto, EvaluateJournalCommand, EvaluateJournalCommandHandler, ExplainCodeCommand, ExplainCodeCommandHandler, SummarizeCommand, SummarizeCommandHandler
 
 ### Community 2 - "CI Workflow Pipeline"
 Cohesion: 0.05
 Nodes (48): defaults, env, name, runs-on, steps, concurrency, cancel-in-progress, group (+40 more)
 
 ### Community 3 - "Dashboard UI & React Libs"
-Cohesion: 0.11
-Nodes (32): nextConfig, securityHeaders, BlogLayout(), metadata, LoginPage(), handleLogin(), validateForm(), CTASection() (+24 more)
+Cohesion: 0.12
+Nodes (26): nextConfig, securityHeaders, CTASection(), Home(), HowItWorks(), metadata, sections, features (+18 more)
 
-### Community 4 - "BlogController.Create"
-Cohesion: 0.18
-Nodes (5): BlogPostRules, CreateBlogPostCommand, CreateBlogPostCommandHandler, UpdateBlogPostCommandHandler, Chronic.Application.Features.Blog
+### Community 4 - "utils.ts"
+Cohesion: 0.13
+Nodes (15): clsx@^2.1.1, DragHandleMenu(), MenuItem(), ITEMS, SlashCommand, Divider(), MenuBtn(), RichTextEditor (+7 more)
 
 ### Community 5 - "Guid"
-Cohesion: 0.10
-Nodes (16): TaskDto, CreateTaskCommand, CreateTaskCommandHandler, ToggleTaskCommand, ToggleTaskCommandHandler, UpdateTaskCommand, UpdateTaskCommandHandler, UpdateTaskStatusCommand (+8 more)
+Cohesion: 0.15
+Nodes (10): TaskDto, CreateTaskCommand, CreateTaskCommandHandler, ToggleTaskCommand, ToggleTaskCommandHandler, UpdateTaskStatusCommand, UpdateTaskStatusCommandHandler, GetTasksByProjectQuery (+2 more)
 
-### Community 6 - "api"
-Cohesion: 0.14
-Nodes (32): PublicBlogPage(), BlogPostPage(), EditBlogPostPage(), handleSave(), NewBlogPostInner(), handleSave(), NewBlogPostPage(), NoteSummary (+24 more)
+### Community 6 - "Chronic.Application.DTOs.Dictionary"
+Cohesion: 0.12
+Nodes (8): CreateDictionaryTermDto, UpdateDictionaryTermDto, Chronic.Application.Features.Dictionary.Queries.GetAll, Chronic.Application.Features.Dictionary.Commands.Update, Chronic.Application.Features.Dictionary.Commands.Create, Chronic.Application.Interfaces.Dictionary, Chronic.Application.DTOs.Dictionary, Chronic.Application.Features.Dictionary.Commands.Delete
 
 ### Community 7 - ".NET Solution Projects"
 Cohesion: 0.06
 Nodes (34): net10.0, Microsoft.NET.Sdk, net10.0, Microsoft.NET.Sdk, net10.0, Microsoft.AspNetCore.Authentication.JwtBearer (10.0.15), Microsoft.NET.Sdk, net10.0 (+26 more)
 
 ### Community 8 - "NoteDto"
-Cohesion: 0.06
-Nodes (26): DashboardSummaryDto, CreateNoteDto, NoteDto, UpdateNoteDto, GetDashboardSummaryQuery, GetDashboardSummaryQueryHandler, CreateNoteCommand, CreateNoteCommandHandler (+18 more)
+Cohesion: 0.13
+Nodes (10): NoteDto, CreateNoteCommand, CreateNoteCommandHandler, TogglePinNoteCommand, TogglePinNoteCommandHandler, UpdateNoteCommand, UpdateNoteCommandHandler, INoteRepository (+2 more)
 
 ### Community 9 - "Projects/Tasks Controllers"
-Cohesion: 0.13
-Nodes (11): Chronic.Application.Features.Tasks.Queries.GetAllByUser, Chronic.Application.Features.Tasks.Queries.GetByProject, Chronic.Application.DTOs.Projects, Chronic.Application.Features.Projects.Commands.Update, Chronic.Application.Features.Tasks.Commands.UpdateStatus, Chronic.Application.Interfaces.Projects, Chronic.Application.Features.Tasks.Commands.Create, Chronic.Application.Features.Tasks.Commands.Update (+3 more)
+Cohesion: 0.12
+Nodes (12): Chronic.Application.Features.Tasks.Queries.GetAllByUser, Chronic.Application.Features.Tasks.Queries.GetByProject, Chronic.Application.DTOs.Projects, Chronic.Application.Features.Projects.Commands.Update, Chronic.Application.Features.Tasks.Commands.UpdateStatus, Chronic.Application.Features.Tasks.Commands.Delete, Chronic.Application.Interfaces.Projects, Chronic.Application.Features.Tasks.Commands.Create (+4 more)
 
 ### Community 10 - "ProjectDto"
-Cohesion: 0.12
-Nodes (11): ProjectDto, CreateProjectCommand, CreateProjectCommandHandler, DeleteProjectCommand, DeleteProjectCommandHandler, UpdateProjectCommand, UpdateProjectCommandHandler, GetAllProjectsQuery (+3 more)
+Cohesion: 0.16
+Nodes (9): ProjectDto, CreateProjectCommand, CreateProjectCommandHandler, UpdateProjectCommand, UpdateProjectCommandHandler, GetAllProjectsQuery, GetAllProjectsQueryHandler, IProjectRepository (+1 more)
 
 ### Community 11 - "Landing Redesign Prompt"
 Cohesion: 0.06
 Nodes (32): 1. Navigasyon (Sticky, Floating), 2. Hero Section — Asıl Etkileyici Kısım, 3. Hero Görseli — UYGULAMA MOCK-UP, 4. "Features" Bölümü — Bento Grid, 5. "How It Works" — Scroll Storytelling, 6. Sosyal Kanıt — Testimonials, 7. Pricing — 3 plan, 8. CTA Section (+24 more)
 
-### Community 12 - "IRequestHandler"
-Cohesion: 0.06
-Nodes (24): CreateDictionaryTermDto, DictionaryTermDto, UpdateDictionaryTermDto, CreateDictionaryTermCommand, CreateDictionaryTermCommandHandler, DeleteDictionaryTermCommand, DeleteDictionaryTermCommandHandler, UpdateDictionaryTermCommand (+16 more)
+### Community 12 - "DependencyInjection.AddPersistenceServices"
+Cohesion: 0.12
+Nodes (10): DictionaryTermDto, CreateDictionaryTermCommand, CreateDictionaryTermCommandHandler, DeleteDictionaryTermCommand, DeleteDictionaryTermCommandHandler, UpdateDictionaryTermCommand, UpdateDictionaryTermCommandHandler, IDictionaryRepository (+2 more)
 
 ### Community 13 - "JournalDto"
-Cohesion: 0.10
-Nodes (14): JournalDto, CreateJournalCommand, CreateJournalCommandHandler, DeleteJournalCommand, DeleteJournalCommandHandler, UpdateJournalCommand, UpdateJournalCommandHandler, GetAllJournalsQuery (+6 more)
+Cohesion: 0.14
+Nodes (12): JournalDto, CreateJournalCommand, CreateJournalCommandHandler, UpdateJournalCommand, UpdateJournalCommandHandler, GetAllJournalsQuery, GetAllJournalsQueryHandler, GetJournalByIdQuery (+4 more)
 
 ### Community 14 - "Task"
 Cohesion: 0.08
 Nodes (19): AuthTests, ChronicApiFactory, RefreshReuseGraceSeconds, DictionaryTests, A, B, OwnershipFixture, Anonymous (+11 more)
 
 ### Community 15 - "AI Chat Sidebar"
-Cohesion: 0.11
-Nodes (26): AIChatSidebar(), applyProposal(), ask(), handleExplainCode(), handleImprove(), handleSummarize(), rejectProposal(), send() (+18 more)
+Cohesion: 0.07
+Nodes (42): RFC-7807, @tiptap/react@^3.35.1, Note, NoteEditPage(), handleSuggestTags(), parseContent(), AIChatSidebar(), applyProposal() (+34 more)
 
 ### Community 16 - "api"
 Cohesion: 0.20
@@ -222,51 +217,55 @@ Nodes (16): MVP Future Plans (AI code analysis, PDF export, SignalR), Dashboard 
 
 ### Community 18 - "AIDtos.cs"
 Cohesion: 0.13
-Nodes (7): AIEvaluateJournalRequestDto, AIExplainCodeRequestDto, AIExtractJournalTagsRequestDto, AINoteChatRequestDto, AISuggestTagsRequestDto, AISummarizeRequestDto, DailyRecapDto
+Nodes (9): AIEvaluateJournalRequestDto, AIExplainCodeRequestDto, AIExtractJournalTagsRequestDto, AISuggestTagsRequestDto, AISummarizeRequestDto, DailyRecapDto, DailyRecapItem, GetDailyRecapQuery (+1 more)
 
 ### Community 19 - "Neon Postgres Skill"
 Cohesion: 0.08
 Nodes (24): Neon Autoscaling, Neon JS SDK (@neondatabase/neon-js), Autoscaling, Branching, Connection Methods & Drivers, Connection Pooling, Developer Tools, Fetching Docs as Markdown (+16 more)
 
-### Community 21 - "JournalsController.cs"
-Cohesion: 0.18
-Nodes (7): Chronic.Application.Features.Journals.Queries.GetAll, Chronic.Application.Features.Journals.Commands.Delete, Chronic.Application.DTOs.Journals, Chronic.Application.Features.Journals.Commands.Update, Chronic.Application.Interfaces.Journals, Chronic.Application.Features.Journals.Queries.GetById, Chronic.Application.Features.Journals.Commands.Create
+### Community 20 - "AuthController.cs"
+Cohesion: 0.17
+Nodes (6): ProblemTitles, RateLimitPolicies, Chronic.Application.Common, Chronic.WebAPI.Controllers, Chronic.WebAPI.Validation, Chronic.WebAPI.Middleware
 
-### Community 22 - "api.ts"
-Cohesion: 0.12
-Nodes (14): RFC-7807, Note, NoteEditPage(), handleSuggestTags(), parseContent(), RegisterPage(), handleRegister(), validateForm() (+6 more)
+### Community 21 - "JournalsController.cs"
+Cohesion: 0.16
+Nodes (7): Chronic.Application.Features.Journals.Queries.GetAll, Chronic.Application.Features.Journals.Commands.Delete, Chronic.Application.DTOs.Journals, Chronic.Application.Features.Journals.Commands.Update, Chronic.Application.Interfaces.Journals, Chronic.Application.Features.Journals.Queries.GetById, Chronic.Application.Features.Journals.Commands.Create
 
 ### Community 23 - "Dashboard Page Actions"
 Cohesion: 0.08
-Nodes (25): CHART_DAYS, ChartPoint, ChartsData, DashboardData, DashboardPage(), fetchProjects(), openTaskModal(), Field() (+17 more)
+Nodes (27): date-fns@^4.1.0, CHART_DAYS, ChartPoint, ChartsData, DashboardData, DashboardPage(), fetchProjects(), openTaskModal() (+19 more)
 
-### Community 24 - "cn"
-Cohesion: 0.07
-Nodes (37): EditJournalPage(), JournalEntry, NewJournalPage(), NewNotePage(), handleSuggestTags(), BlogContent(), DragHandleMenu(), MenuItem() (+29 more)
+### Community 24 - "Button"
+Cohesion: 0.09
+Nodes (30): EditJournalPage(), JournalEntry, NewJournalPage(), NewNotePage(), handleSuggestTags(), ForgotPasswordPage(), LoginPage(), handleLogin() (+22 more)
 
 ### Community 25 - "AuthResult"
-Cohesion: 0.16
-Nodes (9): AuthResult, ClientInfo, LoginCommand, LoginCommandHandler, RefreshTokenCommand, RefreshTokenCommandHandler, RegisterCommand, RegisterCommandHandler (+1 more)
+Cohesion: 0.17
+Nodes (10): AuthResult, ClientInfo, LoginCommand, LoginCommandHandler, RefreshTokenCommand, RefreshTokenCommandHandler, RegisterCommand, RegisterCommandHandler (+2 more)
 
-### Community 27 - "Persistence/DependencyInjection.cs"
-Cohesion: 0.24
-Nodes (3): DependencyInjection, Chronic.Persistence, Chronic.Persistence.Services
+### Community 26 - "ApplicationDbContext"
+Cohesion: 0.20
+Nodes (8): DictionaryTerm, Category, Definition, Term, UserId, ApplicationDbContext, DictionaryTerms, RefreshTokens
+
+### Community 27 - "Chronic.Application.Interfaces.Auth"
+Cohesion: 0.20
+Nodes (4): Chronic.Application.Features.Auth.Commands.ResetPassword, Chronic.Application.Features.Auth.Commands.ForgotPassword, Chronic.Application.Features.Auth.Commands.Logout, Chronic.Application.Interfaces.Auth
 
 ### Community 28 - "Dashboard Charts Query"
 Cohesion: 0.19
 Nodes (8): DashboardChartPointDto, DashboardChartsDto, GetDashboardChartsQuery, GetDashboardChartsQueryHandler, IDashboardRepository, DashboardRepository, Chronic.Application.DTOs.Dashboard, Chronic.Application.Interfaces.Dashboard
 
 ### Community 29 - "AI Note Commands"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (9): Chronic.Application.Features.AI.Queries.DailyRecap, Chronic.Application.DTOs.AI, Chronic.Application.Features.AI.Commands.NoteChat, Chronic.Application.Features.AI.Commands.ExplainCode, Chronic.Application.Features.AI.Commands.SuggestTags, Chronic.Application.Features.AI.Commands.EvaluateJournal, Chronic.Application.Interfaces.AI, Chronic.Application.Features.AI.Commands.ExtractJournalTags (+1 more)
 
 ### Community 30 - "Auth Commands & Handlers"
-Cohesion: 0.15
-Nodes (8): Chronic.Application.Features.Auth.Queries.GetCurrentUser, Chronic.Application.Features.Auth.Commands.ResetPassword, Chronic.Application.Features.Auth.Commands.RefreshToken, Chronic.Application.Features.Auth.Commands.Register, Chronic.Application.Features.Auth.Commands.Login, Chronic.Application.Features.Auth.Commands.Logout, Chronic.Application.Interfaces.Auth, Chronic.Application.DTOs.Auth
+Cohesion: 0.24
+Nodes (4): Chronic.Application.Features.Auth.Commands.RefreshToken, Chronic.Application.Features.Auth.Commands.Register, Chronic.Application.Features.Auth.Commands.Login, Chronic.Application.DTOs.Auth
 
 ### Community 31 - "List"
-Cohesion: 0.28
-Nodes (6): BlogPostListItemDto, GetMyBlogPostsQuery, GetMyBlogPostsQueryHandler, GetPublishedBlogPostsQuery, GetPublishedBlogPostsQueryHandler, Chronic.Application.Features.Blog.Queries.GetPublished
+Cohesion: 0.24
+Nodes (6): GetAllDictionaryTermsQuery, GetAllDictionaryTermsQueryHandler, GetAllNotesQuery, GetAllNotesQueryHandler, GetAllTasksByUserQuery, GetAllTasksByUserQueryHandler
 
 ### Community 32 - "Chronic - Teknik Dökümantasyon 📚"
 Cohesion: 0.07
@@ -276,37 +275,41 @@ Nodes (25): 1. Proje Genel Bakış, 2. Sistem Mimarisi (Clean Architecture), 3. 
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 35 - "Repositories & DbContext"
-Cohesion: 0.25
-Nodes (5): TestDbContextFactory, Chronic.Persistence.Contexts, Chronic.Persistence.Repositories, Chronic.Tests, Chronic.Domain.Entities
+### Community 35 - "TaskRepository"
+Cohesion: 0.42
+Nodes (3): TaskRepository, TaskRepositoryTests, TestDbContextFactory
 
-### Community 36 - "ApplicationDbContext"
-Cohesion: 0.08
-Nodes (18): Project, Description, Name, Tasks, UserId, TaskItem, Description, DueDate (+10 more)
+### Community 36 - "TaskItem"
+Cohesion: 0.22
+Nodes (9): TaskItem, Description, DueDate, Priority, Project, ProjectId, Status, Title (+1 more)
 
-### Community 37 - "EF Core Migrations Code"
-Cohesion: 0.14
-Nodes (6): InitialCreate, AddPriorityDueDateAndNoteMeta, AddJournalTags, AddBlogPublishingAndSlug, AddRefreshTokens, AddDictionaryTermOwner
+### Community 37 - "Guid"
+Cohesion: 0.23
+Nodes (3): CreateTaskDto, UpdateTaskDto, UpdateTaskCommand
 
-### Community 38 - "Button"
-Cohesion: 0.07
-Nodes (33): categoryOf(), DictionaryPage(), closeModal(), handleCreate(), DictionaryTerm, getMoodEmoji(), getMoodLabel(), getPreviewText() (+25 more)
+### Community 38 - "notes/page.tsx"
+Cohesion: 0.13
+Nodes (18): categoryOf(), DictionaryPage(), closeModal(), handleCreate(), DictionaryTerm, DashboardInner(), DashboardLayout(), isMobileViewport() (+10 more)
 
-### Community 39 - "BlogPost"
-Cohesion: 0.17
-Nodes (12): BlogPost, Content, CoverImageUrl, IsPublished, PublishedAt, Slug, Summary, Tags (+4 more)
+### Community 39 - "Journal"
+Cohesion: 0.29
+Nodes (7): Journal, Content, Mood, Tags, Title, UserId, Journals
 
 ### Community 40 - "Launch Settings"
 Cohesion: 0.13
 Nodes (15): ASPNETCORE_ENVIRONMENT, applicationUrl, commandName, dotnetRunMessages, environmentVariables, launchBrowser, applicationUrl, commandName (+7 more)
 
 ### Community 41 - "tasks/page.tsx"
-Cohesion: 0.14
-Nodes (9): COLUMNS, KanbanColumn(), PRIORITY_CONFIG, Project, Task, TaskCard(), TaskPriority, TasksPage() (+1 more)
+Cohesion: 0.12
+Nodes (11): @dnd-kit/core@^6.3.1, COLUMNS, KanbanColumn(), PRIORITY_CONFIG, Project, Task, TaskCard(), TaskPriority (+3 more)
+
+### Community 42 - "Project"
+Cohesion: 0.29
+Nodes (6): Project, Description, Name, Tasks, UserId, Projects
 
 ### Community 44 - "session.ts"
-Cohesion: 0.08
-Nodes (43): metadata, RootLayout(), ConfirmProvider(), AuthContext, AuthContextType, AuthMessage, AuthProvider(), openAuthChannel() (+35 more)
+Cohesion: 0.10
+Nodes (42): AuthContext, AuthContextType, AuthMessage, AuthProvider(), openAuthChannel(), Probe(), renderAuth(), router (+34 more)
 
 ### Community 45 - "Neon Serverless Postgres Skill"
 Cohesion: 0.15
@@ -316,17 +319,13 @@ Nodes (13): Connection Pooling (PgBouncer), Neon Docs as Markdown (llms.txt), Ne
 Cohesion: 0.17
 Nodes (10): POST /api/AI/chat, API Modules (Auth, Dashboard, Projects, Tasks, Notes, AI), Presentation Layer (WebAPI Controllers), AI Features (OpenAI), Frontend /api Proxy to BACKEND_URL, Docker Compose Setup (API + Redis), Environment Variables (.env), CORS Allowlist (+2 more)
 
-### Community 47 - "BlogController.Delete"
-Cohesion: 0.27
-Nodes (3): DeleteBlogPostCommand, DeleteBlogPostCommandHandler, Chronic.Application.Features.Blog.Commands.Delete
-
-### Community 48 - "CancellationToken"
-Cohesion: 0.15
-Nodes (6): BlogPostDto, SetBlogPostPublishedCommandHandler, GetBlogPostByIdQueryHandler, IBlogRepository, BlogRepository, Active
+### Community 48 - "BaseEntity"
+Cohesion: 0.33
+Nodes (5): BaseEntity, CreatedAt, Id, IsDeleted, UpdatedAt
 
 ### Community 49 - "ProjectsController.Update"
-Cohesion: 0.12
-Nodes (6): CreateProjectDto, CreateTaskDto, UpdateProjectDto, UpdateTaskDto, UpdateTaskStatusDto, ProjectsController
+Cohesion: 0.17
+Nodes (3): CreateProjectDto, UpdateProjectDto, ProjectsController
 
 ### Community 50 - "Neon Branching"
 Cohesion: 0.50
@@ -344,29 +343,25 @@ Nodes (8): AuthContext (Frontend), Frontend App Router Structure, JWT Auth, JWT 
 Cohesion: 0.40
 Nodes (5): 1. Ortam değişkenleri, 2. Backend'i Docker ile çalıştırma (önerilen), 3. Frontend'i çalıştırma, 🛠️ Kurulum, Ön Gereksinimler
 
-### Community 55 - "BlogController.GetBySlug"
-Cohesion: 0.31
-Nodes (3): GetBlogPostBySlugQuery, GetBlogPostBySlugQueryHandler, Chronic.Application.Features.Blog.Queries.GetBySlug
+### Community 54 - "Chronic.Persistence.Contexts"
+Cohesion: 0.08
+Nodes (14): InitialCreate, AddPriorityDueDateAndNoteMeta, AddJournalTags, AddBlogPublishingAndSlug, AddRefreshTokens, AddDictionaryTermOwner, RemoveBlogAndTags, ApplicationDbContextModelSnapshot (+6 more)
 
 ### Community 56 - "AuthService"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (5): ApplicationUser, FirstName, LastName, ProfilePictureUrl, AuthService
 
 ### Community 57 - "DependencyInjection.AddInfrastructureServices"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (4): AccessTokenResult, IJwtService, JwtService, JwtServiceTests
 
 ### Community 58 - "Projects Page Logic"
 Cohesion: 0.20
 Nodes (9): ProjectsPage(), closeProjectModal(), fetchTasksForProject(), getFilter(), getFilteredTasks(), handleCreateTask(), handleSubmitProject(), toggleProject() (+1 more)
 
-### Community 59 - "BlogController.cs"
-Cohesion: 0.21
-Nodes (7): Chronic.Application.Features.Blog.Commands.SetPublished, Chronic.Application.Interfaces.Blog, Chronic.Application.Features.Blog.Commands.Update, Chronic.Application.Features.Blog.Queries.GetById, Chronic.Application.Features.Blog.Queries.GetMine, Chronic.Application.DTOs.Blog, Chronic.Application.Features.Blog.Commands.Create
-
-### Community 60 - "BaseEntity"
-Cohesion: 0.07
-Nodes (26): BaseEntity, CreatedAt, Id, IsDeleted, UpdatedAt, Journal, Content, Mood (+18 more)
+### Community 60 - "Note"
+Cohesion: 0.22
+Nodes (9): Note, Category, Content, IsPinned, ParentId, Tags, Title, UserId (+1 more)
 
 ### Community 61 - "AGENTS.md Sections"
 Cohesion: 0.25
@@ -376,29 +371,21 @@ Nodes (7): 🏗️ Architecture Standards, 💎 Coding Style, graphify, graphify
 Cohesion: 0.19
 Nodes (3): AuthResponseDto, RefreshTokenRequestDto, AuthController
 
-### Community 63 - "ProjectsController.cs"
-Cohesion: 0.18
-Nodes (6): NotificationHub, ProblemTitles, Chronic.Application.Features.Dashboard.Queries, Chronic.WebAPI.Controllers, Chronic.WebAPI.Hubs, Chronic.WebAPI.Middleware
-
-### Community 64 - "Editor Block Types"
-Cohesion: 0.29
-Nodes (4): Block, BlockType, createBlock(), parseContent()
+### Community 63 - "Chronic.Application.DTOs.Notes"
+Cohesion: 0.15
+Nodes (8): Chronic.Application.Features.Notes.Commands.Create, Chronic.Application.Features.Dashboard.Queries, Chronic.Application.Features.Notes.Queries.GetAll, Chronic.Application.Features.Notes.Commands.Delete, Chronic.Application.Features.Notes.Commands.TogglePin, Chronic.Application.Interfaces.Notes, Chronic.Application.Features.Notes.Commands.Update, Chronic.Application.DTOs.Notes
 
 ### Community 65 - "updates"
 Cohesion: 0.08
 Nodes (25): patterns, patterns, update-types, actions, dotnet-platform, nextjs, react, test-tooling (+17 more)
 
 ### Community 66 - "NoteChatCommandHandler.Handle"
-Cohesion: 0.39
-Nodes (3): AIChatTurnDto, NoteChatCommand, NoteChatCommandHandler
+Cohesion: 0.24
+Nodes (4): AIChatTurnDto, AINoteChatRequestDto, NoteChatCommand, NoteChatCommandHandler
 
-### Community 67 - "projects/page.tsx"
-Cohesion: 0.25
-Nodes (7): FILTER_CHIPS, FILTER_LABELS, FilterChip, Project, STATUS_CONFIG, Task, TaskStatus
-
-### Community 68 - "BlogDtos.cs"
-Cohesion: 0.29
-Nodes (3): CreateBlogPostDto, SetBlogPostPublishedDto, UpdateBlogPostDto
+### Community 67 - "journal/page.tsx"
+Cohesion: 0.08
+Nodes (21): getMoodEmoji(), getMoodLabel(), getPreviewText(), JournalEntry, JournalPage(), MOODS, FILTER_CHIPS, FILTER_LABELS (+13 more)
 
 ### Community 69 - "Next.js Starter Icons"
 Cohesion: 0.47
@@ -412,49 +399,41 @@ Nodes (8): scripts, build, dev, lint, start, test, test:coverage, test:watch
 Cohesion: 0.70
 Nodes (5): Hero Image (hero.png), Aether-7 Drone Project - Fuselage Assembly (depicted), Dark Neon Blue-Violet Color Palette, Holographic Translucent UI Panels, System Diagnostics Dashboard Panels (depicted)
 
-### Community 72 - "ForgotPasswordCommand"
-Cohesion: 0.33
-Nodes (3): ForgotPasswordCommand, ForgotPasswordCommandHandler, Chronic.Application.Features.Auth.Commands.ForgotPassword
-
 ### Community 73 - "Frontend README"
 Cohesion: 0.50
 Nodes (3): Deploy on Vercel, Getting Started, Learn More
 
-### Community 80 - "DeleteTaskCommand"
-Cohesion: 0.32
-Nodes (3): DeleteTaskCommand, DeleteTaskCommandHandler, Chronic.Application.Features.Tasks.Commands.Delete
-
-### Community 83 - "BlogController"
-Cohesion: 0.20
-Nodes (4): SetBlogPostPublishedCommand, UpdateBlogPostCommand, GetBlogPostByIdQuery, BlogController
-
-### Community 86 - "IAuthService"
-Cohesion: 0.21
-Nodes (5): LogoutCommand, LogoutCommandHandler, ResetPasswordCommand, ResetPasswordCommandHandler, IAuthService
+### Community 80 - "IRequest"
+Cohesion: 0.10
+Nodes (12): DashboardSummaryDto, GetDashboardSummaryQuery, GetDashboardSummaryQueryHandler, DeleteJournalCommand, DeleteJournalCommandHandler, DeleteNoteCommand, DeleteNoteCommandHandler, DeleteProjectCommand (+4 more)
 
 ### Community 88 - "ProducesResponseType"
 Cohesion: 0.16
-Nodes (4): CreateJournalDto, DashboardController, DictionaryController, JournalsController
+Nodes (3): CreateJournalDto, DashboardController, JournalsController
 
 ### Community 89 - "Mobil Uygulama Stratejisi"
 Cohesion: 0.14
 Nodes (13): 1. Kararlar, 2. Backend'in şimdiden uyduğu kurallar, 3. Mobil öncesi yapılacak backend işleri, 4. Web tarafında uyulan kurallar (paylaşıma hazırlık), 5. Mobil uygulama kapsamı (ilk sürüm taslağı), Mobil Uygulama Stratejisi, Chronic — Yol Haritası, Faz 0 — Düzen (+5 more)
 
 ### Community 90 - "RefreshToken"
-Cohesion: 0.12
-Nodes (14): RefreshToken, ClientType, CreatedAt, ExpiresAt, FamilyId, Id, ReplacedByTokenHash, RevokedAt (+6 more)
+Cohesion: 0.14
+Nodes (13): RefreshToken, ClientType, CreatedAt, ExpiresAt, FamilyId, Id, ReplacedByTokenHash, RevokedAt (+5 more)
 
-### Community 96 - "Infrastructure/DependencyInjection.cs"
-Cohesion: 0.18
-Nodes (6): IEmailService, DependencyInjection, EmailService, Chronic.Infrastructure, Chronic.Infrastructure.Services, Chronic.Application.Interfaces.Email
+### Community 93 - "NotesController"
+Cohesion: 0.21
+Nodes (3): CreateNoteDto, UpdateNoteDto, NotesController
 
-### Community 101 - "TurkishMetadataProvider"
-Cohesion: 0.12
-Nodes (3): SlugHelper, TurkishValidation, TurkishMetadataProvider
+### Community 94 - "Persistence/DependencyInjection.cs"
+Cohesion: 0.11
+Nodes (9): RefreshTokenRevokeReasons, Chronic.Application, Chronic.IntegrationTests, Chronic.Infrastructure, Chronic.Persistence, Chronic.Persistence.Identity, Chronic.Persistence.Services, Chronic.Infrastructure.Services (+1 more)
+
+### Community 96 - "DependencyInjection.AddInfrastructureServices"
+Cohesion: 0.20
+Nodes (4): DependencyInjection, IEmailService, DependencyInjection, EmailService
 
 ### Community 102 - "CurrentUserDto"
-Cohesion: 0.36
-Nodes (3): CurrentUserDto, GetCurrentUserQuery, GetCurrentUserQueryHandler
+Cohesion: 0.31
+Nodes (4): CurrentUserDto, GetCurrentUserQuery, GetCurrentUserQueryHandler, Chronic.Application.Features.Auth.Queries.GetCurrentUser
 
 ### Community 103 - "AuthDtos.cs"
 Cohesion: 0.20
@@ -471,21 +450,21 @@ Nodes (4): Next.js Agent Rules (breaking changes), frontend CLAUDE.md (@AGENTS.m
   docs/prompts/chronic-redesign-prompt.md · relation: references
 
 ## Knowledge Gaps
-- **132 isolated node(s):** `IsNotConfigured`, `Category`, `Definition`, `Term`, `UserId` (+127 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 608 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **119 isolated node(s):** `net10.0`, `MediatR (12.5.0)`, `Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)`, `Microsoft.NET.Sdk`, `IsNotConfigured` (+114 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 555 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **19 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BaseEntity` connect `BaseEntity` to `Mobil Uygulama Stratejisi`, `ApplicationDbContext`, `Guid`, `EF Core Migrations Code`, `BlogPost`, `IRequestHandler`, `AuthResult`?**
-  _High betweenness centrality (0.368) - this node is a cross-community bridge._
-- **What connects `IsNotConfigured`, `Category`, `Definition` to the rest of the system?**
-  _132 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `BaseEntity` connect `BaseEntity` to `Mobil Uygulama Stratejisi`, `TaskItem`, `Guid`, `Journal`, `Project`, `AuthResult`, `ApplicationDbContext`, `Note`?**
+  _High betweenness centrality (0.312) - this node is a cross-community bridge._
+- **What connects `net10.0`, `MediatR (12.5.0)`, `Microsoft.Extensions.DependencyInjection.Abstractions (10.0.15)` to the rest of the system?**
+  _119 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.029424398625429553 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.033793711431090216 - nodes in this community are weakly interconnected._
 - **Why does `2. Backend'in şimdiden uyduğu kurallar` connect `Mobil Uygulama Stratejisi` to `BaseEntity`?**
-  _High betweenness centrality (0.362) - this node is a cross-community bridge._
+  _High betweenness centrality (0.306) - this node is a cross-community bridge._
 - **Should `CI Workflow Pipeline` be split into smaller, more focused modules?**
   _Cohesion score 0.0467687074829932 - nodes in this community are weakly interconnected._
 

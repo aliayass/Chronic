@@ -7,7 +7,6 @@ public record DashboardSummaryDto(
     int TotalNotes,
     int CompletedTasks,
     int ActiveProjects,
-    int BlogReadCount,
     List<NoteDto> RecentNotes,
     List<TaskDto> PendingTasks,
     // Faz 2 metrikleri

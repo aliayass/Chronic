@@ -32,7 +32,7 @@ public class TasksController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] CreateTaskDto dto)
     {
-        var result = await _mediator.Send(new CreateTaskCommand(dto.Title, dto.Description, dto.ProjectId, GetUserId(), dto.Priority, dto.DueDate));
+        var result = await _mediator.Send(new CreateTaskCommand(dto.Title, dto.Description ?? string.Empty, dto.ProjectId, GetUserId(), dto.Priority, dto.DueDate));
         return Ok(result);
     }
 
@@ -53,6 +53,10 @@ public class TasksController : ControllerBase
         }
         catch (KeyNotFoundException ex) { return Problem(detail: ex.Message, statusCode: StatusCodes.Status404NotFound, title: ProblemTitles.For(StatusCodes.Status404NotFound)); }
     }
+
+    [HttpPatch("{id:guid}/project")]
+    public async Task<IActionResult> Move(Guid id, [FromBody] MoveTaskDto dto)
+        => Ok(await _mediator.Send(new Chronic.Application.Features.Tasks.Commands.Move.MoveTaskCommand(id, dto.ProjectId, GetUserId())));
 
     [HttpPatch("{id:guid}/toggle")]
     public async Task<IActionResult> Toggle(Guid id)

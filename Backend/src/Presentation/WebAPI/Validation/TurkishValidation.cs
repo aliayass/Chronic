@@ -35,8 +35,6 @@ public static class TurkishValidation
         ["Content"] = "İçerik",
         ["Summary"] = "Özet",
         ["Tags"] = "Etiketler",
-        ["Slug"] = "Bağlantı adı",
-        ["CoverImageUrl"] = "Kapak görseli",
         ["Name"] = "Ad",
         ["Description"] = "Açıklama",
         ["Status"] = "Durum",
@@ -53,6 +51,8 @@ public static class TurkishValidation
         ["NoteText"] = "Not metni",
         ["History"] = "Sohbet geçmişi",
         ["Date"] = "Tarih",
+        ["q"] = "Arama metni",
+        ["limit"] = "Sonuç sayısı",
     };
 
     public static void Configure(MvcOptions options)

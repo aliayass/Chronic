@@ -4,11 +4,14 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import type { JSONContent } from '@tiptap/react';
 import { toast } from 'sonner';
+import axios from 'axios';
 import { Loader2, Check } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import { EditorCanvas, type EditorCanvasSaveData } from '@/components/editor/EditorCanvas';
 import api, { getApiErrorMessage } from '@/lib/api';
+import { parseNoteContent } from '@/lib/notes';
+import { ShareNoteButton } from '@/components/notes/ShareNoteButton';
 
 interface Note {
   id: string;
@@ -19,20 +22,9 @@ interface Note {
   isPinned: boolean;
   createdAt: string;
   updatedAt: string | null;
+  shareToken: string | null;
 }
 
-/** Backend'den gelen string content'i TipTap JSON'a çevirir (legacy markdown desteği ile). */
-function parseContent(raw: string): JSONContent | null {
-  if (!raw?.trim()) return null;
-  try {
-    const parsed = JSON.parse(raw);
-    if (parsed?.type === 'doc') return parsed as JSONContent;
-  } catch { /* JSON değil — legacy plain/markdown */ }
-  return {
-    type: 'doc',
-    content: [{ type: 'paragraph', content: [{ type: 'text', text: raw }] }],
-  };
-}
 
 export default function NoteEditPage() {
   const { id } = useParams<{ id: string }>();
@@ -52,20 +44,15 @@ export default function NoteEditPage() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await api.get('/notes');
-        const found = (res.data as Note[]).find(n => n.id === id);
-        if (!found) {
-          toast.error('Not bulunamadı.');
-          router.push('/dashboard/notes');
-          return;
-        }
+        const res = await api.get<Note>(`/notes/${id}`);
+        const found = res.data;
         if (!cancelled) {
           setNote(found);
           setIsPinned(found.isPinned);
         }
-      } catch {
+      } catch (err) {
         if (!cancelled) {
-          toast.error('Not yüklenemedi.');
+          toast.error(axios.isAxiosError(err) && err.response?.status === 404 ? 'Not bulunamadı.' : 'Not yüklenemedi.');
           router.push('/dashboard/notes');
         }
       } finally {
@@ -156,7 +143,7 @@ export default function NoteEditPage() {
     <EditorCanvas
       noteId={id}
       initialTitle={note.title}
-      initialContent={parseContent(note.content)}
+      initialContent={parseNoteContent(note.content) as JSONContent | null}
       initialCategory={note.category || 'Genel'}
       initialTags={note.tags || ''}
       createdAt={note.createdAt}
@@ -169,6 +156,13 @@ export default function NoteEditPage() {
       onChange={handleChange}
       onTogglePin={handleTogglePin}
       onSuggestTags={handleSuggestTags}
+      actionsSlot={
+        <ShareNoteButton
+          noteId={id}
+          shareToken={note.shareToken}
+          onChange={(shareToken) => setNote((n) => (n ? { ...n, shareToken } : n))}
+        />
+      }
     />
   );
 }

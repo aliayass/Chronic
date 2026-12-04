@@ -36,8 +36,8 @@ Karar: Chronic **kişisel bir mühendislik çalışma defteri**dir — teknik no
 - [x] Ana sayfa dürüstleştirildi — sahte kullanıcı sayısı/puan, fiyatlandırma planları, olmayan özellikler ve ölü linkler kaldırıldı; gizlilik sayfası eklendi.
 - [x] **Projesiz görevler** ("Gelen kutusu") — `TaskItem.UserId` ile doğrudan sahiplik, `ProjectId` opsiyonel; `PATCH /api/tasks/{id}/project` ile taşıma; Kanban'da proje filtresi.
 - [x] **Hesap ayarları** — ad/soyad, şifre değiştirme (diğer oturumlar kapanır), verilerimi indir (JSON), hesabı ve tüm verileri kalıcı sil; kayıttan sonra otomatik giriş; Türkçe şifre kuralı hataları; şifre içeren formlar JS yüklenmeden gönderilirse şifre URL'ye düşmesin diye `method="post"`.
-- [ ] **Global arama** — notlar, görevler, günlük, projeler, sözlükte tek uçtan arama (Ctrl+K); `GET /api/notes/{id}`.
-- [ ] **Notu paylaş** — tek not için salt okunur, iptal edilebilir herkese açık link.
+- [x] **Global arama** — `GET /api/search`: notlar, görevler, günlük, projeler, sözlük; üst çubukta gruplu sonuç listesi (Ctrl+K, klavyeyle gezinme). `GET /api/notes/{id}` — not sayfası artık tüm notları çekmiyor. Not editörü açılır açılmaz notu kaydediyordu (StrictMode'da ilk-render bayrağı); düzeltildi.
+- [x] **Notu paylaş** — not başlığındaki paylaş düğmesi: 24 bayt rastgele anahtarlı salt okunur `/s/{token}` bağlantısı; istenince kapatılır (eski bağlantı 404), arama motorlarına kapalı (migration `AddNoteSharing`).
 
 ## Faz 3 — Ürün ve yayın
 

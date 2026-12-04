@@ -5,6 +5,7 @@ using Chronic.Application.Interfaces.Dictionary;
 using Chronic.Application.Interfaces.Journals;
 using Chronic.Application.Interfaces.Notes;
 using Chronic.Application.Interfaces.Projects;
+using Chronic.Application.Interfaces.Search;
 using Chronic.Persistence.Contexts;
 using Chronic.Persistence.Identity;
 using Chronic.Persistence.Repositories;
@@ -45,6 +46,7 @@ public static class DependencyInjection
         // Repository & Service kayıtları
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IAccountService, AccountService>();
+        services.AddScoped<ISearchService, SearchService>();
         services.AddScoped<IJournalRepository, JournalRepository>();
         services.AddScoped<INoteRepository, NoteRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();

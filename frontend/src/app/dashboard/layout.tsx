@@ -8,12 +8,10 @@ import {
   LayoutDashboard,
   BookOpen,
   Cpu,
-  PenTool,
   LogOut,
   Menu,
   X,
   Search,
-  Bell,
   CheckSquare,
   BookMarked,
   Zap,
@@ -31,7 +29,6 @@ const navItems = [
   { name: 'Günlük', href: '/dashboard/journal', icon: BookMarked },
   { name: 'Projeler', href: '/dashboard/projects', icon: Cpu },
   { name: 'Sözlük', href: '/dashboard/dictionary', icon: BookA },
-  { name: 'Blog Yönetimi', href: '/dashboard/blog', icon: PenTool },
 ];
 
 function isMobileViewport() {
@@ -251,11 +248,6 @@ function DashboardInner({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <button className="relative p-2 rounded-xl hover:bg-white/5 transition-colors text-[#52525b] hover:text-[#a1a1aa]">
-              <Bell className="w-4.5 h-4.5" />
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-[#7c5cff] rounded-full" />
-            </button>
-
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7c5cff] to-[#00d4a8] p-[1.5px] cursor-pointer">
               <div className="w-full h-full rounded-[10px] bg-[#07060d] flex items-center justify-center font-bold text-xs text-[#f5f3ff]">
                 {initials}

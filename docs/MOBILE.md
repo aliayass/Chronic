@@ -9,9 +9,9 @@ Chronic yalnızca web değil, ileride iOS/Android uygulaması olarak da sunulaca
 | Mobil teknoloji | **Expo (React Native) + TypeScript**, Expo Router | Web ile aynı dil (TS) ve React bilgisi; tek kod tabanından iOS + Android; OTA güncelleme; EAS Build ile mağaza derlemesi. |
 | Backend | **Tek API** (.NET 10, `/api/...`) web ve mobil için ortak | İş kuralları tek yerde; mobil için ayrı backend yok. |
 | Kimlik doğrulama | Kısa ömürlü JWT access token + **rotasyonlu refresh token** | Web: refresh token httpOnly cookie'de. Mobil: `X-Client: mobile` header'ı ile refresh token JSON gövdesinde döner, cihazda **SecureStore**'da (Keychain/Keystore) saklanır. |
-| Kod paylaşımı | Mobil başladığında repo **npm workspaces** ile monorepo'ya dönüşür: `frontend/` (web), `mobile/` (Expo), `packages/shared` (API tipleri, API istemcisi, doğrulama kuralları, saf yardımcılar) | Web'deki `lib/ai.ts`, `lib/blog.ts`, `parseJournalContent` gibi saf fonksiyonlar zaten DOM'dan bağımsız ve testli; doğrudan taşınabilir. |
+| Kod paylaşımı | Mobil başladığında repo **npm workspaces** ile monorepo'ya dönüşür: `frontend/` (web), `mobile/` (Expo), `packages/shared` (API tipleri, API istemcisi, doğrulama kuralları, saf yardımcılar) | Web'deki `lib/ai.ts`, `lib/problem.ts`, `parseJournalContent` gibi saf fonksiyonlar zaten DOM'dan bağımsız ve testli; doğrudan taşınabilir. |
 | API sözleşmesi | OpenAPI (Swagger) şeması tek doğruluk kaynağı; TS tipleri şemadan üretilir | Web ve mobil aynı tipleri kullanır, sözleşme kayması CI'da yakalanır. |
-| İçerik formatı | Not/günlük/blog içeriği **TipTap/ProseMirror JSON** olarak saklanmaya devam eder | Mobilde `@10play/tentap-editor` (TipTap tabanlı) ile aynı JSON düzenlenebilir; salt okuma için JSON → native render. |
+| İçerik formatı | Not/günlük içeriği **TipTap/ProseMirror JSON** olarak saklanmaya devam eder | Mobilde `@10play/tentap-editor` (TipTap tabanlı) ile aynı JSON düzenlenebilir; salt okuma için JSON → native render. |
 
 ## 2. Backend'in şimdiden uyduğu kurallar
 
@@ -27,11 +27,11 @@ Chronic yalnızca web değil, ileride iOS/Android uygulaması olarak da sunulaca
 ROADMAP Faz 4'te takip edilir; kısaca:
 
 1. ~~**Tutarlı hata formatı**~~ — tamamlandı: tüm uçlar RFC 7807 `ProblemDetails` döner (bkz. DOCUMENTATION.md "Hata yanıtları"); web `lib/problem.ts` ile okur.
-2. **Sayfalama** — Liste uçları (notlar, görevler, günlükler, blog) tüm kayıtları döndürüyor. Mobil veri tüketimi için `?page=&pageSize=` (veya cursor) + toplam sayı.
+2. **Sayfalama** — Liste uçları (notlar, görevler, günlükler) tüm kayıtları döndürüyor. Mobil veri tüketimi için `?page=&pageSize=` (veya cursor) + toplam sayı.
 3. **Değişiklik tabanlı senkronizasyon** — `?updatedSince=<ISO>` ile yalnızca değişenleri çekme; silmeler için soft-delete ya da tombstone. Çevrimdışı mod bunun üzerine kurulur.
 4. **OpenAPI'den tip üretimi** — CI'da `swagger.json` üretilip `openapi-typescript` ile `packages/shared`'a tip çıkarılır.
-5. **Push bildirimleri** — `DeviceTokens` tablosu (UserId, Expo push token, platform), `POST /api/devices` kayıt/silme; SignalR hub'ının mobil karşılığı olarak Expo Push API.
-6. **Dosya/medya** — Not/blog görselleri ileride gelirse doğrudan nesne depolamaya (imzalı URL) yüklenir; API üzerinden büyük dosya geçirilmez.
+5. **Push bildirimleri** — `DeviceTokens` tablosu (UserId, Expo push token, platform), `POST /api/devices` kayıt/silme; Expo Push API.
+6. **Dosya/medya** — Not görselleri ileride gelirse doğrudan nesne depolamaya (imzalı URL) yüklenir; API üzerinden büyük dosya geçirilmez.
 7. **API sürümleme** — Mağazadaki eski uygulama sürümleri yıllarca yaşayabilir. İlk mobil sürümden itibaren kırıcı değişiklikler yeni sürüm yolu (`/api/v2/...`) ile yapılır; mevcut yollar v1 kabul edilir.
 
 ## 4. Web tarafında uyulan kurallar (paylaşıma hazırlık)
@@ -42,4 +42,4 @@ ROADMAP Faz 4'te takip edilir; kısaca:
 
 ## 5. Mobil uygulama kapsamı (ilk sürüm taslağı)
 
-Giriş/kayıt, dashboard özeti, notlar (okuma + düzenleme), görevler, günlük (tam ekran editör, AI değerlendirme), push bildirim. Blog yazma ve sözlük yönetimi web'de kalır; blog okuma mobilde salt okunur.
+Giriş/kayıt, dashboard özeti, notlar (okuma + düzenleme), görevler, günlük (tam ekran editör, AI değerlendirme), push bildirim. Sözlük yönetimi web'de kalır.

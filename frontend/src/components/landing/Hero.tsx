@@ -3,7 +3,7 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Zap, CheckSquare, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowRight, Zap, CheckSquare, Sparkles, BookHeart } from 'lucide-react';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
 const floatingCards = [
@@ -22,9 +22,9 @@ const floatingCards = [
     pos: 'top-[40%] -right-4 sm:-right-12',
   },
   {
-    icon: <TrendingUp className="w-4 h-4 text-[#a78bfa]" />,
-    title: '+%42 verimlilik',
-    sub: 'Bu hafta',
+    icon: <BookHeart className="w-4 h-4 text-[#a78bfa]" />,
+    title: 'Günlük değerlendirildi',
+    sub: 'AI geri bildirimi',
     delay: 1,
     pos: 'bottom-[20%] -left-4 sm:-left-16',
   },
@@ -90,7 +90,7 @@ export function Hero() {
           transition={{ delay: 0.55, duration: 0.6 }}
           className="text-lg md:text-xl text-[#a1a1aa] max-w-2xl leading-relaxed text-balance mb-10"
         >
-          Notlar, proje yönetimi, AI destekli analiz ve profesyonel blog — hepsi tek platformda.
+          Teknik notların, görevlerin, projelerin ve günlüğün tek yerde. AI ile özetle, etiketle, günü değerlendir.
         </motion.p>
 
         {/* CTAs */}
@@ -131,16 +131,11 @@ export function Hero() {
           transition={{ delay: 0.9, duration: 0.5 }}
           className="flex items-center gap-3 text-sm text-[#52525b]"
         >
-          <div className="flex text-amber-400 gap-0.5">
-            {[...Array(5)].map((_, i) => (
-              <span key={i}>★</span>
-            ))}
-          </div>
-          <span className="text-[#a1a1aa]">4.9/5</span>
+          <span>Ücretsiz</span>
           <span className="w-px h-4 bg-white/10" />
-          <span>12.000+ aktif kullanıcı</span>
+          <span>Açık kaynak</span>
           <span className="w-px h-4 bg-white/10" />
-          <span>Türkçe destek</span>
+          <span>Türkçe</span>
         </motion.div>
       </motion.div>
 
@@ -176,7 +171,7 @@ export function Hero() {
               {/* Sidebar */}
               <div className="w-48 bg-[#0d0c17] border-r border-white/5 p-4 flex flex-col gap-2 shrink-0 hidden sm:flex">
                 <div className="h-8 w-24 bg-gradient-to-r from-[#7c5cff]/20 to-transparent rounded-lg mb-4" />
-                {['Genel Bakış', 'Notlar', 'Görevler', 'Projeler', 'Blog'].map((item, i) => (
+                {['Genel Bakış', 'Notlar', 'Görevler', 'Projeler', 'Günlük'].map((item, i) => (
                   <div
                     key={item}
                     className={`h-9 rounded-xl flex items-center gap-2 px-3 text-xs ${i === 0 ? 'bg-[#7c5cff]/15 text-[#a78bfa]' : 'text-[#52525b]'}`}

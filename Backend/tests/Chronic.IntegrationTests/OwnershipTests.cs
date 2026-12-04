@@ -135,39 +135,6 @@ public class OwnershipTests : IClassFixture<OwnershipFixture>
         Assert.Equal("Dear diary", (await ReadJsonAsync(owner)).GetProperty("title").GetString());
     }
 
-    // ── Blog ────────────────────────────────────────────────
-
-    [Fact]
-    public async Task Blog_OtherUserCannotReadDraftUpdatePublishOrDelete()
-    {
-        var create = await A.PostAsJsonAsync("/api/blog", new { title = "Draft post", content = "draft body" });
-        Assert.Equal(HttpStatusCode.Created, create.StatusCode);
-        var id = await TestHelpers.ReadIdAsync(create);
-
-        Assert.DoesNotContain(id, await TestHelpers.ReadIdsAsync(await B.GetAsync("/api/blog/mine")));
-
-        var get = await B.GetAsync($"/api/blog/mine/{id}");
-        Assert.Equal(HttpStatusCode.NotFound, get.StatusCode);
-
-        var put = await B.PutAsJsonAsync($"/api/blog/{id}", new { title = "hacked", content = "hacked" });
-        Assert.Equal(HttpStatusCode.NotFound, put.StatusCode);
-
-        var publish = await B.PatchAsJsonAsync($"/api/blog/{id}/publish", new { isPublished = true });
-        Assert.Equal(HttpStatusCode.NotFound, publish.StatusCode);
-
-        var delete = await B.DeleteAsync($"/api/blog/{id}");
-        Assert.Equal(HttpStatusCode.NotFound, delete.StatusCode);
-
-        // Taslak, herkese açık listede de görünmez.
-        Assert.DoesNotContain(id, await TestHelpers.ReadIdsAsync(await _fx.Anonymous.GetAsync("/api/blog")));
-
-        var owner = await A.GetAsync($"/api/blog/mine/{id}");
-        Assert.Equal(HttpStatusCode.OK, owner.StatusCode);
-        var post = await ReadJsonAsync(owner);
-        Assert.Equal("Draft post", post.GetProperty("title").GetString());
-        Assert.False(post.GetProperty("isPublished").GetBoolean());
-    }
-
     // ── Kimliksiz erişim ────────────────────────────────────
 
     public static TheoryData<string, string> ProtectedEndpoints => new()
@@ -189,11 +156,6 @@ public class OwnershipTests : IClassFixture<OwnershipFixture>
         { "POST", "/api/journals" },
         { "PUT", $"/api/journals/{Guid.Empty}" },
         { "DELETE", $"/api/journals/{Guid.Empty}" },
-        { "GET", "/api/blog/mine" },
-        { "GET", $"/api/blog/mine/{Guid.Empty}" },
-        { "POST", "/api/blog" },
-        { "PUT", $"/api/blog/{Guid.Empty}" },
-        { "DELETE", $"/api/blog/{Guid.Empty}" },
         { "GET", "/api/dashboard/summary" },
         { "POST", "/api/ai/chat" },
     };
@@ -209,12 +171,5 @@ public class OwnershipTests : IClassFixture<OwnershipFixture>
         var response = await _fx.Anonymous.SendAsync(request);
 
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
-    }
-
-    [Fact]
-    public async Task Blog_PublishedListIsPublic()
-    {
-        var response = await _fx.Anonymous.GetAsync("/api/blog");
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 }

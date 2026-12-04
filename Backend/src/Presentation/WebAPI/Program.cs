@@ -4,7 +4,6 @@ using Chronic.Application;
 using Chronic.Infrastructure;
 using Chronic.Persistence;
 using Chronic.Persistence.Contexts;
-using Chronic.WebAPI.Hubs;
 using Chronic.WebAPI.Middleware;
 using Chronic.WebAPI.Validation;
 using Microsoft.AspNetCore.RateLimiting;
@@ -32,7 +31,6 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
     problem.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier;
 });
 
-builder.Services.AddSignalR();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -152,7 +150,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.MapControllers();
-app.MapHub<NotificationHub>("/hubs/notifications");
 app.Run();
 
 public static class RateLimitPolicies

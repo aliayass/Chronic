@@ -6,7 +6,7 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 
 - [x] Sızan secret'lar geçmişten temizlendi, anahtarlar yenilendi
 - [x] Güvenlik sertleştirmesi (#9): CORS allowlist, rate limiting, hesap kilidi, güvenlik başlıkları, gitleaks CI, Dependabot
-- [x] Blog: yayınlama, slug, public okuma sayfaları (#6)
+- [x] ~~Blog: yayınlama, slug, public okuma sayfaları (#6)~~ — Faz 2.5'te kaldırıldı
 - [x] Eksik ekranlar: proje düzenleme, sözlük, günün özeti, günlük güncelleme API'si (#4)
 - [x] Günlük: tam ekran editör + düzenleme + AI değerlendirme/etiket (#10)
 - [x] Kullanılmayan Redis ve FluentValidation kaldırıldı
@@ -20,22 +20,32 @@ Durum işaretleri: `[x]` tamamlandı · `[ ]` yapılacak. Her madde ayrı PR ola
 - [x] **.NET 8 → .NET 10 (LTS)** — .NET 8 desteği Kasım 2026'da bitti. `*.csproj`, NuGet paketleri, `Backend/Dockerfile` imajları, CI `setup-dotnet`.
 - [x] **Migration akışı** (#15) — runbook (`docs/MIGRATIONS.md`), Development'ta açılışta otomatik `Migrate()`; production'da elle/CI adımıyla.
 - [x] **Entegrasyon testleri** (#16) — `WebApplicationFactory` ile: auth (kilit, genel hata mesajı), her controller için sahiplik (Notes/Projects/Tasks/Journals/Blog), rate limit (429).
-- [x] **Frontend testleri** (#18) — Vitest + Testing Library: `lib/ai.ts`, `lib/blog.ts`, `parseJournalContent`, onay diyaloğu; CI'da `npm test`.
+- [x] **Frontend testleri** (#18) — Vitest + Testing Library: `lib/ai.ts`, `parseJournalContent`, onay diyaloğu; CI'da `npm test`.
 
 ## Faz 2 — Kimlik doğrulama
 
 - [x] **Refresh token (web + mobil)** (#37, #21) — refresh token DB'de hash'li ve rotasyonlu (yeniden kullanımda aile iptali, 30 sn tolerans); `POST /api/auth/refresh`, `logout`, `GET /api/auth/me`. Web: httpOnly cookie, access token bellekte, `localStorage` kaldırılır, axios 401'de sessiz refresh. Mobil: `X-Client: mobile` → refresh token gövdede ([MOBILE.md](MOBILE.md)).
 - [x] **Sözlük sahipliği** (#39) — karar: **kullanıcı başına sözlük** (`UserId` + migration). Sahipsiz mevcut terimler herkese salt okunur "ortak" terim olarak kalır.
 
+## Faz 2.5 — Ürün odağı (web'i tamamlama)
+
+Karar: Chronic **kişisel bir mühendislik çalışma defteri**dir — teknik notlar, görevler/projeler, günlük ve AI yardımı. Bu amaca hizmet etmeyen ya da çalışmayan her şey çıkarılır, eksik temel özellikler eklenir.
+
+- [x] **Blog kaldırıldı** — herkese açık çok yazarlı blog, kişisel defter amacından sapıyordu (moderasyon/spam/hukuki sorumluluk, not editörünün kopyası, mobil için ek yük). Mevcut yazılar yazarlarının notlarına `Blog` kategorisiyle taşındı (migration `RemoveBlogAndTags`). Paylaşım ihtiyacı aşağıdaki "notu paylaş" ile karşılanır.
+- [x] Kullanılmayan `Tags` tablosu, çalışmayan SignalR hub'ı ve sahte bildirim zili kaldırıldı; kullanılmayan paketler (`react-syntax-highlighter`, `@dnd-kit/sortable`, `@dnd-kit/utilities`) çıkarıldı.
+- [x] Ana sayfa dürüstleştirildi — sahte kullanıcı sayısı/puan, fiyatlandırma planları, olmayan özellikler ve ölü linkler kaldırıldı; gizlilik sayfası eklendi.
+- [ ] **Projesiz görevler** ("Gelen kutusu") — görev oluşturmak için proje zorunlu olmamalı.
+- [ ] **Hesap ayarları** — ad/soyad, şifre değiştirme, verilerimi indir (JSON), hesabı ve tüm verileri sil; kayıttan sonra otomatik giriş.
+- [ ] **Global arama** — notlar, görevler, günlük, projeler, sözlükte tek uçtan arama (Ctrl+K); `GET /api/notes/{id}`.
+- [ ] **Notu paylaş** — tek not için salt okunur, iptal edilebilir herkese açık link.
+
 ## Faz 3 — Ürün ve yayın
 
 - [ ] Deploy hedefi (API ve frontend barındırma) + production yapılandırması (HSTS, CORS origin'leri, ortam değişkenleri)
 - [ ] **Proxy arkasında gerçek istemci IP'si** — web istekleri Next `/api` rewrite'ı üzerinden geldiği için API herkesi proxy'nin IP'si olarak görüyor; IP başına rate limit'ler (auth 10/dk, session 60/dk) production'da fiilen global olur. `ForwardedHeaders` + `KnownProxies`/`KnownNetworks` ile `X-Forwarded-For` güvenle okunmalı.
 - [ ] **Web arayüzü yeniden tasarımı** (yakında) — yeni tasarım netleşene kadar UI cilası ertelenir; iş mantığı `src/lib`'te saf TS kalır ki tasarım değişse de korunsun.
-- [ ] Neon'da production / development branch ayrımı
-- [ ] Gerçek zamanlı bildirimler (SignalR hub hazır, sunucu tarafı gönderim ve arayüz yok)
+- [x] Neon'da production / development branch ayrımı (`development` yerel geliştirme, `production` yalnızca deploy)
 - [ ] Özellik backlog'u:
-  - Kayıttan sonra otomatik giriş (kayıt zaten oturum açıyor ama UI `/login`'e yönlendiriyor; açılan oturum kullanılmadan kalıyor)
   - Görevler sayfası `/api/tasks` ve `/api/projects`'i art arda 4 kez çağırıyor — gereksiz yeniden yükleme
   - Modal açıkken arka plan karartması kenar çubuğunu kapsamıyor (z-index)
   - Oturumsuz ziyaretlerde açılış `POST /auth/refresh` → 401 tarayıcı konsolunda hata olarak görünüyor (zararsız; istenirse oturum yokken 204 dönülebilir)

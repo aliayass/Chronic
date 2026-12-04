@@ -66,8 +66,8 @@
     "semantic_hash": "601c758224fa07eff397bcd4160ec8bc"
   },
   "Backend/src/Core/Application/DTOs/Projects/ProjectDtos.cs": {
-    "mtime": 1796390519.3048968,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.710112,
+    "seen": 1796397030.0171063,
     "ast_hash": "9e2df798de5c5295b43f43852b036cae",
     "semantic_hash": ""
   },
@@ -342,8 +342,8 @@
     "semantic_hash": "34405ff15284a1456e34111be9266d23"
   },
   "Backend/src/Core/Application/Features/Tasks/Commands/Create/CreateTaskCommand.cs": {
-    "mtime": 1796390519.3069062,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7129607,
+    "seen": 1796397030.0171063,
     "ast_hash": "f6daba93be8850b897067f75e9d14e43",
     "semantic_hash": ""
   },
@@ -432,9 +432,9 @@
     "semantic_hash": ""
   },
   "Backend/src/Core/Application/Interfaces/Auth/IAuthService.cs": {
-    "mtime": 1796381599.8465426,
-    "seen": 1796387447.6289146,
-    "ast_hash": "0ac0c56bcccfa874ca7261f295fda384",
+    "mtime": 1796390743.564014,
+    "seen": 1796397030.0171063,
+    "ast_hash": "55332fc64377c337393263a837ca5ad1",
     "semantic_hash": ""
   },
   "Backend/src/Core/Application/Interfaces/Auth/IJwtService.cs": {
@@ -480,8 +480,8 @@
     "semantic_hash": "ffed0ee42e1bab63dca27867fb2e1b15"
   },
   "Backend/src/Core/Application/Interfaces/Projects/ITaskRepository.cs": {
-    "mtime": 1796390519.3121643,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7144353,
+    "seen": 1796397030.0171063,
     "ast_hash": "a76fa5957c980a09aca90f68889e6b06",
     "semantic_hash": ""
   },
@@ -522,8 +522,8 @@
     "semantic_hash": "e9202381a44eec68ef20273d3a1f4931"
   },
   "Backend/src/Core/Domain/Entities/TaskItem.cs": {
-    "mtime": 1796390519.31444,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7157784,
+    "seen": 1796397030.0171063,
     "ast_hash": "218a8cd08a4067af85f9a93ba3179998",
     "semantic_hash": ""
   },
@@ -564,15 +564,15 @@
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/Contexts/ApplicationDbContext.cs": {
-    "mtime": 1796390519.3154416,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7169268,
+    "seen": 1796397030.0171063,
     "ast_hash": "4c8917a865c29a6c10306e0f79001690",
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/DependencyInjection.cs": {
-    "mtime": 1796389048.9664643,
-    "seen": 1796389384.8236978,
-    "ast_hash": "44f4ffaf674899cb614dc09fe9374462",
+    "mtime": 1796390794.6640742,
+    "seen": 1796397030.0171063,
+    "ast_hash": "23a879e0472f9411710d4fa35df8102c",
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/Identity/ApplicationUser.cs": {
@@ -606,14 +606,14 @@
     "semantic_hash": "10fed3f5fbce0c95fdd7575adc8dc7fe"
   },
   "Backend/src/Infrastructure/Persistence/Migrations/ApplicationDbContextModelSnapshot.cs": {
-    "mtime": 1796390519.3194404,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7191348,
+    "seen": 1796397030.0171063,
     "ast_hash": "e3fc69da785d382f8a319208b29f0ab7",
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/Repositories/DashboardRepository.cs": {
-    "mtime": 1796390519.3207624,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7204504,
+    "seen": 1796397030.0171063,
     "ast_hash": "6c8c99bafa945e5f9bd6b362cb9711a8",
     "semantic_hash": ""
   },
@@ -642,15 +642,15 @@
     "semantic_hash": "a26f8f6577cb29f0f233450af5e4b6f0"
   },
   "Backend/src/Infrastructure/Persistence/Repositories/TaskRepository.cs": {
-    "mtime": 1796390519.3218346,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.721753,
+    "seen": 1796397030.0171063,
     "ast_hash": "a45e8a81be646799dd07eb1fdca77b5b",
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/Services/AuthService.cs": {
-    "mtime": 1796381599.9145086,
-    "seen": 1796387447.6289146,
-    "ast_hash": "a6898511b47c45e9d13612432ac1bba2",
+    "mtime": 1796390774.7413137,
+    "seen": 1796397030.0171063,
+    "ast_hash": "863d708b1e0c8dfd81fc427da1267d3a",
     "semantic_hash": ""
   },
   "Backend/src/Presentation/WebAPI/Chronic.WebAPI.csproj": {
@@ -666,9 +666,9 @@
     "semantic_hash": ""
   },
   "Backend/src/Presentation/WebAPI/Controllers/AuthController.cs": {
-    "mtime": 1796384800.1184418,
-    "seen": 1796387447.6289146,
-    "ast_hash": "4fa486bc035f7b7abfc1735af43d417b",
+    "mtime": 1796390794.665073,
+    "seen": 1796397030.0171063,
+    "ast_hash": "341c50e3acfd4fe5d8148eb59ab09df3",
     "semantic_hash": ""
   },
   "Backend/src/Presentation/WebAPI/Controllers/DashboardController.cs": {
@@ -702,8 +702,8 @@
     "semantic_hash": ""
   },
   "Backend/src/Presentation/WebAPI/Controllers/TasksController.cs": {
-    "mtime": 1796390519.3238342,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7228358,
+    "seen": 1796397030.0171063,
     "ast_hash": "6fe3abb2ef340cde5256575f06b3e777",
     "semantic_hash": ""
   },
@@ -810,9 +810,9 @@
     "semantic_hash": ""
   },
   "frontend/src/app/dashboard/layout.tsx": {
-    "mtime": 1796389185.7553666,
-    "seen": 1796389384.8236978,
-    "ast_hash": "fb80defce73963c06f09901dd999a869",
+    "mtime": 1796396831.7661705,
+    "seen": 1796397030.0171063,
+    "ast_hash": "11cf2a57a0afa1e6d3cab631b471ef27",
     "semantic_hash": ""
   },
   "frontend/src/app/dashboard/notes/[id]/page.tsx": {
@@ -834,8 +834,8 @@
     "semantic_hash": ""
   },
   "frontend/src/app/dashboard/page.tsx": {
-    "mtime": 1796390519.3268342,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7276495,
+    "seen": 1796397030.0171063,
     "ast_hash": "e4299a6ca645461b63527b74b01c8c8a",
     "semantic_hash": ""
   },
@@ -846,16 +846,16 @@
     "semantic_hash": ""
   },
   "frontend/src/app/dashboard/tasks/page.tsx": {
-    "mtime": 1796390519.3278346,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7297416,
+    "seen": 1796397030.0171063,
     "ast_hash": "fb5794e80cc8a2f23d77d75209a3593f",
     "semantic_hash": ""
   },
   "frontend/src/app/forgot-password/page.tsx": {
-    "mtime": 1796381600.0319905,
-    "seen": 1796387447.6289146,
-    "ast_hash": "a4b95c04eae04060ac09f3265b702e5e",
-    "semantic_hash": "a4b95c04eae04060ac09f3265b702e5e"
+    "mtime": 1796396938.0322843,
+    "seen": 1796397030.0171063,
+    "ast_hash": "502436ed88da529432209aaa389adb50",
+    "semantic_hash": ""
   },
   "frontend/src/app/globals.css": {
     "mtime": 1796381600.0334852,
@@ -870,9 +870,9 @@
     "semantic_hash": ""
   },
   "frontend/src/app/login/page.tsx": {
-    "mtime": 1796381600.0365007,
-    "seen": 1796387447.6289146,
-    "ast_hash": "bed0088ae889d79e6eba7627848f7278",
+    "mtime": 1796396937.757118,
+    "seen": 1796397030.0171063,
+    "ast_hash": "72a667c76ed317adb80117dca699973d",
     "semantic_hash": ""
   },
   "frontend/src/app/page.tsx": {
@@ -882,16 +882,16 @@
     "semantic_hash": ""
   },
   "frontend/src/app/register/page.tsx": {
-    "mtime": 1796381600.0395005,
-    "seen": 1796387447.6289146,
-    "ast_hash": "1161f07b130e844c4ba5170e279c2b74",
-    "semantic_hash": "1161f07b130e844c4ba5170e279c2b74"
+    "mtime": 1796396937.8574407,
+    "seen": 1796397030.0171063,
+    "ast_hash": "feec3a779e9a93d28a80d77506e26002",
+    "semantic_hash": ""
   },
   "frontend/src/app/reset-password/page.tsx": {
-    "mtime": 1796381600.040501,
-    "seen": 1796387447.6289146,
-    "ast_hash": "69595a444f9cf4171aa5b96cca1f835f",
-    "semantic_hash": "69595a444f9cf4171aa5b96cca1f835f"
+    "mtime": 1796396937.9463701,
+    "seen": 1796397030.0171063,
+    "ast_hash": "9184717f77a0297845a7a4ba27f0fb5e",
+    "semantic_hash": ""
   },
   "frontend/src/components/editor/AIChatSidebar.tsx": {
     "mtime": 1796387549.1521995,
@@ -960,9 +960,9 @@
     "semantic_hash": "d42900b821a2419df15ab2db4066a3b8"
   },
   "frontend/src/context/AuthContext.tsx": {
-    "mtime": 1796381600.075042,
-    "seen": 1796387447.6289146,
-    "ast_hash": "5042fb0aaa0e4ac54b74ede6ceea42aa",
+    "mtime": 1796397011.062282,
+    "seen": 1796397030.0181062,
+    "ast_hash": "755ff9f49bfc184be95f01217f5d0da8",
     "semantic_hash": ""
   },
   "frontend/src/context/SearchContext.tsx": {
@@ -1032,9 +1032,9 @@
     "semantic_hash": ""
   },
   "docs/DOCUMENTATION.md": {
-    "mtime": 1796390533.8332345,
-    "seen": 1796390539.3219225,
-    "ast_hash": "6c702418394dcc99d7f3c3fa8ad2db8d",
+    "mtime": 1796397023.4810934,
+    "seen": 1796397030.0181062,
+    "ast_hash": "6da4179bfa633394ddd0f48f9fe071a8",
     "semantic_hash": ""
   },
   "docs/prompts/chronic-redesign-prompt.md": {
@@ -1254,9 +1254,9 @@
     "semantic_hash": ""
   },
   "docs/ROADMAP.md": {
-    "mtime": 1796390533.8322349,
-    "seen": 1796390539.3219225,
-    "ast_hash": "79025d5ea165cf6ec8981571f0a5bc5b",
+    "mtime": 1796397023.4897976,
+    "seen": 1796397030.0181062,
+    "ast_hash": "584afe4c3136608a2fb73f619e2ee7bf",
     "semantic_hash": ""
   },
   "Backend/tests/Chronic.IntegrationTests/AuthTests.cs": {
@@ -1464,9 +1464,9 @@
     "semantic_hash": ""
   },
   "frontend/src/lib/session.ts": {
-    "mtime": 1796381600.0870242,
-    "seen": 1796387447.6289146,
-    "ast_hash": "330cfbd96dc2753668db3db47bbd1c06",
+    "mtime": 1796390884.6188698,
+    "seen": 1796397030.0181062,
+    "ast_hash": "0b1b2c281e34cef7b0375909d99f38b3",
     "semantic_hash": ""
   },
   "frontend/src/test/auth.ts": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "Backend/src/Presentation/WebAPI/Validation/TurkishValidation.cs": {
-    "mtime": 1796387549.1096368,
-    "seen": 1796389384.8236978,
-    "ast_hash": "369ca767d95d76ad0e718fd335814183",
+    "mtime": 1796390794.6660693,
+    "seen": 1796397030.0171063,
+    "ast_hash": "1324c864866263e35f068dd25ec7ad14",
     "semantic_hash": ""
   },
   "Backend/tests/Chronic.IntegrationTests/ValidationTests.cs": {
@@ -1512,45 +1512,117 @@
     "semantic_hash": ""
   },
   "frontend/src/app/privacy/page.tsx": {
-    "mtime": 1796389258.541443,
-    "seen": 1796389384.8236978,
-    "ast_hash": "cf153ccd4d2b5f6e1898d9075c528482",
+    "mtime": 1796396831.7661705,
+    "seen": 1796397030.0171063,
+    "ast_hash": "d9b2ebf8658c0a0a2c69b3f606cb30c8",
     "semantic_hash": ""
   },
   "Backend/src/Core/Application/Features/Tasks/Commands/Move/MoveTaskCommand.cs": {
-    "mtime": 1796390519.3106637,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7129607,
+    "seen": 1796397030.0171063,
     "ast_hash": "6ce6881f0c3cf51ee57354dc081039b5",
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/Migrations/20261204130456_TaskOwnerAndInbox.Designer.cs": {
-    "mtime": 1796390519.3164403,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.717924,
+    "seen": 1796397030.0171063,
     "ast_hash": "a139316fa0d3438dbcc736e2ef6c5c03",
     "semantic_hash": ""
   },
   "Backend/src/Infrastructure/Persistence/Migrations/20261204130456_TaskOwnerAndInbox.cs": {
-    "mtime": 1796390519.3174417,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7191348,
+    "seen": 1796397030.0171063,
     "ast_hash": "218df8ef637cb64e5e889e332a666817",
     "semantic_hash": ""
   },
   "Backend/tests/Chronic.IntegrationTests/InboxTaskTests.cs": {
-    "mtime": 1796390519.3248334,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7241187,
+    "seen": 1796397030.0171063,
     "ast_hash": "90aa2b958d7568a6bca0976d4613eda0",
     "semantic_hash": ""
   },
   "frontend/src/lib/tasks.test.ts": {
-    "mtime": 1796390519.328728,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7297416,
+    "seen": 1796397030.0181062,
     "ast_hash": "4c18aa1966d3271f5f8ae4245f6de6be",
     "semantic_hash": ""
   },
   "frontend/src/lib/tasks.ts": {
-    "mtime": 1796390519.328728,
-    "seen": 1796390539.3219225,
+    "mtime": 1796390557.7309105,
+    "seen": 1796397030.0181062,
     "ast_hash": "36ce0b3a71b5ce4ab66d9552e21fd094",
+    "semantic_hash": ""
+  },
+  "Backend/src/Core/Application/DTOs/Account/AccountDtos.cs": {
+    "mtime": 1796390743.386861,
+    "seen": 1796397030.0171063,
+    "ast_hash": "1c1ae111c2ec9942c0aea6b664547c6f",
+    "semantic_hash": ""
+  },
+  "Backend/src/Core/Application/Features/Account/Commands/AccountCommands.cs": {
+    "mtime": 1796390743.4719021,
+    "seen": 1796397030.0171063,
+    "ast_hash": "02212c9ff465fb80ba70045d24a41fb0",
+    "semantic_hash": ""
+  },
+  "Backend/src/Core/Application/Features/Account/Queries/AccountQueries.cs": {
+    "mtime": 1796390743.4435997,
+    "seen": 1796397030.0171063,
+    "ast_hash": "174573d1fd04dc7c63cf4d1af3c1d8ae",
+    "semantic_hash": ""
+  },
+  "Backend/src/Core/Application/Features/Auth/Commands/ChangePassword/ChangePasswordCommand.cs": {
+    "mtime": 1796390743.4998753,
+    "seen": 1796397030.0171063,
+    "ast_hash": "9ec467a2a138176a2c83a6d9ad8983b3",
+    "semantic_hash": ""
+  },
+  "Backend/src/Core/Application/Interfaces/Account/IAccountService.cs": {
+    "mtime": 1796390743.4157116,
+    "seen": 1796397030.0171063,
+    "ast_hash": "14b35e8f58635085bed02e270e6bdc97",
+    "semantic_hash": ""
+  },
+  "Backend/src/Infrastructure/Persistence/Identity/TurkishIdentityErrorDescriber.cs": {
+    "mtime": 1796390774.6807454,
+    "seen": 1796397030.0171063,
+    "ast_hash": "2b045d5dee581476bc3bade62ad13fcc",
+    "semantic_hash": ""
+  },
+  "Backend/src/Infrastructure/Persistence/Services/AccountService.cs": {
+    "mtime": 1796390774.6531553,
+    "seen": 1796397030.0171063,
+    "ast_hash": "93aa5adbc61733c768ecf9eaaa520a39",
+    "semantic_hash": ""
+  },
+  "Backend/src/Presentation/WebAPI/Controllers/AccountController.cs": {
+    "mtime": 1796390794.698607,
+    "seen": 1796397030.0171063,
+    "ast_hash": "0ba2d08da4a46199765bfb37ae81ab61",
+    "semantic_hash": ""
+  },
+  "Backend/tests/Chronic.IntegrationTests/AccountTests.cs": {
+    "mtime": 1796390847.0652223,
+    "seen": 1796397030.0171063,
+    "ast_hash": "7426572ce407638d2b9b66b601ecb9e2",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/dashboard/settings/page.tsx": {
+    "mtime": 1796396937.672079,
+    "seen": 1796397030.0171063,
+    "ast_hash": "892bfeb1ba5af3f8630962df3caf22dd",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/account.test.ts": {
+    "mtime": 1796390884.5510447,
+    "seen": 1796397030.0181062,
+    "ast_hash": "3f9325b9625421abbd25d722a0856c33",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/account.ts": {
+    "mtime": 1796390884.5202816,
+    "seen": 1796397030.0181062,
+    "ast_hash": "d61bb574e2ac123c2db6ec8e5d684489",
     "semantic_hash": ""
   },
   "frontend/package-lock.json": {

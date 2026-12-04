@@ -59,8 +59,10 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
   - `POST refresh`: token kaynağı gövdedeki `refreshToken` doluysa o, değilse `chronic_rt` çerezi. Geçerliyse token döndürülür (eskisi iptal, aynı ailede yenisi) → 200. Eksik/bilinmeyen/süresi dolmuş/iptal edilmiş token, kilitli veya silinmiş kullanıcı → 401 `{ "error": "Oturum süresi doldu. Lütfen tekrar giriş yapın." }` (web'de çerez silinir).
   - `POST logout` (anonim erişilebilir): aynı token kaynakları; token bulunursa iptal edilir, çerez her durumda silinir → 204.
   - `GET me` (`[Authorize]`): `{ email, fullName }`.
+  - `POST change-password` (`[Authorize]`, `auth` politikası): `{ currentPassword, newPassword }`. Mevcut şifre yanlışsa 400 "Mevcut şifre hatalı.". Başarılıysa kullanıcının tüm refresh token'ları iptal edilir ve **bu istemci için yeni oturum** döner (login yanıtıyla aynı şekil; web'de yeni çerez).
 - **Rotation ve yeniden kullanım tespiti:** Her refresh'te eski token `rotated` olarak iptal edilir. Döndürülmüş bir token `Jwt:RefreshReuseGraceSeconds` (varsayılan 30 sn) içinde tekrar gelirse (mobilde kaybolan yanıt sonrası yeniden deneme, web'de yarışan sekmeler) aynı ailede yeni token verilir — aile bu arada çıkış/şifre sıfırlama/yeniden kullanım tespitiyle kapatılmadıysa. Pencere dışında ya da başka sebeple iptal edilmiş bir token gelirse ailenin tüm aktif token'ları `reuse-detected` ile iptal edilir ve 401 döner.
 - **Şifre sıfırlama** kullanıcının tüm aktif refresh token'larını (`password-reset`) iptal eder; tüm cihazlarda yeniden giriş gerekir.
+- **Şifre kuralları:** en az 8 karakter, küçük harf, büyük harf ve rakam (sembol zorunlu değil). Identity hata mesajları Türkçedir (`Persistence/Identity/TurkishIdentityErrorDescriber.cs`); istemci aynı kuralları `src/lib/account.ts` → `passwordProblems()` ile önceden kontrol eder.
 - **Rate limiting:** register/login/forgot/reset `auth` politikası (IP başına 10/dk); refresh/logout/me `session` politikası (IP başına 60/dk) — refresh `auth` kotasını tüketmez.
 - **AuthContext (Frontend):** Giriş yapan kullanıcının durumu frontend tarafında bir Context provider ile tüm uygulamaya dağıtılır.
 - **Validation:** 
@@ -75,6 +77,7 @@ Veritabanı olarak **Neon Serverless PostgreSQL** kullanılmaktadır. Ana tablol
 | Modül | Açıklama |
 | :--- | :--- |
 | `/api/Auth` | Kayıt, giriş, `refresh`, `logout`, `me`, şifre sıfırlama (bkz. bölüm 4). |
+| `/api/Account` | Hesap: `GET` / `PUT` profil (`{ firstName, lastName }`; e-posta değiştirilemez), `GET export` (tüm silinmemiş içerik JSON), `DELETE` (`{ password }` gövdesiyle; kullanıcı ve sahip olduğu tüm satırlar — soft-delete edilmişler dahil — tek işlemde kalıcı silinir, çerez temizlenir → 204; yanlış şifre 400). |
 | `/api/Dashboard` | İstatistikler ve genel bakış verileri. |
 | `/api/Projects` | Proje CRUD işlemleri (listele, oluştur, `PUT` güncelle, `DELETE` sil). |
 | `/api/Tasks` | Görev yönetimi ve durum güncellemeleri. |
@@ -105,6 +108,7 @@ Next.js 15+ **App Router** mimarisi kullanılmaktadır:
 
 - **src/app/(auth):** Giriş ve Kayıt sayfaları.
 - **src/app/dashboard:** Ana uygulama arayüzü ve modüller (notlar, görevler, projeler, günlük, sözlük).
+- **src/app/dashboard/settings:** Hesap ayarları (profil, şifre, verileri indir, hesabı sil).
 - **src/app/privacy:** Gizlilik sayfası (hangi veri saklanır, AI'a ne gider).
 - **src/components/ui:** Shadcn/ui tabanlı tekrar kullanılabilir bileşenler.
 - **src/context:** Global durum yönetimi (AuthContext).

@@ -1,4 +1,5 @@
-﻿using Chronic.Application.Interfaces.Auth;
+﻿using Chronic.Application.Interfaces.Account;
+using Chronic.Application.Interfaces.Auth;
 using Chronic.Application.Interfaces.Dashboard;
 using Chronic.Application.Interfaces.Dictionary;
 using Chronic.Application.Interfaces.Journals;
@@ -38,10 +39,12 @@ public static class DependencyInjection
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddSignInManager<SignInManager<ApplicationUser>>()
-            .AddDefaultTokenProviders();
+            .AddDefaultTokenProviders()
+            .AddErrorDescriber<TurkishIdentityErrorDescriber>();
 
         // Repository & Service kayıtları
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IAccountService, AccountService>();
         services.AddScoped<IJournalRepository, JournalRepository>();
         services.AddScoped<INoteRepository, NoteRepository>();
         services.AddScoped<IProjectRepository, ProjectRepository>();

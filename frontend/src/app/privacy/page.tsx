@@ -44,7 +44,8 @@ const sections: { title: string; items: string[] }[] = [
   {
     title: 'Hesap ve verilerin silinmesi',
     items: [
-      'Hesabını ve tüm verilerini silmek ya da bir kopyasını almak için GitHub üzerinden talepte bulunabilirsin.',
+      'Panelde Ayarlar sayfasından tüm verilerinin bir kopyasını (JSON) indirebilirsin.',
+      'Aynı sayfadan hesabını silebilirsin: hesabın ve tüm içeriğin, oturum kayıtlarıyla birlikte veritabanından kalıcı olarak silinir.',
     ],
   },
 ];

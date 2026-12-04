@@ -14,6 +14,7 @@ import {
   removeLegacyTokens,
   setSession,
   subscribe,
+  updateSessionUser,
 } from '@/lib/session';
 
 type User = SessionUser;
@@ -23,6 +24,10 @@ interface AuthContextType {
   loading: boolean;
   login: (auth: AuthResponse) => void;
   logout: () => Promise<void>;
+  /** Replaces the cached user (profile edits). */
+  updateUser: (user: User) => void;
+  /** Ends the session locally without calling the API (account already deleted), then shows the login page. */
+  endSession: () => void;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -30,6 +35,8 @@ const AuthContext = createContext<AuthContextType>({
   loading: true,
   login: () => {},
   logout: async () => {},
+  updateUser: () => {},
+  endSession: () => {},
 });
 
 const AUTH_CHANNEL = 'chronic-auth';
@@ -37,6 +44,16 @@ type AuthMessage = { type: 'logout' };
 
 function openAuthChannel(): BroadcastChannel | null {
   return typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(AUTH_CHANNEL) : null;
+}
+
+/** Clears the in-memory session and tells other tabs to do the same. */
+function endLocalSession() {
+  clearSession();
+  const channel = openAuthChannel();
+  if (channel) {
+    channel.postMessage({ type: 'logout' } satisfies AuthMessage);
+    channel.close();
+  }
 }
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -81,16 +98,21 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     } catch {
       // Revocation failed (network, already expired) — still end the session locally.
     }
-    clearSession();
-    const channel = openAuthChannel();
-    if (channel) {
-      channel.postMessage({ type: 'logout' } satisfies AuthMessage);
-      channel.close();
-    }
+    endLocalSession();
     router.push('/login');
   }, [router]);
 
-  const value = useMemo(() => ({ user, loading, login, logout }), [user, loading, login, logout]);
+  const endSession = useCallback(() => {
+    endLocalSession();
+    router.push('/login');
+  }, [router]);
+
+  const updateUser = useCallback((next: User) => updateSessionUser(next), []);
+
+  const value = useMemo(
+    () => ({ user, loading, login, logout, updateUser, endSession }),
+    [user, loading, login, logout, updateUser, endSession],
+  );
 
   return (
     <AuthContext.Provider value={value}>

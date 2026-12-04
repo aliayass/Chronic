@@ -28,6 +28,7 @@ public static class TurkishValidation
         ["Email"] = "E-posta",
         ["Password"] = "Şifre",
         ["NewPassword"] = "Yeni şifre",
+        ["CurrentPassword"] = "Mevcut şifre",
         ["Token"] = "Doğrulama kodu",
         ["RefreshToken"] = "Oturum anahtarı",
         ["Title"] = "Başlık",

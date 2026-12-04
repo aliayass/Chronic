@@ -46,6 +46,8 @@ interface EditorCanvasProps {
   isPinned?: boolean;
   saveDisabled?: boolean;
   statusSlot?: ReactNode;
+  /** Başlıktaki ek düğmeler (ör. paylaş) — AI düğmesinin solunda */
+  actionsSlot?: ReactNode;
 }
 
 export function EditorCanvas({
@@ -65,6 +67,7 @@ export function EditorCanvas({
   isPinned = false,
   saveDisabled = false,
   statusSlot,
+  actionsSlot,
 }: EditorCanvasProps) {
   const [title, setTitle] = useState(initialTitle);
   const [content, setContent] = useState<JSONContent | null>(initialContent);
@@ -156,6 +159,8 @@ export function EditorCanvas({
               <Pin className="w-4 h-4" />
             </button>
           )}
+
+          {actionsSlot}
 
           <button
             type="button"
